@@ -1,0 +1,6 @@
+{
+  "name": "music-admin",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server/index.mjs" }
+}

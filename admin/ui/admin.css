@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light;
+  --paper: #f4f0e8;
+  --panel: #fffdf8;
+  --ink: #24231e;
+  --muted: #58564c;
+  --line: #cbc4b6;
+  --accent: #dbed94;
+  font-family: system-ui, "Microsoft YaHei UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+header, main { width: min(78rem, 100%); margin: auto; padding: 1rem clamp(1rem, 4vw, 3rem); }
+header { border-bottom: 1px solid var(--line); }
+h1, h2 { margin-block: .5em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, input:not([type=checkbox]), select, textarea { border: 1px solid var(--line); border-radius: 3px; padding: .52rem .7rem; background: var(--panel); }
+button { cursor: pointer; }
+button:hover:not(:disabled), button[aria-pressed="true"] { background: var(--accent); }
+button:disabled { opacity: .55; cursor: default; }
+nav, .controls, .actions { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem; }
+.controls label { flex: 1 1 10rem; }
+label { display: grid; gap: .35rem; min-width: 0; }
+label.check { display: flex; align-items: baseline; }
+textarea { min-height: 5rem; resize: vertical; }
+.workspace { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr); gap: 1rem; margin-top: 1rem; }
+#records { list-style: none; margin: 0; padding: 0; max-height: 72vh; overflow: auto; }
+#records button { width: 100%; text-align: left; margin-bottom: .25rem; overflow-wrap: anywhere; }
+#editor { border: 1px solid var(--line); background: var(--panel); padding: 1rem; }
+.form, .edit-fields { display: grid; gap: .75rem; }
+.form { max-width: 48rem; margin-bottom: 1.5rem; justify-items: start; }
+.form label { width: 100%; }
+.edit-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.edit-fields fieldset { display: grid; gap: .45rem; border: 1px solid var(--line); min-width: 0; padding: .5rem; }
+.edit-fields small { color: var(--muted); }
+.actions, #import-results { margin-block: 1rem; }
+#import-results article { border-block-start: 1px solid var(--line); padding: .8rem 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#status { min-height: 1.35em; margin: 0 0 1rem; }
+#status[data-error="true"] { color: #9b2b22; }
+#links a { display: inline-block; margin-inline-end: 1rem; }
+@media (max-width: 760px) { .workspace { grid-template-columns: 1fr; } #records { max-height: 30vh; } }

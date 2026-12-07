@@ -1,0 +1,5 @@
+[
+  {"doubanId":"123456789","title":"Synthetic Release","artist":"Mock Artist","reviewId":"entry-a","review":"2024.02.29\r\n 8.5 ","stars":4},
+  {"doubanId":"123456789","title":"Synthetic Release","artist":"Mock Artist","reviewId":"entry-b","review":"2025-03-02\n7.5"},
+  {"doubanId":"123456788","title":"Another Release","markedOn":"2026-04-10","review":"2026.02.30\n9"}
+]

@@ -1,0 +1,84 @@
+name: Publish music site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '24 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: music-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.source.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Update authorized community data
+        env:
+          MUSIC_COMMUNITY_URL: ${{ secrets.MUSIC_COMMUNITY_URL }}
+          MUSIC_COMMUNITY_TOKEN: ${{ secrets.MUSIC_COMMUNITY_TOKEN }}
+        run: |
+          if ! npm run update:community; then
+            echo "::warning::Community source update failed. The previous values will be used."
+          fi
+          npm run validate
+          if ! git diff --quiet -- data/pop/community.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- data/pop/community.json
+            git commit -m 'Refresh community music data'
+            git push origin HEAD:refs/heads/main
+          fi
+      - name: Identify exact build revision
+        id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: prepare
+    if: ${{ always() && github.ref == 'refs/heads/main' && (needs.prepare.result == 'success' || needs.prepare.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.prepare.outputs.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: web/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

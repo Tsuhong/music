@@ -1,0 +1,175 @@
+const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const text = value => typeof value === 'string' && value.trim().length > 0;
+const id = value => typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,79}$/.test(value);
+const integer = value => Number.isSafeInteger(value) && value >= 0;
+const year = value => Number.isInteger(value) && value >= 1 && value <= 9999;
+const number = value => Number.isFinite(value) && value >= 0;
+const nullable = check => value => value === null || check(value);
+const list = check => value => Array.isArray(value) && value.every(check);
+const shape = fields => value => isObject(value) && Object.keys(value).every(key =>
+  Object.hasOwn(fields, key)) && Object.entries(fields).every(([key, check]) => check(value[key]));
+const dictionary = (keyCheck, check) => value => isObject(value) &&
+  Object.entries(value).every(([key, entry]) => keyCheck(key) && check(entry));
+const some = (...values) => value => values.includes(value);
+export const sources = ['manual', 'douban', 'rym'];
+export const byId = (a, b) => a.id < b.id ? -1 : Number(a.id > b.id);
+
+export function dateOnly(value) {
+  if (typeof value !== 'string') return null;
+  const match = /^(\d{4})\s*([.\/-])\s*(\d{1,2})\s*\2\s*(\d{1,2})$|^(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日$/.exec(value.trim());
+  if (!match) return null;
+  const [y, m, d] = match[1] ? [match[1], match[3], match[4]] : match.slice(5);
+  const iso = [y, m.padStart(2, '0'), d.padStart(2, '0')].join('-');
+  const date = new Date(iso + 'T00:00:00Z');
+  return Number(y) && Number.isFinite(+date) && date.toISOString().slice(0, 10) === iso ? iso : null;
+}
+
+export function webUrl(value) {
+  try {
+    if (!text(value)) return null;
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password && !url.search && !url.hash ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+export function rating(original, scale, source) {
+  if (!number(original) || ![5, 10].includes(scale) || original > scale || !sources.includes(source)) return null;
+  return { value: original * (10 / scale), original, scale, source };
+}
+const score = value => shape({ value: number, original: number, scale: some(5, 10), source: some(...sources) })(value) &&
+  rating(value.original, value.scale, value.source)?.value === value.value;
+const platform = nullable(shape({ id: nullable(value => typeof value === 'string' && /^\d{1,20}$/.test(value)), url: nullable(value => webUrl(value) === value) }));
+const reference = shape({ kind: some('works', 'recordings', 'releases'), id });
+const isoDate = value => dateOnly(value) === value && typeof value === 'string';
+const timestamp = value => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value) &&
+  Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value;
+const rank = shape({ position: value => integer(value) && value > 0, scope: text, year: nullable(year) });
+const track = shape({ title: text, durationSeconds: nullable(integer) });
+const listening = {
+  listenedOn: nullable(isoDate), rating: nullable(score), alternateRating: nullable(score),
+  comment: nullable(text), publicComment: value => typeof value === 'boolean', source: some(...sources),
+  sourceKey: nullable(id), needsReview: list(text)
+};
+
+export const catalog = {
+  'pop/albums': {
+    title: [text, ''], artist: [nullable(text), null], year: [nullable(year), null],
+    releaseDate: [nullable(text), null], releaseType: [nullable(text), null],
+    language: [nullable(text), null], durationSeconds: [nullable(integer), null],
+    trackCount: [nullable(integer), null], avgTrackSeconds: [nullable(integer), null],
+    tracks: [list(track), []], douban: [platform, null], rym: [platform, null]
+  },
+  'pop/listening': Object.assign(Object.fromEntries(Object.entries(listening).map(([key, check]) => [
+    key, [check, ({ publicComment: false, source: 'manual', needsReview: [] })[key] ?? null]
+  ])), { albumId: [id, ''] }),
+  'pop/community': {
+    albumId: [id, ''], source: [some(...sources), 'manual'], rating: [nullable(score), null],
+    ratingCount: [nullable(integer), null], ranks: [list(rank), []], genres: [list(text), []],
+    descriptors: [list(text), []], updatedAt: [nullable(timestamp), null]
+  },
+  'classical/composers': { name: [text, ''], born: [nullable(year), null], died: [nullable(year), null], notes: [nullable(text), null] },
+  'classical/works': {
+    title: [text, ''], composerId: [id, ''], catalogNumber: [nullable(text), null],
+    year: [nullable(year), null], form: [nullable(text), null], notes: [nullable(text), null]
+  },
+  'classical/recordings': {
+    title: [text, ''], workIds: [list(id), []], performers: [list(text), []],
+    conductor: [nullable(text), null], ensemble: [nullable(text), null],
+    recordedOn: [nullable(isoDate), null], notes: [nullable(text), null]
+  },
+  'classical/releases': {
+    title: [text, ''], recordingIds: [list(id), []], label: [nullable(text), null],
+    catalogNumber: [nullable(text), null], releasedOn: [nullable(isoDate), null], notes: [nullable(text), null]
+  },
+  'classical/listening': Object.assign(Object.fromEntries(Object.entries(listening).map(([key, check]) => [
+    key, [check, ({ publicComment: false, source: 'manual', needsReview: [] })[key] ?? null]
+  ])), { target: [reference, null] })
+};
+
+export function defaults(kind) {
+  if (!Object.hasOwn(catalog, kind)) throw new Error('未知数据表');
+  return Object.fromEntries(Object.entries(catalog[kind]).map(([key, [, value]]) => [key, structuredClone(value)]));
+}
+
+export function validateDatabase(db) {
+  const errors = [];
+  const tables = {};
+  const unique = (items, message) => { if (new Set(items).size !== items.length) errors.push(message); };
+  for (const [kind, fields] of Object.entries(catalog)) {
+    if (!Array.isArray(db[kind])) {
+      errors.push(kind + ' 必须是数组');
+      tables[kind] = new Map();
+      continue;
+    }
+    const fieldName = key => Object.hasOwn(fields, key);
+    const check = shape({ id, locks: list(fieldName), fieldSources: dictionary(fieldName, some(...sources)),
+      ...Object.fromEntries(Object.entries(fields).map(([key, [checkField]]) => [key, checkField])) });
+    const valid = db[kind].filter((row, index) => {
+      if (!check(row)) {
+        const bad = isObject(row) ? Object.entries(fields).filter(([key, [checkField]]) => !checkField(row[key])).map(([key]) => key) : [];
+        errors.push(kind + ' [' + (row?.id ?? index) + '] 字段无效' + (bad.length ? ' (' + bad.join(', ') + ')' : ''));
+        return false;
+      }
+      unique(row.locks, kind + ' ' + row.id + ' 重复锁定字段');
+      if (row.locks.some(key => row.fieldSources[key] !== 'manual')) errors.push(kind + ' ' + row.id + ' 锁定字段缺少人工来源');
+      return true;
+    });
+    tables[kind] = new Map(valid.map(row => [row.id, row]));
+    unique(valid.map(row => row.id), kind + ' 存在重复内部 ID');
+  }
+  const rows = kind => [...tables[kind].values()];
+  const ref = (kind, key, owner) => {
+    if (!tables[kind]?.has(key)) errors.push(owner + ' 引用不存在的 ' + kind + ' ' + key);
+  };
+  const platformKeys = (row, source) => {
+    const entry = row[source];
+    if (!entry) return [];
+    const keys = [];
+    if (entry.id) keys.push('id:' + entry.id);
+    if (entry.url) {
+      const url = new URL(entry.url);
+      const path = url.pathname.replace(/\/+$/, '');
+      if (source === 'douban') {
+        const match = /^\/subject\/(\d{1,20})$/.exec(path);
+        if (url.host !== 'music.douban.com' || !match || (entry.id && entry.id !== match[1])) errors.push(row.id + ' 豆瓣链接与平台 ID 不匹配');
+        else if (!entry.id) keys.push('id:' + match[1]);
+      } else if (url.host !== 'rateyourmusic.com' || !/^\/release\/[^/]+\/[^/]+\/[^/]+$/.test(path)) {
+        errors.push(row.id + ' RYM 链接必须是发行页面');
+      }
+      keys.push('url:' + url.origin + path);
+    }
+    if (!keys.length) errors.push(row.id + ' 缺少 ' + source + ' ID 或链接');
+    return keys;
+  };
+  for (const source of ['douban', 'rym']) unique(rows('pop/albums').flatMap(row => platformKeys(row, source)), source + ' 存在重复平台标识');
+  for (const kind of ['pop/listening', 'classical/listening']) {
+    for (const row of rows(kind)) {
+      if (row.comment && !row.publicComment) errors.push(row.id + ' 正式数据库只接受确认公开的评论');
+    }
+    unique(rows(kind).flatMap(row => row.sourceKey ? [row.source + ':' + row.sourceKey] : []), kind + ' 存在重复导入记录');
+  }
+  for (const row of rows('pop/listening')) ref('pop/albums', row.albumId, row.id);
+  for (const row of rows('pop/community')) {
+    ref('pop/albums', row.albumId, row.id);
+    if (row.rating && row.rating.source !== row.source && row.rating.source !== 'manual') errors.push(row.id + ' 社群评分来源与记录不一致');
+  }
+  unique(rows('pop/community').map(row => row.albumId + ':' + row.source), '存在重复专辑社群来源');
+  for (const row of rows('classical/composers')) {
+    if (row.born && row.died && row.died < row.born) errors.push(row.id + ' 生卒年份顺序错误');
+  }
+  for (const row of rows('classical/works')) ref('classical/composers', row.composerId, row.id);
+  for (const row of rows('classical/recordings')) {
+    if (!row.workIds.length) errors.push(row.id + ' 至少关联一部作品');
+    unique(row.workIds, row.id + ' 重复作品');
+    for (const key of row.workIds) ref('classical/works', key, row.id);
+  }
+  for (const row of rows('classical/releases')) {
+    if (!row.recordingIds.length) errors.push(row.id + ' 至少关联一条录音');
+    unique(row.recordingIds, row.id + ' 重复录音');
+    for (const key of row.recordingIds) ref('classical/recordings', key, row.id);
+  }
+  for (const row of rows('classical/listening')) ref('classical/' + row.target.kind, row.target.id, row.id);
+  return errors;
+}

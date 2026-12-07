@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>音乐库管理</title>
+  <link href="/admin.css" rel="stylesheet">
+  <script src="/admin.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <h1>音乐库管理</h1>
+    <nav aria-label="管理功能">
+      <button data-view="library" aria-pressed="true">资料与聆听</button>
+      <button data-view="imports" aria-pressed="false">导入与更新</button>
+      <button data-view="publish" aria-pressed="false">同步与发布</button>
+    </nav>
+  </header>
+  <main>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="library">
+      <div class="controls">
+        <label>数据表<select id="table"></select></label>
+        <label>搜索<input id="search" type="search"></label>
+        <label>筛选<select id="filter"><option value="all">全部</option><option value="review">待补录</option><option value="rated">有评分</option><option value="manual">人工修正</option></select></label>
+        <button id="add">添加记录</button>
+      </div>
+      <div class="workspace"><ul id="records" aria-label="记录"></ul><section id="editor" aria-label="记录编辑"><p>请选择一条记录，或添加新记录。</p></section></div>
+    </section>
+    <section id="imports" hidden>
+      <h2>导入个人数据与发行资料</h2>
+      <form id="import-form" class="form">
+        <label>来源<select id="source"><option value="douban">豆瓣个人记录</option><option value="rym">RYM SingleFile</option></select></label>
+        <label>导入文件<input id="files" type="file" multiple accept=".html,.htm,.json,.csv"></label>
+        <label class="check" id="remote-row"><input id="remote" type="checkbox">同时获取已配置的授权豆瓣导出</label>
+        <label class="check" id="personal-row" hidden><input id="personal" type="checkbox">导入页面上明确显示的 RYM 个人评分</label>
+        <button>预览导入</button>
+      </form>
+      <div id="import-results"></div>
+      <h2>更新社群数据</h2>
+      <form id="community-form" class="form">
+        <label>社群数据文件<input id="community-files" type="file" multiple accept=".json,.html,.htm"></label>
+        <small>未选择文件时使用已配置的授权社群数据源。</small>
+        <button>更新已有专辑</button>
+      </form>
+    </section>
+    <section id="publish" hidden>
+      <h2>核对待发布数据</h2>
+      <div class="controls">
+        <button id="git-status">刷新 Git 状态</button><button id="sync">同步远程</button><button id="validate">校验数据</button>
+        <button id="preview">启动或刷新本地网页</button>
+      </div>
+      <p id="publish-note"></p>
+      <ul id="git-files"></ul>
+      <label class="check"><input id="public-data" type="checkbox">我已核对变更，确认数据及封面可以公开</label>
+      <button id="push" disabled>提交并推送</button>
+      <p id="links"></p>
+      <h2>操作日志</h2>
+      <button id="logs">刷新日志</button>
+      <ul id="log-list"></ul>
+    </section>
+  </main>
+</body>
+</html>

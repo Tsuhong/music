@@ -1,0 +1,28 @@
+{
+  "name": "personal-music-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "web",
+    "admin"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "admin": "npm run start -w admin",
+    "dev": "npm run dev -w web --",
+    "build": "npm run build -w web --",
+    "start": "node tools/build/serve.mjs",
+    "lint": "npm run lint -w web && node tools/cli/check-syntax.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "music": "node tools/cli/music.mjs",
+    "import:douban": "node tools/cli/music.mjs import douban",
+    "import:rym": "node tools/cli/music.mjs import rym",
+    "update:community": "node tools/cli/music.mjs community",
+    "validate": "node tools/cli/music.mjs validate",
+    "sync": "node tools/cli/music.mjs sync",
+    "publish": "node tools/cli/music.mjs publish"
+  }
+}
