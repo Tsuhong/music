@@ -24,6 +24,12 @@ def douban_html(raw):
             href = 'https://music.douban.com' + href
         title = link.get('title') or link.get_text(' ', strip=True) or (link.img or {}).get('alt')
         comment = item.select_one('.comment, .short, .comment-content')
+        if comment is None:
+            marked_date = item.select_one('.info > ul > li > .date')
+            if marked_date is not None:
+                candidate = marked_date.parent.find_next_sibling()
+                if candidate is not None and candidate.name == 'li' and not candidate.get('class'):
+                    comment = candidate
         artist = item.select_one('.artist, [data-artist]')
         star = item.select_one('[class*="rating"][class*="-t"]')
         rating_class = ' '.join(star.get('class', [])) if star else ''

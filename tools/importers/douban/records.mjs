@@ -12,8 +12,17 @@ export function parseShortReview(value) {
   const lines = raw.split(/\r\n?|\n/).map(line => line.trim()).filter(Boolean);
   const first = lines[0];
   const scoreOnly = lines.length === 1 && numberValue(first) !== null;
-  const listenedOn = dateOnly(first);
-  const primary = rating(numberValue(scoreOnly ? first : lines[1]), 10, 'douban');
+  let listenedOn = dateOnly(first);
+  let scoreIndex = 1;
+
+  while (listenedOn !== null && scoreIndex < lines.length) {
+    const nextDate = dateOnly(lines[scoreIndex]);
+    if (nextDate === null) break;
+    listenedOn = nextDate;
+    scoreIndex += 1;
+  }
+
+  const primary = rating(numberValue(scoreOnly ? first : lines[scoreIndex]), 10, 'douban');
   return {
     listenedOn, rating: primary,
     needsReview: [
