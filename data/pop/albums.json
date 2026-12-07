@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "artist": "John Coltrane",
+    "avgTrackSeconds": 651,
+    "douban": null,
+    "durationSeconds": 1954,
+    "fieldSources": {
+      "artist": "rym",
+      "avgTrackSeconds": "rym",
+      "durationSeconds": "rym",
+      "language": "rym",
+      "releaseDate": "rym",
+      "releaseType": "rym",
+      "rym": "rym",
+      "title": "rym",
+      "trackCount": "rym",
+      "tracks": "rym",
+      "year": "rym"
+    },
+    "id": "album-62e3053f2cf5f3ab2200a663cec96619",
+    "language": "English",
+    "locks": [],
+    "releaseDate": "January 1965",
+    "releaseType": "Album",
+    "rym": {
+      "id": "10702",
+      "url": "https://rateyourmusic.com/release/album/john-coltrane/a-love-supreme/"
+    },
+    "title": "A Love Supreme",
+    "trackCount": 3,
+    "tracks": [
+      {
+        "durationSeconds": 459,
+        "title": "Part I - Acknowledgement"
+      },
+      {
+        "durationSeconds": 435,
+        "title": "Part II - Resolution"
+      },
+      {
+        "durationSeconds": 1060,
+        "title": "Part III - Pursuance / IV - Psalm"
+      }
+    ],
+    "year": 1965
+  }
+]

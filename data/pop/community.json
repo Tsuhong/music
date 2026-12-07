@@ -1,1 +1,75 @@
-[]
+[
+  {
+    "albumId": "album-62e3053f2cf5f3ab2200a663cec96619",
+    "descriptors": [
+      "spiritual",
+      "instrumental",
+      "improvisation",
+      "passionate",
+      "complex",
+      "suite",
+      "acoustic",
+      "meditative",
+      "avant-garde",
+      "hypnotic",
+      "religious",
+      "technical",
+      "concept album",
+      "uplifting",
+      "triumphant",
+      "through-composed",
+      "serious",
+      "love",
+      "warm",
+      "Christian",
+      "longing",
+      "atmospheric",
+      "evening",
+      "mysticism",
+      "movement",
+      "bittersweet",
+      "philosophical",
+      "swing rhythm"
+    ],
+    "fieldSources": {
+      "albumId": "rym",
+      "descriptors": "rym",
+      "genres": "rym",
+      "ranks": "rym",
+      "rating": "rym",
+      "ratingCount": "rym",
+      "source": "rym",
+      "updatedAt": "rym"
+    },
+    "genres": [
+      "Spiritual Jazz",
+      "Avant-Garde Jazz",
+      "The New Thing",
+      "Modal Jazz",
+      "Post-Bop"
+    ],
+    "id": "community-2f6a46d1b3f924fd3227747c815f3167",
+    "locks": [],
+    "ranks": [
+      {
+        "position": 1,
+        "scope": "year",
+        "year": 1965
+      },
+      {
+        "position": 22,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.3,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.6
+    },
+    "ratingCount": 48941,
+    "source": "rym",
+    "updatedAt": "2026-12-07T08:35:27.952Z"
+  }
+]
