@@ -1,5 +1,36 @@
 [
   {
+    "albumId": "album-62e3053f2cf5f3ab2200a663cec96619",
+    "alternateRating": null,
+    "comment": null,
+    "fieldSources": {
+      "albumId": "rym",
+      "comment": "manual",
+      "listenedOn": "manual",
+      "needsReview": "manual",
+      "publicComment": "manual",
+      "rating": "rym",
+      "source": "rym",
+      "sourceKey": "rym"
+    },
+    "id": "listen-067b5526731ecfe22157131dab83f16e",
+    "listenedOn": "2026-07-31",
+    "locks": [
+      "listenedOn",
+      "needsReview"
+    ],
+    "needsReview": [],
+    "publicComment": false,
+    "rating": {
+      "original": 5,
+      "scale": 5,
+      "source": "rym",
+      "value": 10
+    },
+    "source": "rym",
+    "sourceKey": "source-0d67d0c670025bec8fab4e250304a675"
+  },
+  {
     "albumId": "album-b9fc3c5ccabf8a171d248f9dec784306",
     "alternateRating": {
       "original": 5,
