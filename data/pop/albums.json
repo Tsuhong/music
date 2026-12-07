@@ -1,5 +1,74 @@
 [
   {
+    "artist": "Harmonium",
+    "avgTrackSeconds": 325,
+    "douban": {
+      "id": "2077163",
+      "url": "https://music.douban.com/subject/2077163/"
+    },
+    "durationSeconds": 2601,
+    "fieldSources": {
+      "artist": "rym",
+      "avgTrackSeconds": "rym",
+      "douban": "douban",
+      "durationSeconds": "rym",
+      "language": "rym",
+      "releaseDate": "rym",
+      "releaseType": "rym",
+      "rym": "rym",
+      "title": "douban",
+      "trackCount": "rym",
+      "tracks": "rym",
+      "year": "rym"
+    },
+    "id": "album-15c3109b8c4c01743ef647ec7f72b0c3",
+    "language": "French",
+    "locks": [],
+    "releaseDate": "April 1974",
+    "releaseType": "Album",
+    "rym": {
+      "id": "33919",
+      "url": "https://rateyourmusic.com/release/album/harmonium/harmonium/"
+    },
+    "title": "Harmonium",
+    "trackCount": 8,
+    "tracks": [
+      {
+        "durationSeconds": 396,
+        "title": "Harmonium"
+      },
+      {
+        "durationSeconds": 265,
+        "title": "Si doucement"
+      },
+      {
+        "durationSeconds": 344,
+        "title": "Aujourd'hui, je dis bonjour à la vie"
+      },
+      {
+        "durationSeconds": 347,
+        "title": "Vieilles courroies"
+      },
+      {
+        "durationSeconds": 280,
+        "title": "Attends-moi"
+      },
+      {
+        "durationSeconds": 201,
+        "title": "Pour un instant"
+      },
+      {
+        "durationSeconds": 343,
+        "title": "De la chambre au salon"
+      },
+      {
+        "durationSeconds": 425,
+        "title": "Un musicien parmi tant d'autres"
+      }
+    ],
+    "year": 1974
+  },
+  {
     "artist": "John Coltrane",
     "avgTrackSeconds": 651,
     "douban": null,
@@ -43,5 +112,120 @@
       }
     ],
     "year": 1965
+  },
+  {
+    "artist": null,
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "3412862",
+      "url": "https://music.douban.com/subject/3412862/"
+    },
+    "durationSeconds": null,
+    "fieldSources": {
+      "douban": "douban",
+      "title": "douban"
+    },
+    "id": "album-83ed41d44a13b68a24aa579e797cd1b9",
+    "language": null,
+    "locks": [],
+    "releaseDate": null,
+    "releaseType": null,
+    "rym": null,
+    "title": "孤軍",
+    "trackCount": null,
+    "tracks": [],
+    "year": null
+  },
+  {
+    "artist": null,
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "1394762",
+      "url": "https://music.douban.com/subject/1394762/"
+    },
+    "durationSeconds": null,
+    "fieldSources": {
+      "douban": "douban",
+      "title": "douban"
+    },
+    "id": "album-856fdc10e08addc0bf54223d9a049110",
+    "language": null,
+    "locks": [],
+    "releaseDate": null,
+    "releaseType": null,
+    "rym": null,
+    "title": "Waltz For Debby",
+    "trackCount": null,
+    "tracks": [],
+    "year": null
+  },
+  {
+    "artist": null,
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "2076845",
+      "url": "https://music.douban.com/subject/2076845/"
+    },
+    "durationSeconds": null,
+    "fieldSources": {
+      "douban": "douban",
+      "title": "douban"
+    },
+    "id": "album-b9fc3c5ccabf8a171d248f9dec784306",
+    "language": null,
+    "locks": [],
+    "releaseDate": null,
+    "releaseType": null,
+    "rym": null,
+    "title": "Si On Avait Besoin d'une Cinquième Saison (If We Needed a Fifth Season)",
+    "trackCount": null,
+    "tracks": [],
+    "year": null
+  },
+  {
+    "artist": null,
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "1987330",
+      "url": "https://music.douban.com/subject/1987330/"
+    },
+    "durationSeconds": null,
+    "fieldSources": {
+      "douban": "douban",
+      "title": "douban"
+    },
+    "id": "album-e1d139ca4bf643b6c1bff091efc172f9",
+    "language": null,
+    "locks": [],
+    "releaseDate": null,
+    "releaseType": null,
+    "rym": null,
+    "title": "Pyramid",
+    "trackCount": null,
+    "tracks": [],
+    "year": null
+  },
+  {
+    "artist": null,
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "1416958",
+      "url": "https://music.douban.com/subject/1416958/"
+    },
+    "durationSeconds": null,
+    "fieldSources": {
+      "douban": "douban",
+      "title": "douban"
+    },
+    "id": "album-ee866bd9715da0137a323ca68794c1ee",
+    "language": null,
+    "locks": [],
+    "releaseDate": null,
+    "releaseType": null,
+    "rym": null,
+    "title": "All Things Must Pass",
+    "trackCount": null,
+    "tracks": [],
+    "year": null
   }
 ]

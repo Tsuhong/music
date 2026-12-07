@@ -71,5 +71,70 @@
     "ratingCount": 48941,
     "source": "rym",
     "updatedAt": "2026-12-07T08:35:27.952Z"
+  },
+  {
+    "albumId": "album-15c3109b8c4c01743ef647ec7f72b0c3",
+    "descriptors": [
+      "lush",
+      "acoustic",
+      "male vocalist",
+      "progressive",
+      "melodic",
+      "uplifting",
+      "rhythmic",
+      "warm",
+      "ethereal",
+      "peaceful",
+      "pastoral",
+      "spring",
+      "poetic",
+      "breakup",
+      "summer",
+      "passionate",
+      "soothing",
+      "optimistic",
+      "surreal",
+      "soft",
+      "melancholic",
+      "fantasy"
+    ],
+    "fieldSources": {
+      "albumId": "rym",
+      "descriptors": "rym",
+      "genres": "rym",
+      "ranks": "rym",
+      "rating": "rym",
+      "ratingCount": "rym",
+      "source": "rym",
+      "updatedAt": "rym"
+    },
+    "genres": [
+      "Progressive Folk",
+      "Folk Rock",
+      "Chanson québécoise"
+    ],
+    "id": "community-edb756faa9f8e5ada0c9ddb1d232b00e",
+    "locks": [],
+    "ranks": [
+      {
+        "position": 122,
+        "scope": "year",
+        "year": 1974
+      },
+      {
+        "position": 5652,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.73,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.46
+    },
+    "ratingCount": 1583,
+    "source": "rym",
+    "updatedAt": "2026-12-07T15:03:37.911Z"
   }
 ]
