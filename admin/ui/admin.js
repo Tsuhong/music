@@ -3,7 +3,6 @@ import { display, element, editForm, labels, option } from './forms.js';
 const $ = id => document.getElementById(id);
 let state;
 let selected;
-let currentDraft;
 let publishRevision;
 
 async function api(action, body) {
@@ -132,11 +131,15 @@ async function inputs(input) {
   return Promise.all(files.map(async file => ({ name: file.name, content: await file.text() })));
 }
 
-function renderImport(draft) {
+function renderImport(draft, reviewedDecisions = {}, saveCoversByDefault = true) {
   const section = $('import-results');
   section.replaceChildren(element('h3', '导入预览'));
   for (const error of draft.errors) section.append(element('p', error.file + ' · ' + error.message));
-  const decisions = { ...currentDraft.decisions };
+  const decisions = { ...reviewedDecisions };
+  const canSaveCover = ({ action, index }) => {
+    const source = draft.detail[index];
+    return action !== 'skip' && source.source === 'rym' && source.hasCover;
+  };
   for (const change of draft.changes) {
     const source = draft.detail[change.index];
     const block = element('article');
@@ -158,7 +161,7 @@ function renderImport(draft) {
       apply.disabled = true;
     });
     block.append(choice);
-    if (source.hasCover) block.append(element('p', '内嵌封面可在导入后单独确认保存。'));
+    if (canSaveCover(change)) block.append(element('p', '此文件包含可保存的内嵌封面。'));
     if (source.listening || change.diff) {
       const detail = element('details');
       detail.append(element('summary', '查看字段差异和原始短评'), element('pre', JSON.stringify({
@@ -169,30 +172,63 @@ function renderImport(draft) {
     section.append(block);
   }
   if (!draft.changes.length) return;
+
+  let saveCovers;
+  if (draft.changes.some(canSaveCover)) {
+    saveCovers = element('input', undefined, { type: 'checkbox', checked: saveCoversByDefault });
+    const label = element('label', undefined, { className: 'check' });
+    label.append(saveCovers, ' 随导入保存 RYM 封面（已有封面会先备份再替换）');
+    section.append(label);
+  }
+
   const apply = element('button', '确认写入', { disabled: draft.changes.some(change => change.action === 'match') });
   const check = element('button', '重新预览匹配');
   check.addEventListener('click', act(async () => {
     const result = await api('review', { token: draft.token, decisions });
-    currentDraft.decisions = decisions;
-    renderImport(result);
+    renderImport(result, decisions, saveCovers?.checked ?? saveCoversByDefault);
     return '已重新计算导入差异';
   }));
+
   apply.addEventListener('click', act(async () => {
-    if (!window.confirm('将预览中的记录写入本地正式数据库？')) return '已取消';
-    const saved = await api('apply', { token: draft.token, decisions: currentDraft.decisions, confirmed: true });
-    await refresh();
+    const autoSave = saveCovers?.checked === true;
+    const message = autoSave
+      ? '将预览中的记录写入本地数据库，并保存允许公开的内嵌封面？已有封面会先备份再替换。'
+      : '将预览中的记录写入本地正式数据库？';
+    if (!window.confirm(message)) return '已取消';
+
+    const saved = await api('apply', { token: draft.token, decisions: reviewedDecisions, confirmed: true });
     section.replaceChildren(element('p', '导入已写入本地数据库。'));
-    for (const change of saved.result) {
-      if (change.action === 'skip' || !draft.detail[change.index].hasCover) continue;
-      const cover = element('button', '保存封面 · ' + change.title);
+    let failedCovers = 0;
+
+    for (const change of saved.result.filter(canSaveCover)) {
+      const saveCover = () => api('import-cover', { token: draft.token, index: change.index, confirmed: true });
+      if (autoSave) {
+        try {
+          await saveCover();
+          continue;
+        } catch (error) {
+          failedCovers++;
+          section.append(element('p', change.title + ' · 封面保存失败：' + error.message));
+        }
+      }
+
+      const cover = element('button', (autoSave ? '重试保存封面 · ' : '保存封面 · ') + change.title);
       cover.addEventListener('click', act(async () => {
         if (!window.confirm('确认这张封面允许公开？')) return '已取消';
-        await api('import-cover', { token: draft.token, index: change.index, confirmed: true });
+        await saveCover();
+        cover.remove();
         return '封面已保存为 WebP';
       }));
       section.append(cover);
     }
-    return '导入完成';
+
+    const result = failedCovers ? '导入完成，有封面保存失败' : '导入完成';
+    try {
+      await refresh();
+    } catch (error) {
+      return result + '。资料列表刷新失败：' + error.message;
+    }
+    return result;
   }));
   section.append(check, apply);
 }
@@ -243,7 +279,6 @@ $('import-form').addEventListener('submit', act(async () => {
     source, files: await inputs('files'), remote: source === 'douban' && $('remote').checked,
     personal: source === 'rym' && $('personal').checked
   });
-  currentDraft = { decisions: {} };
   await refresh();
   renderImport(draft);
   return '已生成导入预览';
