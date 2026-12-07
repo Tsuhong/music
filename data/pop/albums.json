@@ -160,6 +160,54 @@
     "year": null
   },
   {
+    "artist": "Herbie Hancock",
+    "avgTrackSeconds": 624,
+    "douban": null,
+    "durationSeconds": 2498,
+    "fieldSources": {
+      "artist": "rym",
+      "avgTrackSeconds": "rym",
+      "durationSeconds": "rym",
+      "releaseDate": "rym",
+      "releaseType": "rym",
+      "rym": "rym",
+      "title": "rym",
+      "trackCount": "rym",
+      "tracks": "rym",
+      "year": "rym"
+    },
+    "id": "album-963f0d1032b269af69d1126dc457dceb",
+    "language": null,
+    "locks": [],
+    "releaseDate": "26 October 1973",
+    "releaseType": "Album",
+    "rym": {
+      "id": "4597",
+      "url": "https://rateyourmusic.com/release/album/herbie-hancock/head-hunters/"
+    },
+    "title": "Head Hunters",
+    "trackCount": 4,
+    "tracks": [
+      {
+        "durationSeconds": 941,
+        "title": "Chameleon"
+      },
+      {
+        "durationSeconds": 389,
+        "title": "Watermelon Man"
+      },
+      {
+        "durationSeconds": 618,
+        "title": "Sly"
+      },
+      {
+        "durationSeconds": 550,
+        "title": "Vein Melter"
+      }
+    ],
+    "year": 1973
+  },
+  {
     "artist": null,
     "avgTrackSeconds": null,
     "douban": {

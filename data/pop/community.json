@@ -68,9 +68,9 @@
       "source": "rym",
       "value": 8.6
     },
-    "ratingCount": 48941,
+    "ratingCount": 48947,
     "source": "rym",
-    "updatedAt": "2026-12-07T08:35:27.952Z"
+    "updatedAt": "2026-12-07T15:25:27.508Z"
   },
   {
     "albumId": "album-15c3109b8c4c01743ef647ec7f72b0c3",
@@ -135,6 +135,77 @@
     },
     "ratingCount": 1583,
     "source": "rym",
-    "updatedAt": "2026-12-07T15:03:37.911Z"
+    "updatedAt": "2026-12-07T15:45:03.626Z"
+  },
+  {
+    "albumId": "album-963f0d1032b269af69d1126dc457dceb",
+    "descriptors": [
+      "instrumental",
+      "rhythmic",
+      "playful",
+      "energetic",
+      "improvisation",
+      "happy",
+      "psychedelic",
+      "progressive",
+      "warm",
+      "uplifting",
+      "quirky",
+      "hypnotic",
+      "bouncy",
+      "lush",
+      "bassy",
+      "melodic",
+      "punchy",
+      "mellow",
+      "tropical",
+      "nocturnal",
+      "jamming",
+      "sensual",
+      "suspenseful",
+      "summer",
+      "polyrhythm",
+      "futuristic",
+      "atmospheric"
+    ],
+    "fieldSources": {
+      "albumId": "rym",
+      "descriptors": "rym",
+      "genres": "rym",
+      "ranks": "rym",
+      "rating": "rym",
+      "ratingCount": "rym",
+      "source": "rym",
+      "updatedAt": "rym"
+    },
+    "genres": [
+      "Jazz-Funk",
+      "Jazz Fusion",
+      "Afrofuturism",
+      "Deep Funk"
+    ],
+    "id": "community-f53394389ba29ff08a4d2dcea1a817c3",
+    "locks": [],
+    "ranks": [
+      {
+        "position": 5,
+        "scope": "year",
+        "year": 1973
+      },
+      {
+        "position": 187,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.04,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.08
+    },
+    "ratingCount": 27193,
+    "source": "rym",
+    "updatedAt": "2026-12-07T15:38:34.898Z"
   }
 ]
