@@ -219,7 +219,10 @@ function Group({ title, list, sel, set, mode, setMode }: {
     set: (x: string[]) => void;
     mode: Mode;
     setMode: (x: Mode) => void;
-}) { return <fieldset><legend><b>{title}</b><span>{sel.length ? `已选 ${sel.length}` : '全部'}</span><i><button className={mode === 'any' ? 'active' : ''} onClick={() => setMode('any')}>并集</button><button className={mode === 'all' ? 'active' : ''} onClick={() => setMode('all')}>交集</button></i><button onClick={() => set([])}>清空{title}</button></legend><div>{list.map(([x, n]) => <button aria-pressed={sel.includes(x)} className={sel.includes(x) ? 'active' : ''} onClick={() => set(sel.includes(x) ? sel.filter(v => v !== x) : [...sel, x])} key={x}>{x}<sup>{n}</sup></button>)}</div></fieldset>; }
+}) {
+    const sorted = useMemo(() => [...list].sort(([a], [b]) => a.localeCompare(b, 'en')), [list]);
+    return <fieldset><legend><b>{title}</b><span>{sel.length ? `已选 ${sel.length}` : '全部'}</span><i><button className={mode === 'any' ? 'active' : ''} onClick={() => setMode('any')}>并集</button><button className={mode === 'all' ? 'active' : ''} onClick={() => setMode('all')}>交集</button></i><button onClick={() => set([])}>清空{title}</button></legend><div>{sorted.map(([x, n]) => <button aria-pressed={sel.includes(x)} className={sel.includes(x) ? 'active' : ''} onClick={() => set(sel.includes(x) ? sel.filter(v => v !== x) : [...sel, x])} key={x}>{x}<sup>{n}</sup></button>)}</div></fieldset>;
+}
 function Home({ data, go, open }: {
     data: Album[];
     go: (n: number) => void;
