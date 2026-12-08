@@ -1,5 +1,125 @@
 [
   {
+    "albumId": "album-b9fc3c5ccabf8a171d248f9dec784306",
+    "descriptors": [
+      "pastoral",
+      "warm",
+      "melodic",
+      "spring",
+      "progressive",
+      "lush",
+      "concept album",
+      "uplifting",
+      "male vocalist",
+      "acoustic",
+      "seasonal",
+      "romantic",
+      "peaceful",
+      "playful",
+      "soft",
+      "nature",
+      "folklore",
+      "surreal",
+      "ethereal",
+      "mellow",
+      "fantasy",
+      "plants",
+      "soothing",
+      "calm",
+      "autumn"
+    ],
+    "fieldSources": {
+      "albumId": "rym",
+      "descriptors": "rym",
+      "genres": "rym",
+      "ranks": "rym",
+      "rating": "rym",
+      "ratingCount": "rym",
+      "source": "rym",
+      "updatedAt": "rym"
+    },
+    "genres": [
+      "Progressive Folk",
+      "Symphonic Prog",
+      "French-Canadian Folk Music",
+      "Chanson québécoise"
+    ],
+    "id": "community-09a235c81d5a552b4baaea88278c32d5",
+    "locks": [],
+    "ranks": [
+      {
+        "position": 1528,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.24,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.48
+    },
+    "ratingCount": 83,
+    "source": "rym",
+    "updatedAt": "2026-12-08T06:34:06.321Z"
+  },
+  {
+    "albumId": "album-856fdc10e08addc0bf54223d9a049110",
+    "descriptors": [
+      "mellow",
+      "instrumental",
+      "soothing",
+      "romantic",
+      "nocturnal",
+      "improvisation",
+      "calm",
+      "urban",
+      "technical",
+      "bittersweet",
+      "atmospheric",
+      "peaceful",
+      "soft",
+      "warm",
+      "introspective",
+      "melancholic",
+      "melodic",
+      "smooth",
+      "rain"
+    ],
+    "fieldSources": {
+      "albumId": "rym",
+      "descriptors": "rym",
+      "genres": "rym",
+      "ranks": "rym",
+      "rating": "rym",
+      "ratingCount": "rym",
+      "source": "rym",
+      "updatedAt": "rym"
+    },
+    "genres": [
+      "Cool Jazz",
+      "Modal Jazz"
+    ],
+    "id": "community-1c0e7c1d89285d0cd5b11716e7e9ced7",
+    "locks": [],
+    "ranks": [
+      {
+        "position": 921,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.05,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.1
+    },
+    "ratingCount": 7559,
+    "source": "rym",
+    "updatedAt": "2026-12-08T06:34:27.553Z"
+  },
+  {
     "albumId": "album-62e3053f2cf5f3ab2200a663cec96619",
     "descriptors": [
       "spiritual",
@@ -71,6 +191,180 @@
     "ratingCount": 48947,
     "source": "rym",
     "updatedAt": "2026-12-07T15:25:27.508Z"
+  },
+  {
+    "albumId": "album-83ed41d44a13b68a24aa579e797cd1b9",
+    "descriptors": [
+      "energetic",
+      "dense",
+      "improvisation",
+      "warm",
+      "melodic",
+      "atmospheric",
+      "instrumental"
+    ],
+    "fieldSources": {
+      "albumId": "rym",
+      "descriptors": "rym",
+      "genres": "rym",
+      "ranks": "rym",
+      "rating": "rym",
+      "ratingCount": "rym",
+      "source": "rym",
+      "updatedAt": "rym"
+    },
+    "genres": [
+      "Progressive Big Band",
+      "Post-Bop",
+      "Third Stream"
+    ],
+    "id": "community-468b02f7e32236dfd89c62de919a80f2",
+    "locks": [],
+    "ranks": [
+      {
+        "position": 852,
+        "scope": "year",
+        "year": 1974
+      }
+    ],
+    "rating": {
+      "original": 3.77,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.54
+    },
+    "ratingCount": 95,
+    "source": "rym",
+    "updatedAt": "2026-12-08T06:34:45.792Z"
+  },
+  {
+    "albumId": "album-ee866bd9715da0137a323ca68794c1ee",
+    "descriptors": [
+      "Wall of Sound",
+      "spiritual",
+      "uplifting",
+      "existential",
+      "introspective",
+      "religious",
+      "passionate",
+      "melodic",
+      "male vocalist",
+      "autumn",
+      "mellow",
+      "optimistic",
+      "bittersweet",
+      "pastoral",
+      "Hindu",
+      "psychedelic",
+      "sentimental",
+      "love",
+      "warm",
+      "longing",
+      "poetic",
+      "lush",
+      "nature",
+      "ethereal",
+      "death",
+      "eclectic",
+      "spring",
+      "dense",
+      "altruistic",
+      "pacifism",
+      "cozy",
+      "peaceful",
+      "compassionate",
+      "atmospheric",
+      "maximalist",
+      "daytime",
+      "jamming",
+      "conscious",
+      "morning",
+      "courage",
+      "friendship",
+      "reincarnation"
+    ],
+    "fieldSources": {
+      "albumId": "rym",
+      "descriptors": "rym",
+      "genres": "rym",
+      "ranks": "rym",
+      "rating": "rym",
+      "ratingCount": "rym",
+      "source": "rym",
+      "updatedAt": "rym"
+    },
+    "genres": [
+      "Pop Rock",
+      "Singer-Songwriter",
+      "Folk Rock",
+      "Jam Band",
+      "Psychedelic Pop",
+      "Cosmic Country"
+    ],
+    "id": "community-5f10ecb5375d005f2dfbeeef9a0a7290",
+    "locks": [],
+    "ranks": [
+      {
+        "position": 4,
+        "scope": "year",
+        "year": 1970
+      },
+      {
+        "position": 111,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.13,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.26
+    },
+    "ratingCount": 27014,
+    "source": "rym",
+    "updatedAt": "2026-12-08T06:33:18.657Z"
+  },
+  {
+    "albumId": "album-e1d139ca4bf643b6c1bff091efc172f9",
+    "descriptors": [
+      "instrumental",
+      "acoustic",
+      "improvisation",
+      "repetitive"
+    ],
+    "fieldSources": {
+      "albumId": "rym",
+      "descriptors": "rym",
+      "genres": "rym",
+      "ranks": "rym",
+      "rating": "rym",
+      "ratingCount": "rym",
+      "source": "rym",
+      "updatedAt": "rym"
+    },
+    "genres": [
+      "Cool Jazz",
+      "Third Stream"
+    ],
+    "id": "community-8aab4fc6c74081a9b88aa543d6760bb3",
+    "locks": [],
+    "ranks": [
+      {
+        "position": 100,
+        "scope": "year",
+        "year": 1960
+      }
+    ],
+    "rating": {
+      "original": 3.53,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.06
+    },
+    "ratingCount": 464,
+    "source": "rym",
+    "updatedAt": "2026-12-08T06:33:46.398Z"
   },
   {
     "albumId": "album-15c3109b8c4c01743ef647ec7f72b0c3",

@@ -11,19 +11,27 @@
     "fieldSources": {
       "albumId": "douban",
       "alternateRating": "douban",
-      "needsReview": "douban",
+      "listenedOn": "manual",
+      "needsReview": "manual",
+      "rating": "manual",
       "source": "douban",
       "sourceKey": "douban"
     },
     "id": "listen-2982e328fcdef407150c9a60dd89a184",
-    "listenedOn": null,
-    "locks": [],
-    "needsReview": [
+    "listenedOn": "2026-07-06",
+    "locks": [
       "listenedOn",
+      "needsReview",
       "rating"
     ],
+    "needsReview": [],
     "publicComment": false,
-    "rating": null,
+    "rating": {
+      "original": 9,
+      "scale": 10,
+      "source": "manual",
+      "value": 9
+    },
     "source": "douban",
     "sourceKey": "source-6972b2f5a802cad81a2862e5d314043d"
   },
@@ -39,19 +47,27 @@
     "fieldSources": {
       "albumId": "douban",
       "alternateRating": "douban",
-      "needsReview": "douban",
+      "listenedOn": "manual",
+      "needsReview": "manual",
+      "rating": "manual",
       "source": "douban",
       "sourceKey": "douban"
     },
     "id": "listen-73f95deaeb4e53a05ad09005e67f392f",
-    "listenedOn": null,
-    "locks": [],
-    "needsReview": [
+    "listenedOn": "2026-07-05",
+    "locks": [
       "listenedOn",
+      "needsReview",
       "rating"
     ],
+    "needsReview": [],
     "publicComment": false,
-    "rating": null,
+    "rating": {
+      "original": 7.9,
+      "scale": 10,
+      "source": "manual",
+      "value": 7.9
+    },
     "source": "douban",
     "sourceKey": "source-7b58a67770c532d72ed92b807b3e72ab"
   },
@@ -67,19 +83,26 @@
     "fieldSources": {
       "albumId": "douban",
       "alternateRating": "douban",
-      "needsReview": "douban",
+      "listenedOn": "manual",
+      "needsReview": "manual",
+      "rating": "manual",
       "source": "douban",
       "sourceKey": "douban"
     },
     "id": "listen-7d53a1e89f5e3021c728955de01bd97b",
-    "listenedOn": null,
-    "locks": [],
-    "needsReview": [
+    "listenedOn": "2026-06-26",
+    "locks": [
       "listenedOn",
       "rating"
     ],
+    "needsReview": [],
     "publicComment": false,
-    "rating": null,
+    "rating": {
+      "original": 8.2,
+      "scale": 10,
+      "source": "manual",
+      "value": 8.2
+    },
     "source": "douban",
     "sourceKey": "source-b8b1e2f86250d6aa1f72f971e89ec3a9"
   },
@@ -95,19 +118,27 @@
     "fieldSources": {
       "albumId": "douban",
       "alternateRating": "douban",
-      "needsReview": "douban",
+      "listenedOn": "manual",
+      "needsReview": "manual",
+      "rating": "manual",
       "source": "douban",
       "sourceKey": "douban"
     },
     "id": "listen-81dad88e21e40318c08a6fa9536a68fe",
-    "listenedOn": null,
-    "locks": [],
-    "needsReview": [
+    "listenedOn": "2026-07-29",
+    "locks": [
       "listenedOn",
+      "needsReview",
       "rating"
     ],
+    "needsReview": [],
     "publicComment": false,
-    "rating": null,
+    "rating": {
+      "original": 8.5,
+      "scale": 10,
+      "source": "manual",
+      "value": 8.5
+    },
     "source": "douban",
     "sourceKey": "source-6d1360a026ca16178e01ac743bd874aa"
   },
@@ -123,19 +154,27 @@
     "fieldSources": {
       "albumId": "douban",
       "alternateRating": "douban",
-      "needsReview": "douban",
+      "listenedOn": "manual",
+      "needsReview": "manual",
+      "rating": "manual",
       "source": "douban",
       "sourceKey": "douban"
     },
     "id": "listen-c401230fe5ec3c3ad1ab0caa1e9c8e21",
-    "listenedOn": null,
-    "locks": [],
-    "needsReview": [
+    "listenedOn": "2026-07-06",
+    "locks": [
       "listenedOn",
+      "needsReview",
       "rating"
     ],
+    "needsReview": [],
     "publicComment": false,
-    "rating": null,
+    "rating": {
+      "original": 9,
+      "scale": 10,
+      "source": "manual",
+      "value": 9
+    },
     "source": "douban",
     "sourceKey": "source-aada5102675f1ca011e0250cb6d3cf3b"
   },
@@ -151,19 +190,27 @@
     "fieldSources": {
       "albumId": "douban",
       "alternateRating": "douban",
-      "needsReview": "douban",
+      "listenedOn": "manual",
+      "needsReview": "manual",
+      "rating": "manual",
       "source": "douban",
       "sourceKey": "douban"
     },
     "id": "listen-d5871d310b7f19f4b9a9125a4eba837e",
-    "listenedOn": null,
-    "locks": [],
-    "needsReview": [
+    "listenedOn": "2026-06-22",
+    "locks": [
       "listenedOn",
+      "needsReview",
       "rating"
     ],
+    "needsReview": [],
     "publicComment": false,
-    "rating": null,
+    "rating": {
+      "original": 8.7,
+      "scale": 10,
+      "source": "manual",
+      "value": 8.7
+    },
     "source": "douban",
     "sourceKey": "source-f66555a6d0e1fe7b09ceaa4687a7fc93"
   }

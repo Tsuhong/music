@@ -114,50 +114,120 @@
     "year": 1965
   },
   {
-    "artist": null,
-    "avgTrackSeconds": null,
+    "artist": "Toshiko Akiyoshi - Lew Tabackin Big Band",
+    "avgTrackSeconds": 495,
     "douban": {
       "id": "3412862",
       "url": "https://music.douban.com/subject/3412862/"
     },
-    "durationSeconds": null,
+    "durationSeconds": 2476,
     "fieldSources": {
+      "artist": "rym",
+      "avgTrackSeconds": "rym",
       "douban": "douban",
-      "title": "douban"
+      "durationSeconds": "rym",
+      "releaseDate": "rym",
+      "releaseType": "rym",
+      "rym": "rym",
+      "title": "douban",
+      "trackCount": "rym",
+      "tracks": "rym",
+      "year": "rym"
     },
     "id": "album-83ed41d44a13b68a24aa579e797cd1b9",
     "language": null,
     "locks": [],
-    "releaseDate": null,
-    "releaseType": null,
-    "rym": null,
+    "releaseDate": "August 1974",
+    "releaseType": "Album",
+    "rym": {
+      "id": "183679",
+      "url": "https://rateyourmusic.com/release/album/toshiko-akiyoshi-lew-tabackin-big-band/kogun/"
+    },
     "title": "孤軍",
-    "trackCount": null,
-    "tracks": [],
-    "year": null
+    "trackCount": 5,
+    "tracks": [
+      {
+        "durationSeconds": 550,
+        "title": "Elegy"
+      },
+      {
+        "durationSeconds": 623,
+        "title": "Memory"
+      },
+      {
+        "durationSeconds": 406,
+        "title": "Kogun"
+      },
+      {
+        "durationSeconds": 346,
+        "title": "American Ballad"
+      },
+      {
+        "durationSeconds": 551,
+        "title": "Henpecked Old Man"
+      }
+    ],
+    "year": 1974
   },
   {
-    "artist": null,
-    "avgTrackSeconds": null,
+    "artist": "Bill Evans Trio",
+    "avgTrackSeconds": 382,
     "douban": {
       "id": "1394762",
       "url": "https://music.douban.com/subject/1394762/"
     },
-    "durationSeconds": null,
+    "durationSeconds": 2295,
     "fieldSources": {
+      "artist": "rym",
+      "avgTrackSeconds": "rym",
       "douban": "douban",
-      "title": "douban"
+      "durationSeconds": "rym",
+      "releaseDate": "rym",
+      "releaseType": "rym",
+      "rym": "rym",
+      "title": "douban",
+      "trackCount": "rym",
+      "tracks": "rym",
+      "year": "rym"
     },
     "id": "album-856fdc10e08addc0bf54223d9a049110",
     "language": null,
     "locks": [],
-    "releaseDate": null,
-    "releaseType": null,
-    "rym": null,
+    "releaseDate": "1962",
+    "releaseType": "Album",
+    "rym": {
+      "id": "11215",
+      "url": "https://rateyourmusic.com/release/album/bill-evans-trio/waltz-for-debby/"
+    },
     "title": "Waltz For Debby",
-    "trackCount": null,
-    "tracks": [],
-    "year": null
+    "trackCount": 6,
+    "tracks": [
+      {
+        "durationSeconds": 296,
+        "title": "My Foolish Heart"
+      },
+      {
+        "durationSeconds": 414,
+        "title": "Waltz for Debby"
+      },
+      {
+        "durationSeconds": 455,
+        "title": "Detour Ahead"
+      },
+      {
+        "durationSeconds": 431,
+        "title": "My Romance"
+      },
+      {
+        "durationSeconds": 302,
+        "title": "Some Other Time"
+      },
+      {
+        "durationSeconds": 397,
+        "title": "Milestones"
+      }
+    ],
+    "year": 1962
   },
   {
     "artist": "Herbie Hancock",
@@ -208,72 +278,248 @@
     "year": 1973
   },
   {
-    "artist": null,
-    "avgTrackSeconds": null,
+    "artist": "Harmonium",
+    "avgTrackSeconds": 498,
     "douban": {
       "id": "2076845",
       "url": "https://music.douban.com/subject/2076845/"
     },
-    "durationSeconds": null,
+    "durationSeconds": 2489,
     "fieldSources": {
+      "artist": "rym",
+      "avgTrackSeconds": "rym",
       "douban": "douban",
-      "title": "douban"
+      "durationSeconds": "rym",
+      "releaseDate": "rym",
+      "releaseType": "rym",
+      "rym": "rym",
+      "title": "douban",
+      "trackCount": "rym",
+      "tracks": "rym",
+      "year": "rym"
     },
     "id": "album-b9fc3c5ccabf8a171d248f9dec784306",
     "language": null,
     "locks": [],
-    "releaseDate": null,
-    "releaseType": null,
-    "rym": null,
+    "releaseDate": "30 September 1991",
+    "releaseType": "Album",
+    "rym": {
+      "id": "650610",
+      "url": "https://rateyourmusic.com/release/album/harmonium/si-on-avait-besoin-dune-cinquieme-saison-2/"
+    },
     "title": "Si On Avait Besoin d'une Cinquième Saison (If We Needed a Fifth Season)",
-    "trackCount": null,
-    "tracks": [],
-    "year": null
+    "trackCount": 5,
+    "tracks": [
+      {
+        "durationSeconds": 335,
+        "title": "Vert"
+      },
+      {
+        "durationSeconds": 206,
+        "title": "Dixie"
+      },
+      {
+        "durationSeconds": 627,
+        "title": "Depuis l'automne"
+      },
+      {
+        "durationSeconds": 290,
+        "title": "En pleine face"
+      },
+      {
+        "durationSeconds": 1031,
+        "title": "Histoires sans paroles"
+      }
+    ],
+    "year": 1991
   },
   {
-    "artist": null,
-    "avgTrackSeconds": null,
+    "artist": "The Modern Jazz Quartet",
+    "avgTrackSeconds": 366,
     "douban": {
       "id": "1987330",
       "url": "https://music.douban.com/subject/1987330/"
     },
-    "durationSeconds": null,
+    "durationSeconds": 2195,
     "fieldSources": {
+      "artist": "rym",
+      "avgTrackSeconds": "rym",
       "douban": "douban",
-      "title": "douban"
+      "durationSeconds": "rym",
+      "releaseDate": "rym",
+      "releaseType": "rym",
+      "rym": "rym",
+      "title": "douban",
+      "trackCount": "rym",
+      "tracks": "rym",
+      "year": "rym"
     },
     "id": "album-e1d139ca4bf643b6c1bff091efc172f9",
     "language": null,
     "locks": [],
-    "releaseDate": null,
-    "releaseType": null,
-    "rym": null,
+    "releaseDate": "March 1960",
+    "releaseType": "Album",
+    "rym": {
+      "id": "167621",
+      "url": "https://rateyourmusic.com/release/album/the-modern-jazz-quartet/pyramid/"
+    },
     "title": "Pyramid",
-    "trackCount": null,
-    "tracks": [],
-    "year": null
+    "trackCount": 6,
+    "tracks": [
+      {
+        "durationSeconds": 150,
+        "title": "Vendome"
+      },
+      {
+        "durationSeconds": 646,
+        "title": "Pyramid"
+      },
+      {
+        "durationSeconds": 302,
+        "title": "It Don't Mean a Thing (If It Ain't Got That Swing)"
+      },
+      {
+        "durationSeconds": 274,
+        "title": "Django"
+      },
+      {
+        "durationSeconds": 375,
+        "title": "How High the Moon"
+      },
+      {
+        "durationSeconds": 448,
+        "title": "Romaine"
+      }
+    ],
+    "year": 1960
   },
   {
-    "artist": null,
-    "avgTrackSeconds": null,
+    "artist": "George Harrison",
+    "avgTrackSeconds": 270,
     "douban": {
       "id": "1416958",
       "url": "https://music.douban.com/subject/1416958/"
     },
-    "durationSeconds": null,
+    "durationSeconds": 6213,
     "fieldSources": {
+      "artist": "rym",
+      "avgTrackSeconds": "rym",
       "douban": "douban",
-      "title": "douban"
+      "durationSeconds": "rym",
+      "language": "rym",
+      "releaseDate": "rym",
+      "releaseType": "rym",
+      "rym": "rym",
+      "title": "douban",
+      "trackCount": "rym",
+      "tracks": "rym",
+      "year": "rym"
     },
     "id": "album-ee866bd9715da0137a323ca68794c1ee",
-    "language": null,
+    "language": "English",
     "locks": [],
-    "releaseDate": null,
-    "releaseType": null,
-    "rym": null,
+    "releaseDate": "30 November 1970",
+    "releaseType": "Album",
+    "rym": {
+      "id": "2264",
+      "url": "https://rateyourmusic.com/release/album/george-harrison/all-things-must-pass/"
+    },
     "title": "All Things Must Pass",
-    "trackCount": null,
-    "tracks": [],
-    "year": null
+    "trackCount": 23,
+    "tracks": [
+      {
+        "durationSeconds": 170,
+        "title": "I'd Have You Anytime"
+      },
+      {
+        "durationSeconds": 279,
+        "title": "My Sweet Lord"
+      },
+      {
+        "durationSeconds": 335,
+        "title": "Wah-Wah"
+      },
+      {
+        "durationSeconds": 430,
+        "title": "Isn't It a Pity (Version One)"
+      },
+      {
+        "durationSeconds": 258,
+        "title": "What Is Life"
+      },
+      {
+        "durationSeconds": 267,
+        "title": "If Not for You"
+      },
+      {
+        "durationSeconds": 183,
+        "title": "Behind That Locked Door"
+      },
+      {
+        "durationSeconds": 295,
+        "title": "Let It Down"
+      },
+      {
+        "durationSeconds": 172,
+        "title": "Run of the Mill"
+      },
+      {
+        "durationSeconds": 227,
+        "title": "Beware of Darkness"
+      },
+      {
+        "durationSeconds": 183,
+        "title": "Apple Scruffs"
+      },
+      {
+        "durationSeconds": 227,
+        "title": "Ballad of Sir Frankie Crisp (Let It Roll)"
+      },
+      {
+        "durationSeconds": 164,
+        "title": "Awaiting on You All"
+      },
+      {
+        "durationSeconds": 226,
+        "title": "All Things Must Pass"
+      },
+      {
+        "durationSeconds": 294,
+        "title": "I Dig Love"
+      },
+      {
+        "durationSeconds": 215,
+        "title": "Art of Dying"
+      },
+      {
+        "durationSeconds": 286,
+        "title": "Isn't It a Pity (Version Two)"
+      },
+      {
+        "durationSeconds": 346,
+        "title": "Hear Me Lord"
+      },
+      {
+        "durationSeconds": 667,
+        "title": "Out of the Blue"
+      },
+      {
+        "durationSeconds": 49,
+        "title": "It's Johnny's Birthday"
+      },
+      {
+        "durationSeconds": 195,
+        "title": "Plug Me In"
+      },
+      {
+        "durationSeconds": 419,
+        "title": "I Remember Jeep"
+      },
+      {
+        "durationSeconds": 326,
+        "title": "Thanks for the Pepperoni"
+      }
+    ],
+    "year": 1970
   }
 ]
