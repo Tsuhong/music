@@ -1,16 +1,16 @@
 export const ambient = {
   storageKey: 'chroma-ambient-motion',
   background: 8,
-  strength: .12,
-  detailStrength: .20,
+  strength: .32,
+  detailStrength: .40,
   staticStrength: .08,
   scale: 2.35,
-  speed: .042,
+  speed: .125,
   transitionMs: 3000,
   settleMs: 320,
   resolution: 176,
   lowResolution: 112,
-  fps: 24,
+  fps: 30,
   lowFps: 15,
 } as const;
 
@@ -65,7 +65,7 @@ function field(x: number, y: number, time: number) {
 
 function darkColor(hue: number, saturation: number, lightness: number): Color {
   const l = .27 + .19 * (lightness / 100);
-  const s = .24 + .30 * (saturation / 100);
+  const s = Math.max(0, Math.min(1, (.24 + .30 * (saturation / 100)) * 1.15));
   const chroma = (1 - Math.abs(2 * l - 1)) * s;
   const channel = (n: number) => {
     const k = (n + hue / 30) % 12;
@@ -126,7 +126,7 @@ export function paintAmbient(image: ImageData, time: number, ramp: Float32Array)
     for (let x = 0; x < width; x++, offset += 4) {
       const px = x * scale, py = y * scale;
       const blend = Math.max(0, Math.min(1, .5 + .94 * field(px, py, time)));
-      const density = Math.max(0, Math.min(1, .46 + .86 * field(px + 31, py + 17, time + 23)));
+      const density = Math.max(0, Math.min(1, .53 + .86 * field(px + 31, py + 17, time + 23)));
       const mask = smooth(density) * .85;
       const sample = Math.round(blend * (rampSize - 1)) * 3;
       for (let channel = 0; channel < 3; channel++) {
