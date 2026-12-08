@@ -3,6 +3,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { root } from '../../tools/config.mjs';
 import { catalog, defaults } from '../../shared/schemas/music.mjs';
+import { preferredCommunity } from '../../shared/utils/listening.mjs';
+import { formatDay, listeningEvents } from '../../shared/utils/listening-timeline.mjs';
+import { analyzeStyleMoments } from '../../shared/utils/style-moments.mjs';
 import { digest, manualDelete, manualSave, storage } from '../../tools/storage/database.mjs';
 import { changeCover, validateCovers } from '../../tools/storage/covers.mjs';
 import { preview, review, applyImport, applyImportedCover } from '../../tools/importers/drafts.mjs';
@@ -29,7 +32,16 @@ const validate = () => {
 };
 const snapshot = () => {
   const data = storage.read();
-  return { data, revision: digest(data), fields: Object.fromEntries(Object.keys(catalog).map(kind => [kind, defaults(kind)])) };
+  const community = Map.groupBy(data['pop/community'], row => row.albumId);
+  const listening = Map.groupBy(data['pop/listening'], row => row.albumId);
+  const events = listeningEvents(data['pop/albums'].map(({ id }) => {
+    const source = preferredCommunity(community.get(id) ?? []);
+    return { id, genres: source?.genres ?? [], descriptors: source?.descriptors ?? [], listening: listening.get(id) ?? [] };
+  }));
+  const automaticMoments = analyzeStyleMoments(events).map(({ id, title, start, end }) =>
+    ({ id, title, startsOn: formatDay(start), endsOn: formatDay(end - 1) }));
+  return { data, automaticMoments, revision: digest(data),
+    fields: Object.fromEntries(Object.keys(catalog).map(kind => [kind, defaults(kind)])) };
 };
 
 const actions = {

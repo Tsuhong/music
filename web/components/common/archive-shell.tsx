@@ -197,7 +197,6 @@ export default function ArchiveShell() {
     <canvas className="ambientCanvas" ref={canvasRef} aria-hidden="true" hidden />
     <header className="siteNav">
       <div className="siteNavInner">
-        <Link className="siteBrand" href="/music/" aria-label="CHROMA · 音乐首页">CHROMA</Link>
         <nav className="siteLinks" aria-label="全站导航">
           {links.map(([href, label]) => <Link key={href} href={href}
             aria-current={pathname === href || pathname + '/' === href || (href === '/music/' && pathname === '/') ? 'page' : undefined}>

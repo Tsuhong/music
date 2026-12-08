@@ -1,0 +1,244 @@
+.popArchive .strataHeading h2 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  font: clamp(21px, 3vw, 34px) var(--font-heading);
+}
+.popArchive .strataHeading p,
+.popArchive .strataCaption {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.popArchive .releaseStrata, .popArchive .currentsBody {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+}
+.popArchive .timelineChart.currentsChart {
+  grid-template-columns: minmax(0, 1fr);
+}
+.popArchive .currentsChart > .timelineNote, .popArchive .currentsChart > .currentsBody {
+  grid-column: 1;
+}
+.popArchive .liquidStrata {
+  position: relative;
+  height: clamp(300px, 56vh, 600px);
+  min-width: 0;
+  isolation: isolate;
+}
+.popArchive .currentsPlot .liquidStrata { height: clamp(275px, 50vh, 520px); }
+.popArchive .strataSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.popArchive .strataSvg.isPannable, .popArchive .navigatorTrack { touch-action: pan-y pinch-zoom; cursor: grab; }
+.popArchive .strataSvg.isPannable:active, .popArchive .navigatorTrack:active { cursor: grabbing; }
+.popArchive .strataSvg text { fill: var(--text-secondary); font: 11px var(--font-text); }
+.popArchive .strataGrid { stroke: var(--chart-grid); stroke-width: 1; }
+.popArchive .strataBaseline { stroke: var(--border-control); stroke-opacity: .8; }
+.popArchive .strataGuide { stroke: #9cbbdb; stroke-opacity: .55; stroke-dasharray: 3 4; }
+.popArchive .strataFill { fill-opacity: .40; }
+.popArchive .strataOutline { stroke-opacity: .80; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.popArchive .strataLayer {
+  transition: opacity var(--motion-feedback);
+}
+.popArchive .strataLayers { animation: strata-enter 180ms ease-out; }
+@keyframes strata-enter { from { opacity: .55; } to { opacity: 1; } }
+.popArchive .strataLayer.isMuted { opacity: .42; }
+.popArchive .strataLayer.isActive .strataFill { fill-opacity: .59; }
+
+.popArchive .strataTip, .popArchive .momentDetails {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-popover);
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.popArchive .strataTip {
+  position: absolute;
+  top: 36px;
+  z-index: 3;
+  width: min(244px, calc(100% - 8px));
+}
+.popArchive :is(.strataTip, .momentDetails) > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.popArchive .strataTip > span { display: block; margin: 4px 0; color: var(--text-secondary); }
+.popArchive .strataTip strong { overflow-wrap: anywhere; }
+.popArchive .strataClose {
+  flex: 0 0 auto;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 20px;
+}
+.popArchive .strataCovers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(37px, 1fr));
+  gap: 5px;
+  max-height: 144px;
+  margin-top: 7px;
+  overflow: auto;
+}
+.popArchive .strataCovers:empty { display: none; }
+.popArchive .strataCovers button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+.popArchive .strataCovers img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.popArchive .momentDetails .strataCovers { grid-template-columns: repeat(auto-fill, 48px); }
+.popArchive .strataEmpty, .popArchive .currentsEmpty { color: var(--text-secondary); font-size: 14px; }
+.popArchive .currentsEmpty {
+  position: absolute;
+  inset: 48% 0 auto;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+  transform: translateY(-32px);
+}
+.popArchive .currentsPlot { position: relative; margin-top: 6px; }
+
+.popArchive .currentsTools, .popArchive .currentsTools > div, .popArchive .currentsLegend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.popArchive .currentsTools { justify-content: space-between; margin: 10px 0; }
+.popArchive .currentsCategories { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.popArchive :is(.currentsCategories, .currentsTools, .momentList) button {
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-control);
+  background: transparent;
+  color: var(--text-secondary);
+  font: 13px var(--font-text);
+}
+.popArchive :is(.currentsCategories, .currentsTools) button:is(:hover, [aria-pressed=true]),
+.popArchive .momentList button:hover {
+  color: var(--text-primary);
+  background: var(--state-active);
+}
+.popArchive .currentsTools button:disabled { opacity: .48; cursor: default; background: transparent; }
+.popArchive .timelineNavigation { margin-top: 18px; }
+.popArchive .timelineNavigation output, .popArchive .currentsLegend {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.popArchive .currentsLegend { margin-top: 9px; gap: 12px; }
+
+.popArchive .timelineNavigator { margin: 14px 23px 0; }
+.popArchive .timelineNavigator p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.popArchive .navigatorTrack { position: relative; height: 46px; }
+.popArchive .navigatorTrack svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.popArchive .navigatorTrack path { fill: #8197ad40; stroke: #a9bed280; stroke-width: 1; }
+.popArchive .navigatorWindow {
+  position: absolute;
+  inset-block: 0;
+  padding: 0;
+  border: 1px solid #9cbbdb88;
+  background: #9cbbdb20;
+  cursor: inherit;
+}
+.popArchive .navigatorHandle {
+  position: absolute;
+  inset-block: 0;
+  width: 22px;
+  padding: 0;
+  transform: translateX(-50%);
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+.popArchive .navigatorHandle.start { transform: translateX(-100%); }
+.popArchive .navigatorHandle.end { transform: none; }
+.popArchive .navigatorHandle::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 3px;
+  background: #9cbbdb;
+}
+.popArchive .navigatorHandle.start::before { right: 0; }
+.popArchive .navigatorHandle.end::before { left: 0; }
+
+.popArchive .strataMomentLine { stroke: #d6cb9680; stroke-width: 1; }
+.popArchive .strataMarker {
+  position: absolute;
+  z-index: 2;
+  top: 1px;
+  width: 32px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translateX(-50%);
+}
+.popArchive .strataMarker i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: auto;
+  border-radius: 50%;
+  background: #d6cb96;
+}
+.popArchive .strataMarker[aria-expanded=true] i,
+.popArchive .strataMarker:hover i { transform: scale(1.4); }
+.popArchive .strataMarker span {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: max-content;
+  max-width: min(220px, 42vw);
+  padding: 5px 8px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  font-size: 12px;
+}
+.popArchive .strataMarker span.alignRight { left: auto; right: 50%; }
+.popArchive .strataMarker:is(:hover, :focus-visible) span { display: block; }
+.popArchive .momentDetails, .popArchive .momentList { margin-top: 16px; }
+.popArchive .momentDetails p { margin-block: 6px; }
+.popArchive .momentDetails ul, .popArchive .momentList ul { margin: 10px 0; padding: 0; list-style: none; }
+.popArchive .momentDetails li + li, .popArchive .momentList li + li { margin-top: 4px; }
+.popArchive .momentList { font-size: 13px; color: var(--text-secondary); }
+.popArchive .momentList summary { cursor: pointer; }
+.popArchive .momentList button { text-align: left; }
+
+@media (max-width: 600px) {
+  .popArchive .currentsCategories { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; }
+  .popArchive .currentsCategories button { white-space: nowrap; }
+  .popArchive .currentsTools button { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .popArchive .strataLayer { transition: none; }
+  .popArchive .strataLayers { animation: none; }
+}
+

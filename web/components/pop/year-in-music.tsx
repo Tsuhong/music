@@ -86,7 +86,7 @@ export default function YearInMusic(){
     <section id="colors" className="yrSection colorStory"><div className="sectionIntro"><h2>这一年，<br/><i>是什么颜色？</i></h2><p>依据每张封面的强调色相排序，生成属于 {year} 的唱片色谱。每张封面右下角的圆点是从该封面提取出的强调色。</p></div><div className="spectrum">{colorSorted.map(a=><button key={a.id} onClick={()=>setFocus(a)} style={{background:accent(a).hex,flexGrow:1+Math.round(a.visual.colorfulness/25)}} aria-label={a.title}/>)}</div><div className="colorCovers">{colorSorted.map(a=><button key={a.id} onClick={()=>setFocus(a)} style={{'--c':accent(a).hex} as React.CSSProperties}><CoverImage src={cover(a)} alt=""/><span>{a.title}</span><i/></button>)}</div></section>
 
     <section className="yrSection discovery"><div><h2>被低估的<br/>隐藏宝石</h2><p>评分人数少于 500，却在小范围听众中获得高分的唱片。</p></div><div>{hidden.map(a=><button key={a.id} onClick={()=>setFocus(a)}><CoverImage src={cover(a)} alt=""/><span><b>{a.title}</b><small>{a.artist}</small></span><em>{a.communityRating?.toFixed(2)}</em></button>)}</div><aside><b>语言切面</b>{languages.map(([l,n])=><p key={l}><span>{l}</span><i style={{width:`${Number(n)/data.length*100}%`}}/><em>{n}</em></p>)}</aside></section>
-    <footer><b>◉ CHROMA</b><span>{year} 年度唱片报告 · 基于收藏数据生成</span><Link href="/music/pop/">← 返回音乐数据图谱</Link></footer>
+    <footer><span>{year} 年度唱片报告 · 基于收藏数据生成</span><Link href="/music/pop/">← 返回音乐数据图谱</Link></footer>
     {focus&&<Detail a={{...focus,cover:cover(focus)}} close={()=>setFocus(null)}/>}
   </main>;
 }

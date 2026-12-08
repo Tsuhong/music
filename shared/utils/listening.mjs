@@ -1,5 +1,10 @@
 import { byId } from '../schemas/music.mjs';
 
+export function preferredCommunity(rows) {
+  const ordered = ['rym', 'douban', 'manual'].map(source => rows.find(row => row.source === source));
+  return ordered.find(row => row?.rating) ?? ordered.find(Boolean);
+}
+
 export function latestRating(records) {
   return records.filter(row => row.rating !== null).sort((a, b) =>
     (b.listenedOn ?? '').localeCompare(a.listenedOn ?? '') ||

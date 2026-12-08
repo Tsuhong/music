@@ -50,7 +50,16 @@ function renderRows() {
   const kind = table();
   const query = $('search').value.trim().toLowerCase();
   const filter = $('filter').value;
-  const records = state.data[kind].filter(row => {
+  const moments = kind === 'pop/style-moments';
+  const rows = [...state.data[kind]];
+  if (moments && filter === 'all') {
+    for (const automatic of state.automaticMoments) {
+      const index = rows.findIndex(row => row.targetId === automatic.id);
+      if (index < 0) rows.push({ ...automatic, targetId: automatic.id, locks: [] });
+      else rows[index] = { ...rows[index], title: rows[index].title ?? automatic.title };
+    }
+  }
+  const records = rows.filter(row => {
     const title = display(row, kind, state.data);
     const visible = (title + ' ' + JSON.stringify(row)).toLowerCase().includes(query);
     return visible && (filter === 'all' ||
@@ -74,8 +83,12 @@ function renderEditor(id) {
   const kind = table();
   const record = state.data[kind].find(row => row.id === id);
   const revision = state.revision;
-  const edit = editForm(kind, record, state);
-  $('editor').replaceChildren(element('h2', record ? display(record, kind, state.data) : '添加 · ' + labels[kind]), edit.form);
+  const automatic = kind === 'pop/style-moments' && state.automaticMoments.find(row => row.id === (record?.targetId ?? id));
+  const edit = editForm(kind, record, state, automatic ? { targetId: automatic.id } : undefined);
+  $('editor').replaceChildren(element('h2', record?.title ?? automatic?.title ?? (record ? display(record, kind, state.data) : '添加 · ' + labels[kind])));
+  if (automatic) $('editor').append(element('p', automatic.startsOn + ' 至 ' + automatic.endsOn +
+    ' · 字段留空时沿用自动结果。调整日期时请同时填写起止日期。'));
+  $('editor').append(edit.form);
   edit.form.addEventListener('submit', act(async () => {
     const result = await api('save', { table: kind, ...edit.values(), revision });
     selected = result.result.id;

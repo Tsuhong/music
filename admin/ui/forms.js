@@ -12,7 +12,9 @@ export const labels = {
   name: '姓名', born: '出生年份', died: '逝世年份', notes: '公开备注', composerId: '作曲家',
   catalogNumber: '目录号', form: '体裁', workIds: '作品', performers: '演奏者', conductor: '指挥',
   ensemble: '乐团', recordedOn: '录制日期', recordingIds: '录音', label: '厂牌', releasedOn: '发行日期',
-  target: '聆听对象'
+  target: '聆听对象', 'pop/style-moments': '现代音乐 · 风格标注',
+  targetId: '自动标注 ID', startsOn: '开始日期', endsOn: '结束日期（含当天）',
+  note: '公开标注文案', categories: '相关流派（每行一个）', albumIds: '代表专辑', hidden: '隐藏标注'
 };
 
 export function element(tag, text, options = {}) {
@@ -23,6 +25,7 @@ export function element(tag, text, options = {}) {
 
 export const option = (value, label = value) => element('option', label, { value });
 export const display = (row, table, data) => {
+  if (table === 'pop/style-moments') return (row.title ?? row.targetId) + (row.hidden ? ' · 已隐藏' : '');
   if (row.name || row.title) return row.name ?? row.title;
   const kind = table.startsWith('pop/') ? 'pop/albums' : 'classical/' + row.target?.kind;
   const target = data[kind]?.find(entry => entry.id === (row.albumId ?? row.target?.id));
@@ -46,15 +49,15 @@ const select = (pairs, value, multiple = false) => {
   return node;
 };
 
-const refs = { albumId: 'pop/albums', composerId: 'classical/composers', workIds: 'classical/works', recordingIds: 'classical/recordings' };
+const refs = { albumId: 'pop/albums', albumIds: 'pop/albums', composerId: 'classical/composers', workIds: 'classical/works', recordingIds: 'classical/recordings' };
 const numeric = new Set(['year', 'durationSeconds', 'avgTrackSeconds', 'trackCount', 'ratingCount', 'born', 'died']);
-const dates = new Set(['listenedOn', 'recordedOn', 'releasedOn']);
+const dates = new Set(['listenedOn', 'recordedOn', 'releasedOn', 'startsOn', 'endsOn']);
 const platform = new Set(['douban', 'rym']);
 const requiredText = new Set(['title', 'name']);
 const hiddenListening = new Set(['sourceKey', 'source']);
 
-export function editForm(table, baseline, state) {
-  const row = baseline ?? state.fields[table];
+export function editForm(table, baseline, state, initialValues) {
+  const row = baseline ?? { ...state.fields[table], ...initialValues };
   const grid = element('div', undefined, { className: 'edit-fields' });
   const form = element('form');
   const readers = [];
@@ -66,7 +69,10 @@ export function editForm(table, baseline, state) {
     const wrapper = element('fieldset');
     wrapper.append(element('legend', labels[key] ?? key));
     let read;
-    if (refs[key]) {
+    if (key === 'targetId') {
+      wrapper.append(element('small', value ?? '手动标注'));
+      read = () => value;
+    } else if (refs[key]) {
       const multi = Array.isArray(value);
       const choice = select([...(multi ? [] : [['', '请选择']]), ...choices(refs[key])], value, multi);
       choice.setAttribute('aria-label', labels[key]);
@@ -104,9 +110,9 @@ export function editForm(table, baseline, state) {
       if (value) wrapper.append(element('small', '原始 ' + value.original + ' / ' + value.scale + ' · ' + value.source));
       read = () => score.value === '' ? null : Number(score.value) === value?.value ? value :
         { value: Number(score.value), original: Number(score.value), scale: 10, source: 'manual' };
-    } else if (key === 'publicComment') {
+    } else if (key === 'publicComment' || key === 'hidden') {
       const checkbox = element('input', undefined, { type: 'checkbox', checked: value });
-      wrapper.append(labelled('允许随正式数据发布', checkbox));
+      wrapper.append(labelled(key === 'hidden' ? '在网站上隐藏' : '允许随正式数据发布', checkbox));
       read = () => checkbox.checked;
     } else if (key === 'source') {
       const choice = select(['manual', 'douban', 'rym'].map(source => [source, source]), value);
@@ -120,9 +126,10 @@ export function editForm(table, baseline, state) {
       const multi = Array.isArray(value);
       const kind = numeric.has(key) ? 'number' : dates.has(key) ? 'date' : 'text';
       const control = json ? element('textarea', undefined, { value: JSON.stringify(value, null, 2) }) :
-        multi ? list(value) : key === 'comment' || key === 'notes' ? element('textarea', undefined, { value: value ?? '' }) : input(kind, value);
+        multi ? list(value) : ['comment', 'notes', 'note'].includes(key) ? element('textarea', undefined, { value: value ?? '' }) : input(kind, value);
       if (numeric.has(key)) { control.min = '0'; control.step = '1'; }
-      if (requiredText.has(key)) control.required = true;
+      if (table === 'pop/style-moments') control.required = !row.targetId && ['title', 'startsOn', 'endsOn'].includes(key);
+      else if (requiredText.has(key)) control.required = true;
       control.setAttribute('aria-label', labels[key] ?? key);
       wrapper.append(control);
       read = () => {

@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:f
 import { dirname, join } from 'node:path';
 import { build } from 'esbuild';
 import { root } from '../config.mjs';
-import { latestRating } from '../../shared/utils/listening.mjs';
+import { latestRating, preferredCommunity } from '../../shared/utils/listening.mjs';
 import { atomicWrite, storage } from '../storage/database.mjs';
 import { coverFile, validateCovers } from '../storage/covers.mjs';
 import { albumVisual } from './palettes.mjs';
@@ -52,9 +52,7 @@ export async function generatePublic(dir = join(root, 'web', 'public'), db = sto
   for (const album of db['pop/albums']) {
     const { id, title, artist, year, releaseDate, releaseType, language, durationSeconds, trackCount, avgTrackSeconds, tracks, rym, douban } = album;
     const scores = community.get(id) ?? [];
-    const rymScore = scores.find(row => row.source === 'rym');
-    const ordered = [rymScore, scores.find(row => row.source === 'douban'), scores.find(row => row.source === 'manual')];
-    const selected = ordered.find(row => row?.rating) ?? ordered.find(Boolean);
+    const selected = preferredCommunity(scores);
     const records = personal.get(id) ?? [];
     const cover = exportCover('pop', id);
     albums.push({
@@ -79,13 +77,16 @@ export async function generatePublic(dir = join(root, 'web', 'public'), db = sto
     listening: db['classical/listening'].map(row => ({ ...forRecord(row), target: { kind: row.target.kind, id: row.target.id } }))
   };
   output(dir, 'albums.json', albums);
+  output(dir, 'style-moments.json', (db['pop/style-moments'] ?? []).map(
+    ({ id, targetId, title, note, startsOn, endsOn, categories, albumIds, hidden }) =>
+      ({ id, targetId, title, note, startsOn, endsOn, categories, albumIds, hidden })));
   output(dir, 'classical.json', classical);
   for (const key of covers) {
     const palette = await ambientPalette(join(dir, 'covers', key));
     if (palette.length) palettes['/covers/' + key] = palette;
   }
   output(dir, 'ambient-palettes.json', palettes);
-  removeStale(join(dir, 'data'), new Set(['albums.json', 'classical.json', 'ambient-palettes.json']));
+  removeStale(join(dir, 'data'), new Set(['albums.json', 'style-moments.json', 'classical.json', 'ambient-palettes.json']));
   removeStale(join(dir, 'covers'), covers);
 
   const source = join(root, 'web', 'relation-walk');

@@ -2,11 +2,11 @@
 import { startTransition, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import CoverImage from '@/components/common/cover-image';
-import { chartColor } from '@/lib/chart-theme';
 import './album-lab.css';
 import './refinements.css';
 import './lab-v2.css';
 import './archive.css';
+import { ListeningCurrents, ReleaseStrata } from './listening-currents';
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const withBasePath = (path: string) => path.startsWith('/') ? `${basePath}${path}` : path;
 type Mode = 'any' | 'all';
@@ -201,7 +201,7 @@ export default function AlbumLab() {
       <button className="filterButton" aria-expanded={filtersOpen} aria-controls="archive-filters" onClick={() => setFiltersOpen(!filtersOpen)}>筛选{gs.length + ts.length ? ' · ' + (gs.length + ts.length) : ''} {filtersOpen ? '−' : '＋'}</button>
     </header>
     <aside id="archive-filters" inert={!filtersOpen} className={'filters ' + (filtersOpen ? 'open' : '')}><Group title="流派" list={genres} sel={gs} set={setGs} mode={gm} setMode={setGm}/><Group title="标签" list={tags} sel={ts} set={setTs} mode={tm} setMode={setTm}/></aside></div>
-    <section data-ambient-visible={[0, 1, 2, 5, 7].includes(tab) ? '' : undefined} className={tab === 0 ? 'overviewSection' : [3, 4, 6].includes(tab) ? 'chartSection' : undefined}><Title title={tab === 0 ? '现代音乐' : tabs[tab]} count={data.length} total={all.length}/>{ready && !data.length && <p role="status">{all.length ? "没有符合筛选条件的专辑。" : "还没有公开的现代音乐专辑。"}</p>}{tab === 0 && <Home data={data} go={chooseTab} open={setFocus}/>} {tab === 1 && <Genres data={data} list={genres} sel={gs} set={setGs} mode={gm} setMode={setGm} open={setFocus} sorts={sorts} setSorts={setSorts}/>} {tab === 2 && <Tags data={data} list={tags} sel={ts} set={setTs} mode={tm} setMode={setTm} open={setFocus} sorts={sorts} setSorts={setSorts}/>} {tab === 3 && <Timeline data={data} genres={genres} tags={tags} open={setFocus}/>} {tab === 4 && <Visual data={data.filter(album => album.hasCover !== false)} open={setFocus}/>} {tab === 5 && <BasketView data={data} open={setFocus} sorts={sorts} setSorts={setSorts}/>} {tab === 6 && <ScatterOverview data={data} open={setFocus}/>} {tab === 7 && <Grid data={data} open={setFocus} sorts={sorts} setSorts={setSorts}/>}</section></div>
+    <section data-ambient-visible={[0, 1, 2, 5, 7].includes(tab) ? '' : undefined} className={tab === 0 ? 'overviewSection' : [3, 4, 6].includes(tab) ? 'chartSection' : undefined}><Title title={tab === 0 ? '现代音乐' : tabs[tab]} count={data.length} total={all.length}/>{ready && !data.length && <p role="status">{all.length ? "没有符合筛选条件的专辑。" : "还没有公开的现代音乐专辑。"}</p>}{tab === 0 && <Home data={data} go={chooseTab} open={setFocus}/>} {tab === 1 && <Genres data={data} list={genres} sel={gs} set={setGs} mode={gm} setMode={setGm} open={setFocus} sorts={sorts} setSorts={setSorts}/>} {tab === 2 && <Tags data={data} list={tags} sel={ts} set={setTs} mode={tm} setMode={setTm} open={setFocus} sorts={sorts} setSorts={setSorts}/>} {tab === 3 && <Timeline all={all} data={data} genres={genres} tags={tags} open={setFocus}/>} {tab === 4 && <Visual data={data.filter(album => album.hasCover !== false)} open={setFocus}/>} {tab === 5 && <BasketView data={data} open={setFocus} sorts={sorts} setSorts={setSorts}/>} {tab === 6 && <ScatterOverview data={data} open={setFocus}/>} {tab === 7 && <Grid data={data} open={setFocus} sorts={sorts} setSorts={setSorts}/>}</section></div>
     <div id="portrait-menu-layer" className="portraitMenuLayer" inert={!portraitMenuOpen}/>
     {tab > 0 && <button ref={menuButton} className="portraitMenuButton" aria-label={portraitMenuOpen ? '关闭页面菜单' : '打开页面菜单'} aria-expanded={portraitMenuOpen} aria-controls="portrait-menu-layer" onClick={() => setPortraitMenuOpen(open => !open)}><i/><i/><i/></button>}
     {focus && <Detail a={focus} close={() => setFocus(null)}/>}</main>;
@@ -304,26 +304,6 @@ function Ratings({ data, open }: {
     data: Album[];
     open: (a: Album) => void;
 }) { const d = data.filter(a => a.userRating && a.communityRating), xs = d.map(a => a.communityRating!), ys = d.map(a => a.userRating!), xmin = Math.min(...xs), xmax = Math.max(...xs), ymin = Math.min(...ys), ymax = Math.max(...ys), ticks = (a: number, b: number) => Array.from({ length: 6 }, (_, i) => a + (b - a) * i / 5); return <div className="plot chartPlot"><span className="axisY">个人评分 →</span><span className="axisX">社群评分 →</span><Ticks axis="x" values={ticks(xmin, xmax)} format={n => n.toFixed(1)}/><Ticks axis="y" values={ticks(ymin, ymax)} format={n => n.toFixed(1)}/>{d.map(a => <button title={`${a.title} · 个人 ${a.userRating} / RYM ${a.communityRating}`} onClick={() => open(a)} key={a.id} style={{ left: `${(a.communityRating! - xmin) / (xmax - xmin) * 94 + 3}%`, bottom: `${(a.userRating! - ymin) / (ymax - ymin) * 94 + 3}%` }}><CoverImage src={a.cover} alt=""/></button>)}</div>; }
-function greedyCover(data: Album[], options: [
-    string,
-    number
-][], type: 'genres' | 'tags') { const uncovered = new Set(data.map(a => a.id)), out: string[] = []; while (uncovered.size && out.length < 7) {
-    let best = '', gain = 0;
-    for (const [key] of options) {
-        if (out.includes(key))
-            continue;
-        const n = data.filter(a => uncovered.has(a.id) && (type === 'genres' ? a.genres : a.descriptors).includes(key)).length;
-        if (n > gain) {
-            gain = n;
-            best = key;
-        }
-    }
-    if (!best || !gain)
-        break;
-    out.push(best);
-    data.forEach(a => { if ((type === 'genres' ? a.genres : a.descriptors).includes(best))
-        uncovered.delete(a.id); });
-} return out; }
 function YearAlbumRail({ albums, capacity, open }: { albums: Album[]; capacity: number; open: (a: Album) => void }) {
     const rail = useRef<HTMLDivElement>(null), [edges, setEdges] = useState({ left: true, right: false });
     const updateEdges = () => { const node=rail.current; if(node)setEdges({left:node.scrollLeft<=1,right:node.scrollLeft+node.clientWidth>=node.scrollWidth-1}) };
@@ -334,7 +314,8 @@ function YearAlbumRail({ albums, capacity, open }: { albums: Album[]; capacity: 
     const large=albums.slice(0,largeCount), compact=albums.slice(largeCount), groups=Array.from({length:Math.ceil(compact.length/4)},(_,i)=>compact.slice(i*4,i*4+4));
     return <div className={`yearAlbumRail ${edges.left?'atLeft':''} ${edges.right?'atRight':''}`}><div ref={rail} className="yearAlbums" onScroll={updateEdges}>{large.map(a=><button className="yearAlbumLarge" key={a.id} onClick={()=>open(a)} title={`${a.title} · ${a.artist}`}><CoverImage src={a.cover} alt=""/></button>)}{groups.map((group,i)=><div className={`yearAlbumCluster cluster-${group.length}`} key={`cluster-${i}`}>{group.map(a=><button key={a.id} onClick={()=>open(a)} title={`${a.title} · ${a.artist}`}><CoverImage src={a.cover} alt=""/></button>)}</div>)}</div></div>;
 }
-function Timeline({ data, genres, tags, open }: {
+function Timeline({ all, data, genres, tags, open }: {
+    all: Album[];
     data: Album[];
     genres: [
         string,
@@ -346,35 +327,25 @@ function Timeline({ data, genres, tags, open }: {
     ][];
     open: (a: Album) => void;
 }) {
-    const [type, setType] = useState<'genres' | 'tags'>('genres'), [keys, setKeys] = useState<string[] | null>(null), [more, setMore] = useState(false), [yearsExpanded, setYearsExpanded] = useState(false), [rowCapacity, setRowCapacity] = useState(Number.POSITIVE_INFINITY);
+    const [yearsExpanded, setYearsExpanded] = useState(false), [rowCapacity, setRowCapacity] = useState(Number.POSITIVE_INFINITY);
+    const [yearsVisible, setYearsVisible] = useState(true);
     const yearRowsRef = useRef<HTMLDivElement>(null);
-    const options = type === 'genres' ? genres : tags, defaults = useMemo(() => greedyCover(data, options, type), [data, options, type]), shownKeys=keys??defaults;
     const years=useMemo(()=>[...new Set(data.flatMap(a=>a.year?[a.year]:[]))].sort((a,b)=>b-a),[data]);
     useEffect(()=>{const node=yearRowsRef.current;if(!node)return;const measure=()=>{const rail=node.querySelector<HTMLElement>('.yearAlbums'), large=rail?.querySelector<HTMLElement>('.yearAlbumLarge'), gap=rail?parseFloat(getComputedStyle(rail).columnGap)||0:0, pitch=(large?.getBoundingClientRect().width||177)+gap;setRowCapacity(Math.max(1,Math.floor(((rail?.clientWidth??node.clientWidth)+gap)/pitch)))};measure();const observer=new ResizeObserver(measure);observer.observe(node);return()=>observer.disconnect()},[]);
-    const changeType=(next:'genres'|'tags')=>{setType(next);setKeys(null)};
+    useEffect(() => {
+        const rows = yearRowsRef.current;
+        if (!rows) return;
+        const observer = new IntersectionObserver(([entry]) => setYearsVisible(entry.isIntersecting));
+        observer.observe(rows);
+        return () => observer.disconnect();
+    }, []);
     return <div className="timelinePage">
         <div ref={yearRowsRef} data-ambient-visible="" className={`yearRows ${yearsExpanded?'expanded':'collapsed'}`}>{years.map(year=>{const albums=data.filter(a=>a.year===year).sort((a,b)=>(b.userRating??-Infinity)-(a.userRating??-Infinity)||(b.communityRating??-Infinity)-(a.communityRating??-Infinity)||(b.ratingCount ?? -1)-(a.ratingCount ?? -1)||a.title.localeCompare(b.title)); return <section className="yearRow" key={year}><header><h2>{year}</h2><span>{albums.length} 张专辑</span></header><YearAlbumRail albums={albums} capacity={rowCapacity} open={open}/></section>})}</div>
-        <section className="timelineChart"><div className="timelineNote"><b>逐年 · 对数厚度河流图</b><span>每年一组；纵轴以 log(1 + 数量) 展开窄色带，悬停可查看该年对应类别的专辑。</span></div><div className="timelineTools"><button className={type === 'genres' ? 'active' : ''} onClick={() => changeType('genres')}>按流派</button><button className={type === 'tags' ? 'active' : ''} onClick={() => changeType('tags')}>按标签</button>{options.slice(0, more ? options.length : 24).map(([x]) => <button className={shownKeys.includes(x) ? 'picked' : ''} aria-pressed={shownKeys.includes(x)} onClick={() => setKeys(s => {const current=s??defaults; return current.includes(x) ? current.filter(v => v !== x) : current.length < 7 ? [...current, x] : [...current.slice(0,6),x]})} key={x}>{shownKeys.includes(x) && <i className="seriesSwatch" style={{ background: chartColor(x) }} aria-hidden="true"/>}{x}</button>)}<button onClick={() => setMore(!more)}>{more ? '收起' : '更多类别 ＋'}</button></div><StreamArea data={data} keys={shownKeys} type={type} open={open}/></section>
-        <FloatingExpandButton className="timelineExpandDock" expanded={yearsExpanded} onClick={()=>setYearsExpanded(v=>!v)} collapsedLabel={`展开全部年份 · ${years.length} ↓`} expandedLabel="收起大部分年份 ↑"/>
+        <ReleaseStrata data={data} genres={genres} tags={tags} open={open}/>
+        <ListeningCurrents all={all} data={data} genres={genres} tags={tags} open={open}/>
+        {years.length > 0 && yearsVisible && <FloatingExpandButton className="timelineExpandDock" expanded={yearsExpanded} onClick={()=>setYearsExpanded(v=>!v)} collapsedLabel={`展开全部年份 · ${years.length} ↓`} expandedLabel="收起大部分年份 ↑"/>}
     </div>;
 }
-function smoothPath(points: [number, number][], move = 'M') {
-    if (!points.length) return '';
-    if (points.length < 3) return `${move}${points.map(p => p.join(',')).join(' L')}`;
-    let d = `${move}${points[0][0]},${points[0][1]}`;
-    for (let i = 0; i < points.length - 1; i++) {
-        const p0 = points[Math.max(0, i - 1)], p1 = points[i], p2 = points[i + 1], p3 = points[Math.min(points.length - 1, i + 2)];
-        d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
-    }
-    return d;
-}
-function StreamArea({ data, keys, type, open }: {
-    data: Album[];
-    keys: string[];
-    type: 'genres' | 'tags';
-    open: (a: Album) => void;
-}) { const [tip, setTip] = useState<{year:number;key:string;albums:Album[];x:number;y:number}|null>(null), years = data.flatMap(a => a.year ? [a.year] : []); if (!years.length || !keys.length)
-    return <div className="area stream emptyStream">暂无可绘制的年代数据</div>; const start = Math.min(...years), end = Math.max(...years), periods = Array.from({length:end-start+1},(_,i)=>start+i), series = periods.map(year => { const albums = data.filter(a => a.year === year); return {albums, values:keys.map(key => albums.filter(a => (type === 'genres' ? a.genres : a.descriptors).includes(key)).length)}; }), transformed = series.map(s => s.values.map(n => Math.log1p(n))), max = Math.max(1, ...transformed.map(v => v.reduce((sum,n)=>sum+n,0))), width = 1000, height = 620, xAt = (i: number) => 35 + i * (width - 60) / Math.max(1, periods.length - 1), yAt = (values: number[], keyIndex: number, top: boolean) => { const total = values.reduce((sum, n) => sum + n, 0), before = values.slice(0, keyIndex + (top ? 1 : 0)).reduce((sum, n) => sum + n, 0); return height / 2 + (total / 2 - before) * ((height - 55) / max); }, pathFor = (keyIndex: number) => { const upper = transformed.map((values, i) => [xAt(i), yAt(values, keyIndex, true)] as [number,number]), lower = [...transformed].reverse().map((values, reverseIndex) => { const i = transformed.length - 1 - reverseIndex; return [xAt(i), yAt(values, keyIndex, false)] as [number,number]; }); return `${smoothPath(upper)} ${smoothPath(lower, 'L')} Z`; }, labelYears=periods.filter((_,i)=>i%Math.max(1,Math.ceil(periods.length/12))===0); return <div className="area stream" onMouseLeave={()=>setTip(null)} onMouseMove={e=>{const r=e.currentTarget.getBoundingClientRect(), px=(e.clientX-r.left)/r.width*width, py=(e.clientY-r.top)/r.height*height, si=Math.max(0,Math.min(periods.length-1,Math.round((px-35)/(width-60)*(periods.length-1)))), values=transformed[si]; let ki=0; for(;ki<keys.length;ki++) if(py>=yAt(values,ki,true)&&py<=yAt(values,ki,false)) break; if(ki>=keys.length){setTip(null);return;} const key=keys[ki], albums=series[si].albums.filter(a=>(type==='genres'?a.genres:a.descriptors).includes(key)); setTip({year:periods[si],key,albums,x:e.clientX-r.left,y:e.clientY-r.top});}}><svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-label="年代演化河流图">{keys.map((key, i) => <path key={key} d={pathFor(i)} fill={chartColor(key)} fillOpacity={.89}><title>{key}</title></path>)}</svg><div className="streamYears">{labelYears.map(year=><span key={year} style={{left:`${(year-start)/Math.max(1,end-start)*100}%`}}>{year}</span>)}</div><span className="rawScale">对数纵轴 · 峰值 {Math.max(...series.map(s=>s.values.reduce((a,b)=>a+b,0)))} 张</span>{tip&&<aside style={{left:Math.min(tip.x,innerWidth-290),top:Math.max(45,tip.y-45)}}><b>{tip.year} · {tip.key}</b><span>{tip.albums.length} 张专辑</span><div>{tip.albums.slice(0,10).map(a=><button onClick={()=>open(a)} key={a.id}><CoverImage src={a.cover} alt=""/></button>)}</div></aside>}</div>; }
 function StreamAreaLegacy({ data, keys, type, open }: {
     data: Album[];
     keys: string[];

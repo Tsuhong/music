@@ -69,6 +69,13 @@ export const catalog = {
     ratingCount: [nullable(integer), null], ranks: [list(rank), []], genres: [list(text), []],
     descriptors: [list(text), []], updatedAt: [nullable(timestamp), null]
   },
+  'pop/style-moments': {
+    targetId: [nullable(value => typeof value === 'string' && /^(dominant|emerging|shift|discovery|diversity)-[a-z0-9_-]+$/.test(value)), null],
+    title: [nullable(text), null], note: [nullable(text), null],
+    startsOn: [nullable(isoDate), null], endsOn: [nullable(isoDate), null],
+    categories: [list(text), []], albumIds: [list(id), []],
+    hidden: [value => typeof value === 'boolean', false]
+  },
   'classical/composers': { name: [text, ''], born: [nullable(year), null], died: [nullable(year), null], notes: [nullable(text), null] },
   'classical/works': {
     title: [text, ''], composerId: [id, ''], catalogNumber: [nullable(text), null],
@@ -98,7 +105,8 @@ export function validateDatabase(db) {
   const tables = {};
   const unique = (items, message) => { if (new Set(items).size !== items.length) errors.push(message); };
   for (const [kind, fields] of Object.entries(catalog)) {
-    if (!Array.isArray(db[kind])) {
+    const records = kind === 'pop/style-moments' && !Object.hasOwn(db, kind) ? [] : db[kind];
+    if (!Array.isArray(records)) {
       errors.push(kind + ' 必须是数组');
       tables[kind] = new Map();
       continue;
@@ -106,7 +114,7 @@ export function validateDatabase(db) {
     const fieldName = key => Object.hasOwn(fields, key);
     const check = shape({ id, locks: list(fieldName), fieldSources: dictionary(fieldName, some(...sources)),
       ...Object.fromEntries(Object.entries(fields).map(([key, [checkField]]) => [key, checkField])) });
-    const valid = db[kind].filter((row, index) => {
+    const valid = records.filter((row, index) => {
       if (!check(row)) {
         const bad = isObject(row) ? Object.entries(fields).filter(([key, [checkField]]) => !checkField(row[key])).map(([key]) => key) : [];
         errors.push(kind + ' [' + (row?.id ?? index) + '] 字段无效' + (bad.length ? ' (' + bad.join(', ') + ')' : ''));
@@ -156,6 +164,16 @@ export function validateDatabase(db) {
     if (row.rating && row.rating.source !== row.source && row.rating.source !== 'manual') errors.push(row.id + ' 社群评分来源与记录不一致');
   }
   unique(rows('pop/community').map(row => row.albumId + ':' + row.source), '存在重复专辑社群来源');
+  const moments = rows('pop/style-moments');
+  unique(moments.flatMap(row => row.targetId ? [row.targetId] : []), '存在重复的自动标注覆盖');
+  for (const row of moments) {
+    if (!row.targetId && !(row.title && row.startsOn && row.endsOn)) errors.push(row.id + ' 手动标注需要标题与起止日期');
+    if (Boolean(row.startsOn) !== Boolean(row.endsOn)) errors.push(row.id + ' 调整标注日期时需要同时填写起止日期');
+    if (row.startsOn && row.endsOn && row.startsOn > row.endsOn) errors.push(row.id + ' 起止日期顺序错误');
+    unique(row.categories, row.id + ' 存在重复标注流派');
+    unique(row.albumIds, row.id + ' 存在重复关联专辑');
+    for (const album of row.albumIds) ref('pop/albums', album, row.id);
+  }
   for (const row of rows('classical/composers')) {
     if (row.born && row.died && row.died < row.born) errors.push(row.id + ' 生卒年份顺序错误');
   }

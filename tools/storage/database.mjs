@@ -47,7 +47,8 @@ export function createStorage(workspace = root) {
   const journal = join(local, 'database.pending.json');
   const backups = join(local, 'backups');
   const file = kind => join(workspace, 'data', kind + '.json');
-  const readFiles = () => Object.fromEntries(kinds.map(kind => [kind, readJson(file(kind))]));
+  const readFiles = () => Object.fromEntries(kinds.map(kind =>
+    [kind, kind === 'pop/style-moments' && !existsSync(file(kind)) ? [] : readJson(file(kind))]));
 
   function withLock(run) {
     mkdirSync(local, { recursive: true });
@@ -71,7 +72,7 @@ export function createStorage(workspace = root) {
     if (!existsSync(journal)) return;
     const before = readJson(journal);
     assertValid(before);
-    for (const kind of kinds) atomicWrite(file(kind), json(before[kind]));
+    for (const kind of kinds) atomicWrite(file(kind), json(before[kind] ?? []));
     rmSync(journal);
   }
 
@@ -130,7 +131,7 @@ export function createStorage(workspace = root) {
       if (typeof backup !== 'string' || !/^[0-9TZ.-]+-[a-f0-9-]{36}\.json$/.test(backup)) throw new Error('备份文件名无效');
       const snapshot = readJson(join(backups, backup));
       assertValid(snapshot);
-      return update(db => Object.assign(db, snapshot), expected);
+      return update(db => Object.assign(db, { 'pop/style-moments': [] }, snapshot), expected);
     }
   };
 }

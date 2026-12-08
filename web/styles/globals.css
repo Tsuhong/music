@@ -44,7 +44,6 @@ summary:focus-visible, [tabindex]:focus-visible {
   margin-inline: auto;
   padding-inline: var(--page-gutter);
 }
-.siteBrand { font: 400 18px/1.2 var(--font-heading); letter-spacing: .12em; text-decoration: none; }
 .siteLinks { display: flex; flex: 1; gap: var(--space-5); min-width: 0; }
 .siteLinks a {
   display: inline-flex;
