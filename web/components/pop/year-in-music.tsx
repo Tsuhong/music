@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import CoverImage from '@/components/common/cover-image';
+import { chartColor } from '@/lib/chart-theme';
 import { BottomDock, Detail, type Album } from './album-lab-v2';
 import './year-in-music.css';
 
@@ -57,33 +60,33 @@ export default function YearInMusic(){
     requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'}));
   },[data.length]);
   if (!data.length) return <main className="musicLanding">
-    <a href={`${basePath}/music/pop/`}>← 返回现代音乐图谱</a>
+    <Link href="/music/pop/">← 返回现代音乐图谱</Link>
     <h1>年度唱片报告</h1>
     <p role="status">{error ? '年度数据暂时无法加载。' : loaded ? '还没有记录实际聆听日期的专辑。' : '正在读取聆听记录…'}</p>
   </main>;
   return <main className="yearReport">
-    <header className="yrTop"><a href={`${basePath}/music/pop/`} className="yrBrand">◉ CHROMA <small>MUSIC DATA ATLAS</small></a><nav><a className="backAtlas" href={`${basePath}/music/pop/`}>← 返回主图谱</a><a href="#highlights">年度精选</a><a href="#genres">声音版图</a><a href="#calendar">聆听节奏</a><a href="#colors">封面色谱</a></nav><span>{data.length} ALBUMS</span></header>
+    <header className="yrTop"><nav aria-label="年度报告章节"><Link className="backAtlas" href="/music/pop/">← 返回主图谱</Link><a href="#highlights">年度精选</a><a href="#genres">声音版图</a><a href="#calendar">聆听节奏</a><a href="#colors">封面色谱</a></nav><span>{data.length} 张专辑</span></header>
     <BottomDock className="yearControl" label="切换年度报告"><button disabled={!previous} onClick={()=>previous&&setYear(previous)} aria-label={previous?`切换到 ${previous} 年`:'没有更早年份'}>←</button><label><span>年度报告</span><select value={year} onChange={e=>setYear(+e.target.value)} aria-label="选择年份">{years.map(y=><option key={y}>{y}</option>)}</select></label><button disabled={!next} onClick={()=>next&&setYear(next)} aria-label={next?`切换到 ${next} 年`:'没有更新年份'}>→</button></BottomDock>
-    <section className="yrHero" style={{'--hero-accent':best?accent(best).hex:'#d8ff38'} as React.CSSProperties}>
+    <section className="yrHero">
       <p className="yrKicker">THE YEAR IN ALBUMS · 年度唱片报告</p>
       <h1><span>{year}</span><em>听见这一年</em></h1>
       <div className="heroStatement"><p>把这一年的聆听记录折叠成一张声音地图：从最受好评的唱片，到流派的潮汐、月份的节拍与封面的集体色彩。</p><a href="#highlights">开始回顾 ↓</a></div>
       <div className="heroStats"><div><strong>{data.length}</strong><span>张专辑</span></div><div><strong>{genres.length}</strong><span>种流派</span></div><div><strong>{totalMinutes.toLocaleString()}</strong><span>分钟音乐</span></div><div><strong>{avgRating?.toFixed(2) ?? '—'}</strong><span>平均个人评分 / 10</span></div></div>
-      <div className="heroCovers">{ranked.slice(0,16).map((a,i)=><button onClick={()=>setFocus(a)} key={a.id} style={{transform:`rotate(${(i%2?1:-1)*(1+i%3)}deg) translateY(${i%3*3}px)`}}><img src={cover(a)} alt={a.title}/></button>)}</div>
+      <div className="heroCovers" data-ambient-year="">{ranked.slice(0,16).map(a=><button onClick={()=>setFocus(a)} key={a.id}><CoverImage src={cover(a)} alt={a.title}/></button>)}</div>
       <div className="heroSignals"><small>YEAR AT A GLANCE</small><div><span>年度主导流派<b>{genres[0]?.[0]??'—'}</b></span><span>聆听高峰<b>{String(months.findIndex(x=>x.length===Math.max(...months.map(m=>m.length)))+1).padStart(2,'0')} 月</b></span><span>年度最高分<b>{best?.userRating?.toFixed(2)??'—'} · {best?.title??'—'}</b></span></div></div>
       <div className="heroPulse"><small>LISTENING PULSE / 年度聆听节奏</small><div>{months.map((list,i)=><span key={i}><i style={{height:`${18+list.length*6}px`}}/><b>{String(i+1).padStart(2,'0')}</b><em>{list.length}</em></span>)}</div></div>
     </section>
 
-    <section id="highlights" className="yrSection highlights"><div className="sectionIntro"><span>01 / HIGHLIGHTS</span><h2>这一年的<br/><i>关键唱片</i></h2><p>按本年度最新个人评分排序，同分时参考社群评分。点击封面可打开专辑档案。</p></div><div className="podium">{ranked.slice(0,12).map((a,i)=><button onClick={()=>setFocus(a)} key={a.id} className={i===0?'winner':''}><span>#{i+1}</span><img src={cover(a)} alt=""/><strong>{a.title}</strong><small>{a.artist}</small><em>{a.userRating?.toFixed(2)??'—'}</em></button>)}</div></section>
+    <section id="highlights" className="yrSection highlights"><div className="sectionIntro"><h2>这一年的<br/><i>关键唱片</i></h2><p>按本年度最新个人评分排序，同分时参考社群评分。点击封面可打开专辑档案。</p></div><div className="podium">{ranked.slice(0,12).map((a,i)=><button onClick={()=>setFocus(a)} key={a.id} className={i===0?'winner':''}><span>#{i+1}</span><CoverImage src={cover(a)} alt=""/><strong>{a.title}</strong><small>{a.artist}</small><em>{a.userRating?.toFixed(2)??'—'}</em></button>)}</div></section>
 
-    <section id="genres" className="yrSection genreStory"><div className="sectionIntro light"><span>02 / SOUND MAP</span><h2>声音版图</h2><p>{year} 年的流派不是一份榜单，而是一组彼此重叠的大陆。</p></div><div className="genreBars">{genres.slice(0,12).map(([g,n],i)=><div key={g}><span>{String(i+1).padStart(2,'0')}</span><b>{g}</b><i><u style={{width:`${Number(n)/Number(genres[0]?.[1]||1)*100}%`}}/></i><em>{n}</em></div>)}</div><div className="moodCloud"><span>年度气质</span>{moods.map(([m,n],i)=><b key={m} style={{fontSize:`${Math.max(13,31-i)}px`,opacity:.96-i*.035}}>{m}<sup>{n}</sup></b>)}</div></section>
+    <section id="genres" className="yrSection genreStory"><div className="sectionIntro light"><h2>声音版图</h2><p>{year} 年的流派不是一份榜单，而是一组彼此重叠的大陆。</p></div><div className="genreBars">{genres.slice(0,12).map(([g,n],i)=><div key={g}><span>{String(i+1).padStart(2,'0')}</span><b>{g}</b><i><u style={{background:chartColor(g),width:`${Number(n)/Number(genres[0]?.[1]||1)*100}%`}}/></i><em>{n}</em></div>)}</div><div className="moodCloud"><span>年度气质</span>{moods.map(([m,n])=><b key={m}>{m}<sup>{n}</sup></b>)}</div></section>
 
-    <section id="calendar" className="yrSection calendarStory"><div className="sectionIntro"><span>03 / LISTENING PULSE</span><h2>十二个月，<br/>十二种节拍</h2><p>按实际聆听日期分组。每个方块代表一次聆听。</p></div><div className="monthChart">{months.map((list,i)=><div key={i} className={list.length===Math.max(...months.map(x=>x.length))?'peak':''}><header><b>{String(i+1).padStart(2,'0')}</b><span>{list.length} 张</span></header><div>{list.map(({album, event})=><button key={event.id} onClick={()=>setFocus(album)} style={{background:accent(album).hex}} aria-label={album.title}/>)}</div><small>{['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][i]}</small></div>)}</div></section>
+    <section id="calendar" className="yrSection calendarStory"><div className="sectionIntro"><h2>十二个月，<br/>十二种节拍</h2><p>按实际聆听日期分组。每个方块代表一次聆听。</p></div><div className="monthChart">{months.map((list,i)=><div key={i} className={list.length===Math.max(...months.map(x=>x.length))?'peak':''}><header><b>{String(i+1).padStart(2,'0')}</b><span>{list.length} 张</span></header><div>{list.map(({album, event})=><button key={event.id} onClick={()=>setFocus(album)} aria-label={album.title}/>)}</div><small>{['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][i]}</small></div>)}</div></section>
 
-    <section id="colors" className="yrSection colorStory"><div className="sectionIntro"><span>04 / COVER SPECTRUM</span><h2>这一年，<br/><i>是什么颜色？</i></h2><p>依据每张封面的强调色相排序，生成属于 {year} 的唱片色谱。每张封面右下角的圆点是从该封面提取出的强调色。</p></div><div className="spectrum">{colorSorted.map(a=><button key={a.id} onClick={()=>setFocus(a)} style={{background:accent(a).hex,flexGrow:1+Math.round(a.visual.colorfulness/25)}} aria-label={a.title}/>)}</div><div className="colorCovers">{colorSorted.map(a=><button key={a.id} onClick={()=>setFocus(a)} style={{'--c':accent(a).hex} as React.CSSProperties}><img src={cover(a)} alt=""/><span>{a.title}</span><i/></button>)}</div></section>
+    <section id="colors" className="yrSection colorStory"><div className="sectionIntro"><h2>这一年，<br/><i>是什么颜色？</i></h2><p>依据每张封面的强调色相排序，生成属于 {year} 的唱片色谱。每张封面右下角的圆点是从该封面提取出的强调色。</p></div><div className="spectrum">{colorSorted.map(a=><button key={a.id} onClick={()=>setFocus(a)} style={{background:accent(a).hex,flexGrow:1+Math.round(a.visual.colorfulness/25)}} aria-label={a.title}/>)}</div><div className="colorCovers">{colorSorted.map(a=><button key={a.id} onClick={()=>setFocus(a)} style={{'--c':accent(a).hex} as React.CSSProperties}><CoverImage src={cover(a)} alt=""/><span>{a.title}</span><i/></button>)}</div></section>
 
-    <section className="yrSection discovery"><div><span>05 / DISCOVERIES</span><h2>被低估的<br/>隐藏宝石</h2><p>评分人数少于 500，却在小范围听众中获得高分的唱片。</p></div><div>{hidden.map(a=><button key={a.id} onClick={()=>setFocus(a)}><img src={cover(a)} alt=""/><span><b>{a.title}</b><small>{a.artist}</small></span><em>{a.communityRating?.toFixed(2)}</em></button>)}</div><aside><b>语言切面</b>{languages.map(([l,n])=><p key={l}><span>{l}</span><i style={{width:`${Number(n)/data.length*100}%`}}/><em>{n}</em></p>)}</aside></section>
-    <footer><b>◉ CHROMA</b><span>{year} 年度唱片报告 · 基于收藏数据生成</span><a href={`${basePath}/music/pop/`}>← 返回音乐数据图谱</a></footer>
+    <section className="yrSection discovery"><div><h2>被低估的<br/>隐藏宝石</h2><p>评分人数少于 500，却在小范围听众中获得高分的唱片。</p></div><div>{hidden.map(a=><button key={a.id} onClick={()=>setFocus(a)}><CoverImage src={cover(a)} alt=""/><span><b>{a.title}</b><small>{a.artist}</small></span><em>{a.communityRating?.toFixed(2)}</em></button>)}</div><aside><b>语言切面</b>{languages.map(([l,n])=><p key={l}><span>{l}</span><i style={{width:`${Number(n)/data.length*100}%`}}/><em>{n}</em></p>)}</aside></section>
+    <footer><b>◉ CHROMA</b><span>{year} 年度唱片报告 · 基于收藏数据生成</span><Link href="/music/pop/">← 返回音乐数据图谱</Link></footer>
     {focus&&<Detail a={{...focus,cover:cover(focus)}} close={()=>setFocus(null)}/>}
   </main>;
 }

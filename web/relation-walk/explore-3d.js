@@ -131,19 +131,12 @@ function createPortraitTexture(album, priority = 0) {
     }
     context.clearRect(0, 0, width, height);
     context.save();
-    context.fillStyle = record.hasTransparentPixels ? record.detailBackground || "#181815" : "#2d2d29";
+    context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--bg-surface").trim();
     context.fillRect(0, 0, width, height);
     if (image.naturalWidth) {
-      const target = width / height, source = image.naturalWidth / image.naturalHeight, crop = cropCoordinates(album, record);
-      let sx = 0, sy = 0, sw = image.naturalWidth, sh = image.naturalHeight;
-      if (source > target) {
-        sw = image.naturalHeight * target;
-        sx = (image.naturalWidth - sw) * crop.x / 100;
-      } else {
-        sh = image.naturalWidth / target;
-        sy = (image.naturalHeight - sh) * crop.y / 100;
-      }
-      context.drawImage(image, sx, sy, sw, sh, 0, 0, width, height);
+      const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
+      const drawWidth = image.naturalWidth * scale, drawHeight = image.naturalHeight * scale;
+      context.drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
     }
     context.restore();
     texture.userData.level = level;
@@ -194,7 +187,7 @@ function createOutlineTexture() {
   const canvas = document.createElement("canvas"), context = canvas.getContext("2d"), width = 256, height = 256;
   canvas.width = width;
   canvas.height = height;
-  context.strokeStyle = "#d8ff3e";
+  context.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--accent-neutral").trim();
   context.lineWidth = 4;
   context.beginPath();
   context.roundRect(3, 3, width - 6, height - 6, 18);
@@ -239,10 +232,13 @@ function rebuildScene() {
     sprite.scale.set(scale, scale, 1);
     sprite.userData = { id: album.id, role };
   });
+  const chartTheme = getComputedStyle(document.documentElement);
+  const primaryEdge = chartTheme.getPropertyValue("--chart-blue").trim();
+  const secondaryEdge = chartTheme.getPropertyValue("--text-secondary").trim();
   state.graphEdges.forEach((edge) => {
     const geometry = new THREE.BufferGeometry(), positions = new Float32Array(6);
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const material = new THREE.LineBasicMaterial({ color: edge.primary ? 14221118 : 16777215, transparent: true, opacity: edge.primary ? 0.68 : 0.13 });
+    const material = new THREE.LineBasicMaterial({ color: edge.primary ? primaryEdge : secondaryEdge, transparent: true, opacity: edge.primary ? 0.68 : 0.13 });
     const line = new THREE.Line(geometry, material);
     line.userData = edge;
     view.edgeGroup.add(line);

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ArchiveShell from '@/components/common/archive-shell';
 import '../styles/globals.css';
 import '../styles/music.css';
 
@@ -14,7 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN">
-      <body>{children}</body>
+      <body><ArchiveShell />{children}</body>
     </html>
   );
 }

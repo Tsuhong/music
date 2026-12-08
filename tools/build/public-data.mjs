@@ -6,6 +6,7 @@ import { latestRating } from '../../shared/utils/listening.mjs';
 import { atomicWrite, storage } from '../storage/database.mjs';
 import { coverFile, validateCovers } from '../storage/covers.mjs';
 import { albumVisual } from './palettes.mjs';
+import { ambientPalette } from './ambient-palettes.mjs';
 
 const placeholder = { hex: '#77756c', weight: 1, h: 49, s: 5, l: 44 };
 const noVisual = {
@@ -19,7 +20,7 @@ const forRecord = ({ id, listenedOn, rating, publicComment, comment, fieldSource
 });
 const output = (dir, file, value) => atomicWrite(join(dir, 'data', file), JSON.stringify(value) + '\n');
 const copies = ['album-adapter.js', 'explore.html', 'explore.css', 'explore-shared.css',
-  'explore.js', 'explore-3d.html', 'explore-3d.css', 'similarity-settings.js'];
+  'explore.js', 'explore-3d.html', 'explore-3d.css', 'similarity-settings.js', 'obsidian.css'];
 
 function removeStale(dir, keep) {
   if (!existsSync(dir)) return;
@@ -33,6 +34,7 @@ function removeStale(dir, keep) {
 export async function generatePublic(dir = join(root, 'web', 'public'), db = storage.read()) {
   validateCovers(db);
   const covers = new Set();
+  const palettes = {};
   const community = Map.groupBy(db['pop/community'], row => row.albumId);
   const personal = Map.groupBy(db['pop/listening'], row => row.albumId);
   function exportCover(kind, id) {
@@ -78,17 +80,23 @@ export async function generatePublic(dir = join(root, 'web', 'public'), db = sto
   };
   output(dir, 'albums.json', albums);
   output(dir, 'classical.json', classical);
-  removeStale(join(dir, 'data'), new Set(['albums.json', 'classical.json']));
+  for (const key of covers) {
+    const palette = await ambientPalette(join(dir, 'covers', key));
+    if (palette.length) palettes['/covers/' + key] = palette;
+  }
+  output(dir, 'ambient-palettes.json', palettes);
+  removeStale(join(dir, 'data'), new Set(['albums.json', 'classical.json', 'ambient-palettes.json']));
   removeStale(join(dir, 'covers'), covers);
 
   const source = join(root, 'web', 'relation-walk');
   const destination = join(dir, 'relation-walk');
   mkdirSync(destination, { recursive: true });
   for (const name of copies) copyFileSync(join(source, name), join(destination, name));
+  copyFileSync(join(root, 'web', 'styles', 'tokens.css'), join(destination, 'tokens.css'));
   await build({
     entryPoints: [join(source, 'explore-3d.js')], outfile: join(destination, 'explore-3d.bundle.js'),
     bundle: true, minify: true, target: 'es2017', format: 'iife', legalComments: 'eof'
   });
-  removeStale(destination, new Set([...copies, 'explore-3d.bundle.js']));
+  removeStale(destination, new Set([...copies, 'explore-3d.bundle.js', 'tokens.css']));
   return { albums: albums.length, works: classical.works.length, covers: covers.size };
 }

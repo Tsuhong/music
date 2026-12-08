@@ -1,23 +1,48 @@
 .musicLanding {
-  --content-gutter: clamp(1rem, 5vw, 4rem);
-  width: min(76rem, 100%);
-  min-height: 100dvh;
-  margin: 0 auto;
-  padding: var(--content-gutter);
-  line-height: 1.55;
+  width: min(100%, var(--content-max));
+  min-height: calc(100dvh - var(--nav-height));
+  margin-inline: auto;
+  padding: var(--space-7) var(--page-gutter) var(--space-8);
 }
-.musicLanding h1 { font: clamp(2.6rem, 7vw, 5rem)/1.05 Georgia, "Songti SC", serif; margin: .5em 0 .25em; }
-.musicLanding h2 { font: 1.65rem Georgia, "Songti SC", serif; }
-.musicLanding a { text-underline-offset: .2em; }
-.musicSections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin-top: 2rem; }
-.musicSections section { background: var(--paper); padding: 1rem 1.25rem; border-block-start: 2px solid var(--ink); }
-.musicLanding input, .musicLanding select { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); padding: .55rem; }
-.classicalFilters { display: flex; gap: .8rem; flex-wrap: wrap; margin: 1.5rem 0; }
-.classicalFilters label { display: grid; gap: .25rem; flex: 1 1 11rem; min-width: 0; }
-.classicalItems { display: grid; gap: .35rem; }
-.classicalItems details { padding: .75rem 0; border-block-end: 1px solid var(--line); }
-.classicalItems summary { cursor: pointer; overflow-wrap: anywhere; }
-.classicalItems summary span { margin-inline-start: .6rem; }
-.classicalItems dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem .9rem; }
+.musicLanding h1 { margin: 0 0 var(--space-3); }
+.musicLanding p { max-width: var(--reading-max); color: var(--text-secondary); }
+.musicSections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-6);
+  margin-block-start: var(--space-7);
+}
+.musicSections section { padding-block: var(--space-5); border-block-start: 1px solid var(--border-default); }
+.musicSections h2 { margin-block: 0 var(--space-2); }
+.musicSections h2 a { text-decoration: none; }
+.musicSections h2 a:hover { text-decoration: underline; }
+.musicSections ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: 0; list-style: none; }
+.musicSections li a { display: inline-flex; min-height: 44px; align-items: center; font-size: 13px; }
+.classicalHeading > a { display: inline-flex; align-items: center; min-height: 44px; margin-block-end: var(--space-4); color: var(--text-secondary); font-size: 13px; }
+.classicalFilters { display: flex; gap: var(--space-3); flex-wrap: wrap; margin: var(--space-6) 0; }
+.classicalFilters label { display: grid; gap: var(--space-1); flex: 1 1 10rem; min-width: 0; color: var(--text-secondary); font-size: 13px; }
+.classicalFilters label:nth-child(2) { flex-grow: 2; }
+.classicalFilters :is(input, select) {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+}
+.classicalFilters :is(input, select):hover { border-color: var(--border-hover); }
+.classicalItems details { border-block-end: 1px solid var(--border-default); }
+.classicalItems details:first-child { border-block-start: 1px solid var(--border-default); }
+.classicalItems summary { padding-block: var(--space-4); overflow-wrap: anywhere; font: 400 18px/1.3 var(--font-heading); }
+.classicalItems summary:hover { color: var(--text-emphasis); }
+.classicalItems summary span { margin-inline-start: var(--space-3); font: 500 14px/1.5 var(--font-text); }
+.classicalItems dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); max-width: var(--reading-max); }
+.classicalItems dt { color: var(--text-secondary); }
 .classicalItems dd { margin: 0; overflow-wrap: anywhere; }
-.classicalItems img { max-width: min(100%, 16rem); height: auto; }
+.classicalItems img { display: block; width: min(100%, 240px); height: auto; aspect-ratio: 1; object-fit: contain; background: var(--bg-surface); border-radius: var(--radius-cover); }
+.classicalItems ul { max-width: var(--reading-max); line-height: 1.75; }
+@media (max-width: 600px) {
+  .musicLanding { padding-block-start: var(--space-6); }
+  .musicSections { gap: var(--space-4); }
+}

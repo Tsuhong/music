@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import CoverImage from '@/components/common/cover-image';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { classicalEntries, type Kind, type Library } from '@/lib/classical';
 
@@ -45,10 +45,10 @@ export default function ClassicalBrowser() {
     </div>
     {!entries.length && <p role="status">{error ? '古典音乐数据暂时无法加载。' : !library ? '正在加载…' :
       library[kind].length ? '没有符合条件的条目。' : '还没有公开的' + labels[kind] + '资料。'}</p>}
-    <div className="classicalItems">
+    <div className="classicalItems" data-ambient-visible="">
       {entries.map(entry => <details key={entry.id}>
         <summary>{entry.title}{entry.rating !== null && <span>{entry.rating} / 10</span>}</summary>
-        {entry.cover && <Image src={base + entry.cover} width={240} height={240} alt="唱片封面" unoptimized />}
+        {entry.cover && <CoverImage src={base + entry.cover} width={240} height={240} alt={entry.title + ' · 唱片封面'} loading="lazy" />}
         <dl>{entry.metadata.filter(([, value]) => value !== null && value !== '').map(([label, value]) =>
           <Fragment key={label}><dt>{label}</dt><dd>{value}</dd></Fragment>)}</dl>
         {entry.events.length > 0 && <ul>{entry.events.map(event =>

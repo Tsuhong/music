@@ -1,0 +1,52 @@
+:root {
+  color-scheme: dark;
+  --bg-primary: #080808;
+  --bg-deep: #000000;
+  --bg-surface: #101011;
+  --bg-elevated: #19191b;
+  --border-default: #29292d;
+  --border-control: #353539;
+  --border-hover: #55555a;
+  --border-active: #aaa9a5;
+  --text-muted: #636367;
+  --text-secondary: #a09fa3;
+  --text-primary: #e5e3df;
+  --text-emphasis: #f5f3ee;
+  --accent-neutral: #e5e3df;
+  --focus-ring: #b7b7ba;
+  --state-active: #29292d;
+  --chart-grid: #242427;
+  --chart-blue: #8298b0;
+  --chart-ochre: #b08c6a;
+  --chart-green: #829483;
+  --chart-purple: #9b849f;
+  --chart-rose: #b69e9a;
+  --chart-gold: #c2b99d;
+  --font-text: Inter, system-ui, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-heading: "Source Serif 4", "Noto Serif SC", Georgia, "Songti SC", SimSun, serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --page-gutter: clamp(24px, 4.5vw, 64px);
+  --content-max: 1600px;
+  --reading-max: 760px;
+  --nav-height: 64px;
+  --control-height: 38px;
+  --radius-cover: 3px;
+  --radius-control: 4px;
+  --radius-popover: 7px;
+  --motion-feedback: 140ms;
+  --motion-cover: 220ms;
+  --motion-enter: 240ms;
+  --ease-out: cubic-bezier(.2, .7, .3, 1);
+}
+
+@media (max-width: 600px) {
+  :root { --page-gutter: var(--space-4); --control-height: 44px; }
+}
+

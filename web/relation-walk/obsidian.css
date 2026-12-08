@@ -1,0 +1,47 @@
+:root { --muted: var(--text-secondary); }
+html, body { background: var(--bg-primary); color: var(--text-primary); }
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--focus-ring) !important;
+  outline-offset: 3px;
+}
+.explore-header { background: var(--bg-primary); }
+.explore-title b, .focus-copy h1 { font-family: var(--font-heading); font-weight: 400; letter-spacing: normal; }
+.focus-copy h1 { overflow-wrap: anywhere; }
+.focus-copy h2 { color: var(--text-secondary); }
+.network-shell, .three-viewport { background: var(--bg-primary); }
+.network-node .portrait, .network-node.center .portrait, .network-node.secondary .portrait { border-radius: var(--radius-cover); }
+.network-node.center .portrait { border-width: 2px; border-color: var(--border-active); }
+.network-edges line { stroke: var(--border-control); }
+.network-edges line.primary { stroke: var(--chart-blue); }
+.network-edges line.secondary { stroke: var(--chart-grid); }
+.network-node:hover .portrait, .network-node:focus .portrait,
+.network-node.secondary:hover .portrait, .network-node.secondary:focus .portrait { transform: scale(1.025); }
+.focus-panel { background: var(--bg-surface); }
+.focus-panel .focus-copy span, .focus-panel .focus-copy a { overflow-wrap: anywhere; }
+.focus-actions :is(button, a), .header-actions :is(button, a), .search, .image-position,
+.similarity-settings-panel button, .status { border-radius: var(--radius-control); }
+.search-results, .similarity-settings-panel, .node-tooltip, .status {
+  max-width: calc(100% - 24px);
+  border-radius: var(--radius-popover);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+.search-result:hover, .search-result:focus, .focus-actions button:hover, .focus-actions a:hover { background: var(--state-active); transform: none; }
+.search input::placeholder { color: var(--text-secondary); }
+@media (max-width: 600px) {
+  .explore-header { height: auto; min-height: 64px; grid-template-columns: auto minmax(0, 1fr); padding-block: 8px; gap: 5px; }
+  .explore-title { justify-self: start; }
+  .header-actions { justify-self: stretch; grid-column: 1 / -1; gap: 6px; }
+  .header-actions .search { position: static; min-width: 0; flex: 1; padding-inline: 7px; }
+  .header-actions .search input { min-width: 0; width: 100%; }
+  .header-actions .search span { display: none; }
+  .header-actions :is(button, a) { min-height: 44px; padding-inline: 6px; font-size: 11px; white-space: nowrap; }
+  .header-actions .similarity-settings-button { min-width: 32px; }
+  #exploreApp { height: calc(100dvh - 97px); }
+  .network-shell { min-height: 46vh; }
+  .focus-copy, .trail-block { padding-inline: var(--space-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
