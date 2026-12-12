@@ -25,8 +25,8 @@
   padding-block: var(--space-4) var(--space-7);
 }
 .yrKicker { grid-column: 1; margin: 0; color: var(--text-secondary); font-size: 13px; }
-.yrHero h1 { grid-column: 1; margin: 0; font: 400 clamp(76px, 11vw, 156px)/.9 var(--font-heading); letter-spacing: -.035em; }
-.yrHero h1 em { display: block; margin-top: var(--space-3); font: 400 clamp(27px, 3vw, 42px)/1.2 var(--font-heading); letter-spacing: 0; }
+.yrHero h1 { grid-column: 1; margin: 0; }
+.yrHero h1 em { display: block; margin-top: var(--space-3); }
 .heroStatement { grid-column: 1; }
 .heroStatement p { max-width: 39ch; margin: 0 0 var(--space-2); color: var(--text-secondary); }
 .heroStatement a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
@@ -45,7 +45,7 @@
 .heroPulse span em { font-style: normal; }
 .yrSection { padding-block: var(--space-7); border-block-start: 1px solid var(--border-default); }
 .sectionIntro { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: var(--space-4); margin-bottom: var(--space-5); }
-.sectionIntro h2, .discovery h2 { margin: 0; font-size: clamp(26px, 3.7vw, 41px); }
+.sectionIntro h2, .discovery h2 { margin: 0; }
 .sectionIntro h2 i { font-style: normal; }
 .sectionIntro p, .discovery p { margin: 0; max-width: 65ch; color: var(--text-secondary); }
 .podium, .colorCovers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }

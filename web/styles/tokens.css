@@ -22,8 +22,9 @@
   --chart-purple: #9b849f;
   --chart-rose: #b69e9a;
   --chart-gold: #c2b99d;
-  --font-text: Inter, system-ui, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-heading: "Source Serif 4", "Noto Serif SC", Georgia, "Songti SC", SimSun, serif;
+  --font-text: Inter, system-ui, "Noto Sans HK", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  --font-heading: "Source Serif 4", Georgia, "Noto Serif HK", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-heading-zh: "I.Ming", var(--font-heading);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

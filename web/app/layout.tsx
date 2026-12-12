@@ -4,8 +4,8 @@ import '../styles/globals.css';
 import '../styles/music.css';
 
 export const metadata: Metadata = {
-  title: 'Tsuhong的个人音乐档案',
-  description: '从专辑封面、聆听数据与关系聚类中探索收藏的视觉声纹。',
+  title: 'Tsuhong的個人音樂檔案',
+  description: '從專輯封面、聆聽數據與關係聚類中探索收藏的視覺聲紋。',
 };
 
 export default function RootLayout({
@@ -14,7 +14,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-Hant-HK">
+      <head><link rel="stylesheet" href={(process.env.NEXT_PUBLIC_BASE_PATH ?? '') + '/fonts/i-ming.css'} /></head>
       <body><ArchiveShell />{children}</body>
     </html>
   );

@@ -1,0 +1,70 @@
+[
+  {
+    "cover": null,
+    "fieldSources": {
+      "cover": "manual",
+      "links": "manual",
+      "order": "manual",
+      "quarterId": "manual",
+      "recommendationMarkdown": "manual",
+      "reviewId": "manual",
+      "section": "manual",
+      "target": "manual"
+    },
+    "id": "398fe6dc-08b7-4198-8b5f-72693a166607",
+    "links": [],
+    "locks": [
+      "cover",
+      "links",
+      "order",
+      "quarterId",
+      "recommendationMarkdown",
+      "reviewId",
+      "section",
+      "target"
+    ],
+    "order": 1,
+    "quarterId": "2026-winter",
+    "recommendationMarkdown": "111111",
+    "reviewId": "98995a3a-5e39-4e28-85a0-d155c9cb4227",
+    "section": "tracks",
+    "target": {
+      "id": "3af0e5ad-ff24-4dc2-9d10-9fdd0492b291",
+      "kind": "pop/tracks"
+    }
+  },
+  {
+    "cover": null,
+    "fieldSources": {
+      "cover": "manual",
+      "links": "manual",
+      "order": "manual",
+      "quarterId": "manual",
+      "recommendationMarkdown": "manual",
+      "reviewId": "manual",
+      "section": "manual",
+      "target": "manual"
+    },
+    "id": "8a8e1a1a-e916-4f9a-ab72-82fb0cec3ccf",
+    "links": [],
+    "locks": [
+      "cover",
+      "links",
+      "order",
+      "quarterId",
+      "recommendationMarkdown",
+      "reviewId",
+      "section",
+      "target"
+    ],
+    "order": 1,
+    "quarterId": "2026-winter",
+    "recommendationMarkdown": "很好，特別好。",
+    "reviewId": null,
+    "section": "albums",
+    "target": {
+      "id": "album-b9fc3c5ccabf8a171d248f9dec784306",
+      "kind": "pop/albums"
+    }
+  }
+]

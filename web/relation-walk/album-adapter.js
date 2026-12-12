@@ -62,7 +62,7 @@
       const cover = withBasePath(album.cover);
       return { id: index + 1, name: album.title, image: cover,
         images: [{ image: cover, hasTransparentPixels: false, detailBackground: accent.hex || '#181815' }], scores,
-        bodyArchetype: album.genres?.[0] || album.releaseType || '专辑', bodySurfaceType: album.descriptors?.[0] || album.artist || '',
+        bodyArchetype: album.genres?.[0] || album.releaseType || '專輯', bodySurfaceType: album.descriptors?.[0] || album.artist || '',
         artist: album.artist, year: album.year, durationSeconds: album.durationSeconds, userRating: album.userRating, communityRating: album.communityRating,
         genres: [...new Set(album.genres || [])], descriptors: [...new Set(album.descriptors || [])], palette: visual.palette || [], themeColor: accent.hex,
         url: album.url || '/', hasTransparentPixels: false, detailBackground: accent.hex || '#181815' };

@@ -1,0 +1,30 @@
+[
+  {
+    "albumId": "album-15c3109b8c4c01743ef647ec7f72b0c3",
+    "artist": "Harmonium",
+    "cover": null,
+    "durationSeconds": 396,
+    "fieldSources": {
+      "albumId": "manual",
+      "artist": "manual",
+      "cover": "manual",
+      "durationSeconds": "manual",
+      "links": "manual",
+      "releaseYear": "manual",
+      "title": "manual"
+    },
+    "id": "3af0e5ad-ff24-4dc2-9d10-9fdd0492b291",
+    "links": [],
+    "locks": [
+      "albumId",
+      "artist",
+      "cover",
+      "durationSeconds",
+      "links",
+      "releaseYear",
+      "title"
+    ],
+    "releaseYear": 1974,
+    "title": "Harmonium"
+  }
+]

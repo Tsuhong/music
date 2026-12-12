@@ -139,7 +139,7 @@ test('社群成功更新时保留人工值，来源失败不改变数据库', as
 
 test('古典关系与公开白名单，空库能生成静态资源', async t => {
   const dir = tmp(t);
-  await generatePublic(dir, empty());
+  await generatePublic(dir, empty(), dir);
   assert.deepEqual(JSON.parse(readFileSync(join(dir, 'data', 'albums.json'))), []);
   assert.ok(existsSync(join(dir, 'relation-walk', 'explore-3d.bundle.js')));
   const database = importPlan(empty(), douban(), {}, at).next;
@@ -154,7 +154,7 @@ test('古典关系与公开白名单，空库能生成静态资源', async t => 
   const releaseId = insert('releases', { title: 'Example Release', recordingIds: [recordingId] });
   insert('listening', { target: { kind: 'releases', id: releaseId }, rating: rating(8, 10, 'manual') });
   assertValid(database);
-  await generatePublic(dir, database);
+  await generatePublic(dir, database, dir);
   const albums = readFileSync(join(dir, 'data', 'albums.json'), 'utf8');
   assert.doesNotMatch(albums, /sourceKey|rawReview|locks|alternateRating|fieldSources|entry-a/);
   const classical = JSON.parse(readFileSync(join(dir, 'data', 'classical.json')));

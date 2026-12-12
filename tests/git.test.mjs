@@ -6,10 +6,12 @@ import { dirname, join } from 'node:path';
 import { createGit } from '../tools/sync/git.mjs';
 import { createStorage, kinds } from '../tools/storage/database.mjs';
 import { newRow } from '../tools/processors/import-plan.mjs';
-import { tmpdir } from 'node:os';
+import { root } from '../tools/config.mjs';
 
 test('Git 发布只提交确认的音乐数据，冲突保留双方修改', t => {
-  const env = mkdtempSync(join(tmpdir(), 'music-git-test-'));
+  const cache = join(root, 'local', 'cache');
+  mkdirSync(cache, { recursive: true });
+  const env = mkdtempSync(join(cache, 'music-git-test-'));
   t.after(() => rmSync(env, { recursive: true, force: true }));
   const bare = join(env, 'origin.git');
   const local = join(env, 'local');
@@ -51,12 +53,14 @@ test('Git 发布只提交确认的音乐数据，冲突保留双方修改', t =>
   });
   update('Public data');
   writeFileSync(join(local, 'notes.txt'), 'Local working file');
+  writeFileSync(join(local, 'local', 'private.md'), 'Private draft');
+  writeFileSync(join(local, 'data', 'editorial', 'reviews.json'), '[ ]\n');
   const checked = service.status();
-  assert.deepEqual(checked.candidate.map(row => row.path), ['data/pop/albums.json']);
+  assert.deepEqual(checked.candidate.map(row => row.path), ['data/editorial/reviews.json', 'data/pop/albums.json']);
   assert.throws(() => service.publish('wrong-fingerprint'), /已改变/);
   const published = service.publish(checked.revision);
   assert.ok(published.commit);
-  assert.equal(call(local, 'log', '-1', '--name-only', '--format='), 'data/pop/albums.json');
+  assert.deepEqual(call(local, 'log', '-1', '--name-only', '--format=').split(/\r?\n/), ['data/editorial/reviews.json', 'data/pop/albums.json']);
   assert.match(call(local, 'status', '--short'), /notes.txt/);
 
   call(other, 'pull', '--ff-only', 'origin', 'main');

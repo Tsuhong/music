@@ -3,8 +3,10 @@ import {
   closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, writeFileSync
 } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { byId, catalog, defaults, validateDatabase } from '../../shared/schemas/music.mjs';
+import { byId, catalog, defaults, legacyOptionalTables, validateDatabase } from '../../shared/schemas/music.mjs';
+import { editorialTables } from '../../shared/utils/editorial.mjs';
 import { root } from '../config.mjs';
+import { prepareEditorialAssets, pruneEditorialAssets } from './editorial-assets.mjs';
 
 export const kinds = Object.keys(catalog);
 export const canonical = value => {
@@ -48,7 +50,7 @@ export function createStorage(workspace = root) {
   const backups = join(local, 'backups');
   const file = kind => join(workspace, 'data', kind + '.json');
   const readFiles = () => Object.fromEntries(kinds.map(kind =>
-    [kind, kind === 'pop/style-moments' && !existsSync(file(kind)) ? [] : readJson(file(kind))]));
+    [kind, legacyOptionalTables.includes(kind) && !existsSync(file(kind)) ? [] : readJson(file(kind))]));
 
   function withLock(run) {
     mkdirSync(local, { recursive: true });
@@ -72,11 +74,13 @@ export function createStorage(workspace = root) {
     if (!existsSync(journal)) return;
     const before = readJson(journal);
     assertValid(before);
+    prepareEditorialAssets(workspace, before, new Map(), atomicWrite);
     for (const kind of kinds) atomicWrite(file(kind), json(before[kind] ?? []));
+    pruneEditorialAssets(workspace, before, atomicWrite);
     rmSync(journal);
   }
 
-  function update(mutate, expected) {
+  function update(mutate, expected, assets = new Map()) {
     return withLock(() => {
       restorePending();
       const before = readFiles();
@@ -92,7 +96,9 @@ export function createStorage(workspace = root) {
       atomicWrite(join(backups, backup), json(before));
       atomicWrite(journal, json(before));
       try {
+        prepareEditorialAssets(workspace, after, assets, atomicWrite);
         for (const kind of changed) atomicWrite(file(kind), json(after[kind]));
+        pruneEditorialAssets(workspace, after, atomicWrite);
         rmSync(journal);
       } catch (error) {
         restorePending();
@@ -131,7 +137,7 @@ export function createStorage(workspace = root) {
       if (typeof backup !== 'string' || !/^[0-9TZ.-]+-[a-f0-9-]{36}\.json$/.test(backup)) throw new Error('备份文件名无效');
       const snapshot = readJson(join(backups, backup));
       assertValid(snapshot);
-      return update(db => Object.assign(db, { 'pop/style-moments': [] }, snapshot), expected);
+      return update(db => Object.assign(db, Object.fromEntries(legacyOptionalTables.map(kind => [kind, []])), snapshot), expected);
     }
   };
 }
@@ -139,6 +145,7 @@ export function createStorage(workspace = root) {
 export const storage = createStorage();
 
 export function manualSave(kind, input, unlock = [], expected) {
+  if (editorialTables.includes(kind)) throw new Error('请使用管理页的内容管理编辑评论、季度或单曲');
   const fields = defaults(kind);
   if (!input || typeof input !== 'object' || Array.isArray(input) ||
       !Array.isArray(unlock) || unlock.some(key => !Object.hasOwn(fields, key))) throw new Error('无效的编辑请求');
@@ -163,6 +170,7 @@ export function manualSave(kind, input, unlock = [], expected) {
 }
 
 export function manualDelete(kind, id, expected) {
+  if (editorialTables.includes(kind) && kind !== 'pop/tracks') throw new Error('请使用管理页的内容管理删除评论或季度推介');
   defaults(kind);
   return storage.update(db => {
     const at = db[kind].findIndex(row => row.id === id);

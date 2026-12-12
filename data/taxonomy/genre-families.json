@@ -1,0 +1,20 @@
+[
+  {"id":"jazz","name":"Jazz","zh":"爵士樂","color":"#8298b0","order":10},
+  {"id":"rock","name":"Rock","zh":"搖滾樂","color":"#b08c6a","order":20},
+  {"id":"pop","name":"Pop","zh":"流行樂","color":"#b69e9a","order":30},
+  {"id":"folk","name":"Folk","zh":"民謠","color":"#829483","order":40},
+  {"id":"electronic","name":"Electronic","zh":"電子音樂","color":"#849ca4","order":50},
+  {"id":"hip-hop","name":"Hip Hop","zh":"嘻哈","color":"#ab967b","order":60},
+  {"id":"rnb-soul","name":"R&B / Soul","zh":"節奏藍調／靈魂樂","color":"#a7838d","order":70},
+  {"id":"funk","name":"Funk","zh":"放克","color":"#b4a57a","order":80},
+  {"id":"blues","name":"Blues","zh":"藍調","color":"#7d8eaa","order":90},
+  {"id":"country","name":"Country","zh":"鄉村音樂","color":"#ad9276","order":100},
+  {"id":"metal","name":"Metal","zh":"金屬樂","color":"#8d9295","order":110},
+  {"id":"punk","name":"Punk","zh":"龐克","color":"#ad857a","order":120},
+  {"id":"reggae","name":"Reggae","zh":"雷鬼樂","color":"#949b76","order":130},
+  {"id":"avant-garde","name":"Avant-garde","zh":"前衛音樂","color":"#9b849f","order":140},
+  {"id":"chanson","name":"Chanson","zh":"香頌","color":"#b29c9b","order":150},
+  {"id":"ambient","name":"Ambient","zh":"氛圍音樂","color":"#879b9a","order":160},
+  {"id":"traditional","name":"Traditional","zh":"傳統音樂","color":"#9d9a81","order":170},
+  {"id":"experimental","name":"Experimental","zh":"實驗音樂","color":"#95899f","order":180}
+]

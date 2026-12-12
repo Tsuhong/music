@@ -1,0 +1,115 @@
+.popArchive .pageSurface > section.overviewSection {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+}
+
+.recordPassage {
+  position: relative;
+  height: max(0px, calc(100dvh - var(--passage-top, 2 * var(--nav-height))));
+  overflow: clip;
+  isolation: isolate;
+}
+
+.passageViewport, .passageSpace {
+  position: absolute;
+  inset: 0;
+}
+
+.passageViewport {
+  overflow: clip;
+  overscroll-behavior: contain;
+  touch-action: pinch-zoom;
+  user-select: none;
+}
+
+.passageViewport:focus-visible { outline-offset: -3px; }
+
+.passageSpace {
+  perspective-origin: var(--passage-origin-x) var(--passage-origin-y);
+  transform-style: preserve-3d;
+  /* Let clicks reach covers behind the transparent plane at the scene origin. */
+  pointer-events: none;
+}
+
+.passageCover {
+  position: absolute;
+  left: var(--passage-origin-x);
+  top: var(--passage-origin-y);
+  width: var(--passage-sleeve);
+  height: var(--passage-sleeve);
+  margin: calc(-.5 * var(--passage-sleeve));
+  padding: 0;
+  border: 0;
+  border-radius: var(--passage-radius);
+  background: none;
+  backface-visibility: hidden;
+  pointer-events: auto;
+}
+
+.passageCover:focus-visible { outline-offset: -4px; }
+
+.passageSleeve {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--bg-surface);
+  opacity: var(--passage-opacity);
+  filter: saturate(var(--passage-saturation)) brightness(calc(var(--passage-light) + var(--passage-highlight, 0))) var(--passage-blur, );
+}
+
+.passageCover:focus-visible { --passage-highlight: .1; }
+@media (hover: hover) {
+  .passageCover:hover { --passage-highlight: .1; }
+}
+
+.popArchive .passageSleeve img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  animation: none;
+}
+
+.passagePaper, .passagePaper::before, .passagePaper::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.passagePaper { background: rgb(174 127 83 / var(--passage-warmth)); }
+.passagePaper::before, .passagePaper::after {
+  content: '';
+  background-image: url('./paper-grain.png');
+  background-position: var(--paper-x) var(--paper-y);
+}
+.passagePaper::before { opacity: var(--passage-grain); }
+.passagePaper::after {
+  padding: 2px;
+  background-color: #b99771;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: var(--passage-wear);
+}
+
+.popArchive .passageRedraw {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--space-3);
+  inset-inline-end: max(var(--page-gutter), env(safe-area-inset-right));
+  min-height: max(44px, var(--control-height));
+  backdrop-filter: blur(6px);
+}
+
+.passageEmpty {
+  position: absolute;
+  inset-block-start: var(--space-4);
+  inset-inline-start: var(--page-gutter);
+  max-width: 58%;
+  margin: 0;
+  pointer-events: none;
+}

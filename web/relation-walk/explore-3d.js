@@ -1,3 +1,5 @@
+import { headingLanguage } from "../../shared/utils/heading-language.mjs";
+
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 const $ = (selector) => document.querySelector(selector);
@@ -44,9 +46,9 @@ function rankedNeighbors(album) {
   return state.albums.filter((candidate) => candidate.id !== album.id).map((candidate) => ({ album: candidate, distance: comparableDistance(album, candidate) })).sort((a, b) => a.distance - b.distance || a.album.id - b.album.id);
 }
 function relationReason(a, b) {
-  const labels = { brightness: "\u5C01\u9762\u4EAE\u5EA6", contrast: "\u5C01\u9762\u5BF9\u6BD4\u5EA6", saturation: "\u5C01\u9762\u9971\u548C\u5EA6", detail: "\u7EC6\u8282\u5BC6\u5EA6", entropy: "\u89C6\u89C9\u590D\u6742\u5EA6", warmth: "\u8272\u6E29", colorfulness: "\u8272\u5F69\u4E30\u5BCC\u5EA6", symmetry: "\u6784\u56FE\u5BF9\u79F0\u5EA6", darkRatio: "\u6697\u8272\u5360\u6BD4", lightRatio: "\u4EAE\u8272\u5360\u6BD4", hue: "\u4E3B\u8272\u76F8", year: "\u53D1\u884C\u5E74\u4EFD", userRating: "\u4E2A\u4EBA\u8BC4\u5206", communityRating: "RYM \u8BC4\u5206" };
+  const labels = { brightness: "封面亮度", contrast: "封面對比度", saturation: "封面飽和度", detail: "細節密度", entropy: "視覺複雜度", warmth: "色温", colorfulness: "色彩豐富度", symmetry: "構圖對稱度", darkRatio: "暗色佔比", lightRatio: "亮色佔比", hue: "主色相", year: "發行年份", userRating: "個人評分", communityRating: "RYM 評分" };
   const close = window.RelationSimilarity?.closest(a, b, 2) || [];
-  return close.length ? close.map((item) => item.label || labels[item.key] || item.key).join("\u3001") : "\u540C\u5C5E\u5F53\u524D\u53EF\u63A2\u7D22\u4E13\u8F91\u5E93";
+  return close.length ? close.map((item) => item.label || labels[item.key] || item.key).join("\u3001") : "同屬當前可探索專輯庫";
 }
 function balancedSeedGroups(members, seeds) {
   const groups = seeds.map((seed) => ({ seed, members: [seed] })), baseSize = Math.floor(members.length / groups.length), remainder = members.length % groups.length, capacities = groups.map((_, index) => baseSize + (index < remainder ? 1 : 0)), pending = members.filter((album) => !seeds.includes(album));
@@ -164,7 +166,7 @@ function createPortraitTexture(album, priority = 0) {
         setTimeout(() => enqueue(attempt + 1), 180 * 2 ** attempt);
       } else {
         texture.userData.loadState = "failed";
-        console.warn(`\u4E09\u7EF4\u5C01\u9762\u7EB9\u7406\u8F7D\u5165\u5931\u8D25\uFF1A${record.image}`);
+        console.warn(`三維封面紋理載入失敗：${record.image}`);
       }
       done();
     };
@@ -418,13 +420,15 @@ function renderFocus() {
   $("#focusImage").alt = album.name;
   $("#focusImageButton").style.background = image.hasTransparentPixels ? image.detailBackground || "#181815" : "#181815";
   $("#imagePosition").textContent = `${index + 1} / ${images.length}`;
-  $("#focusPosition").textContent = `\u4E13\u8F91 ${album.id} \xB7 ${album.id === center.id ? "\u5F53\u524D\u56FE\u4E2D\u5FC3" : "\u4E09\u7EF4\u5173\u8054\u8282\u70B9"}`;
+  $("#focusPosition").textContent = `專輯 ${album.id} \xB7 ${album.id === center.id ? "當前圖中心" : "三維關聯節點"}`;
   $("#focusName").textContent = album.name;
+  $("#focusName").lang = headingLanguage(album.name);
   window.renderAlbumPalette?.(album);
   $("#focusArtist").textContent = album.artist || "";
-  $("#focusStats").innerHTML = `<div><dt>个人评分</dt><dd>${album.userRating ?? "—"} / 10</dd></div><div><dt>社区评分</dt><dd>${album.communityRating ?? "—"} / 10</dd></div><div><dt>年份</dt><dd>${album.year ?? "—"}</dd></div><div><dt>专辑时长</dt><dd>${album.durationSeconds ? `${Math.round(album.durationSeconds / 60)} 分钟` : "—"}</dd></div>`;
+  $("#focusArtist").lang = headingLanguage(album.artist || "");
+  $("#focusStats").innerHTML = `<div><dt>個人評分</dt><dd>${album.userRating ?? "—"} / 10</dd></div><div><dt>社區評分</dt><dd>${album.communityRating ?? "—"} / 10</dd></div><div><dt>年份</dt><dd>${album.year ?? "—"}</dd></div><div><dt>專輯時長</dt><dd>${album.durationSeconds ? `${Math.round(album.durationSeconds / 60)} 分鐘` : "—"}</dd></div>`;
   $("#focusDescriptors").textContent = (album.descriptors || []).join(" · ");
-  $("#focusTypes").innerHTML = (album.genres || []).map((genre) => `<span>${escapeHtml(genre)}</span>`).join("") || "<span>尚未分类</span>";
+  $("#focusTypes").innerHTML = (album.genres || []).map((genre) => `<span>${escapeHtml(genre)}</span>`).join("") || "<span>尚未分類</span>";
   renderRelationPath(album);
   $("#galleryLink").href = album.url || "../music/pop/";
   $("#viewModeLink").href = `explore.html?album=${center.id}`;
@@ -450,9 +454,9 @@ function renderRelationPath(album) {
   }
   const chain = relationChain(album.id);
   container.hidden = false;
-  container.innerHTML = `<div class="relation-path-title">\u4ECE\u56FE\u4E2D\u5FC3\u5230\u5F53\u524D\u4E13\u8F91</div>${chain.map((id, index) => {
+  container.innerHTML = `<div class="relation-path-title">從圖中心到當前專輯</div>${chain.map((id, index) => {
     const item = state.byId.get(id), previous = index ? state.byId.get(chain[index - 1]) : null;
-    return `<div class="relation-step" data-relation-album="${id}"><i class="relation-dot"></i><span><b>${escapeHtml(item.name)}</b><small>${previous ? escapeHtml(relationReason(previous, item)) : "\u56FE\u4E2D\u5FC3"}</small></span></div>`;
+    return `<div class="relation-step" data-relation-album="${id}"><i class="relation-dot"></i><span><b>${escapeHtml(item.name)}</b><small>${previous ? escapeHtml(relationReason(previous, item)) : "圖中心"}</small></span></div>`;
   }).join("")}`;
 }
 function selectAlbum(id, { record = true } = {}) {
@@ -637,7 +641,7 @@ function bindCanvasInteraction() {
       return;
     }
     const album = state.byId.get(id), focus = state.byId.get(state.focusId);
-    tooltip.innerHTML = `<b>${escapeHtml(album.name)}</b><br>${id === state.focusId ? "\u5F53\u524D\u4E2D\u5FC3" : escapeHtml(relationReason(focus, album))}`;
+    tooltip.innerHTML = `<b>${escapeHtml(album.name)}</b><br>${id === state.focusId ? "當前中心" : escapeHtml(relationReason(focus, album))}`;
     tooltip.style.left = `${event.offsetX}px`;
     tooltip.style.top = `${event.offsetY}px`;
     tooltip.hidden = false;
@@ -788,8 +792,8 @@ function bindSearch() {
     const matches = state.albums.filter((album) => String(album.id).includes(query) || album.name.toLocaleLowerCase().includes(query)).slice(0, 8);
     results.innerHTML = matches.map((album) => {
       const image = primary(album);
-      return `<button class="search-result" data-search-id="${album.id}"><img src="${image.image}" alt="" style="object-position:${cropPosition(album, image)}"><span>${escapeHtml(album.name)}<small>${album.year ?? "\u672A\u77E5"}</small></span></button>`;
-    }).join("") || '<div class="search-result">\u6CA1\u6709\u5339\u914D\u4E13\u8F91</div>';
+      return `<button class="search-result" data-search-id="${album.id}"><img src="${image.image}" alt="" style="object-position:${cropPosition(album, image)}"><span>${escapeHtml(album.name)}<small>${album.year ?? "未知"}</small></span></button>`;
+    }).join("") || '<div class="search-result">沒有匹配專輯</div>';
     results.hidden = false;
     results.querySelectorAll("[data-search-id]").forEach((button) => button.onclick = () => {
       selectAlbum(Number(button.dataset.searchId));
@@ -814,7 +818,7 @@ async function init() {
     const document2 = await response.json();
     state.albums = (document2.albums || []).filter((album) => album && Number.isInteger(album.id) && album.image);
     state.byId = new Map(state.albums.map((album) => [album.id, album]));
-    if (!state.albums.length) throw new Error("\u4E13\u8F91\u6863\u6848\u4E3A\u7A7A");
+    if (!state.albums.length) throw new Error("專輯檔案為空");
     initThree();
     bindInteraction();
     bindSearch();
@@ -825,7 +829,7 @@ async function init() {
     $("#exploreApp").setAttribute("aria-busy", "false");
     $("#status").hidden = true;
   } catch (error) {
-    $("#status").textContent = `\u65E0\u6CD5\u8F7D\u5165\u4E13\u8F91\u6863\u6848\uFF1A${error.message}`;
+    $("#status").textContent = `無法載入專輯檔案：${error.message}`;
     console.error(error);
   }
 }

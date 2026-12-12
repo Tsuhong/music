@@ -108,7 +108,7 @@ export function listeningEvents(albums) {
   return events.sort((a, b) => a.day - b.day || a.id.localeCompare(b.id, 'en'));
 }
 
-/** @param {ListeningEvent[]} sortedEvents */
+/** @param {{day: number}[]} sortedEvents */
 export function listeningDomain(sortedEvents) {
   if (!sortedEvents.length) return null;
   return { start: sortedEvents[0].day, end: sortedEvents[sortedEvents.length - 1].day + 1 };

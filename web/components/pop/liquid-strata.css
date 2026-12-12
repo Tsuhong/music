@@ -1,33 +1,20 @@
 .popArchive .strataHeading h2 {
   margin: 0 0 8px;
-  color: var(--text-primary);
-  font: clamp(21px, 3vw, 34px) var(--font-heading);
 }
-.popArchive .strataHeading p,
-.popArchive .strataCaption {
+.popArchive .strataHeading p {
   margin: 0;
   color: var(--text-secondary);
   font-size: 13px;
   line-height: 1.55;
 }
-.popArchive .releaseStrata, .popArchive .currentsBody {
-  grid-column: 2;
-  grid-row: 2;
-  min-width: 0;
-}
-.popArchive .timelineChart.currentsChart {
-  grid-template-columns: minmax(0, 1fr);
-}
-.popArchive .currentsChart > .timelineNote, .popArchive .currentsChart > .currentsBody {
-  grid-column: 1;
-}
+.popArchive .evolutionChart { min-width: 0; margin-top: clamp(28px, 5vw, 68px); }
+.popArchive .evolutionChart + .evolutionChart { padding-top: clamp(22px, 4vw, 48px); border-top: 1px solid var(--border-default); }
 .popArchive .liquidStrata {
   position: relative;
   height: clamp(300px, 56vh, 600px);
   min-width: 0;
   isolation: isolate;
 }
-.popArchive .currentsPlot .liquidStrata { height: clamp(275px, 50vh, 520px); }
 .popArchive .strataSvg {
   display: block;
   width: 100%;
@@ -50,7 +37,7 @@
 .popArchive .strataLayer.isMuted { opacity: .42; }
 .popArchive .strataLayer.isActive .strataFill { fill-opacity: .59; }
 
-.popArchive .strataTip, .popArchive .momentDetails {
+.popArchive :is(.strataTip, .evolutionPopover, .evolutionDetail) {
   color: var(--text-primary);
   background: var(--bg-elevated);
   border: 1px solid var(--border-control);
@@ -63,45 +50,12 @@
   top: 36px;
   z-index: 3;
   width: min(244px, calc(100% - 8px));
-}
-.popArchive :is(.strataTip, .momentDetails) > div:first-child {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  pointer-events: none;
 }
 .popArchive .strataTip > span { display: block; margin: 4px 0; color: var(--text-secondary); }
 .popArchive .strataTip strong { overflow-wrap: anywhere; }
-.popArchive .strataClose {
-  flex: 0 0 auto;
-  min-width: 32px;
-  min-height: 32px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text-primary);
-  font-size: 20px;
-}
-.popArchive .strataCovers {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(37px, 1fr));
-  gap: 5px;
-  max-height: 144px;
-  margin-top: 7px;
-  overflow: auto;
-}
-.popArchive .strataCovers:empty { display: none; }
-.popArchive .strataCovers button {
-  background: transparent;
-  border: 0;
-  padding: 0;
-  aspect-ratio: 1;
-  min-width: 0;
-}
-.popArchive .strataCovers img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.popArchive .momentDetails .strataCovers { grid-template-columns: repeat(auto-fill, 48px); }
-.popArchive .strataEmpty, .popArchive .currentsEmpty { color: var(--text-secondary); font-size: 14px; }
-.popArchive .currentsEmpty {
+.popArchive :is(.evolutionEmpty, .evolutionPlotEmpty) { color: var(--text-secondary); font-size: 14px; }
+.popArchive .evolutionPlotEmpty {
   position: absolute;
   inset: 48% 0 auto;
   z-index: 1;
@@ -110,17 +64,20 @@
   pointer-events: none;
   transform: translateY(-32px);
 }
-.popArchive .currentsPlot { position: relative; margin-top: 6px; }
+.popArchive .evolutionPlot { position: relative; margin-top: 6px; }
 
-.popArchive .currentsTools, .popArchive .currentsTools > div, .popArchive .currentsLegend {
+.popArchive :is(.evolutionControlRow, .evolutionControlRow > div, .evolutionNavigation, .evolutionNavigation > div,
+  .evolutionCrumb, .evolutionPanelHeading, .evolutionPickerActions, .evolutionPickerGroup, .evolutionSetting) {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
 }
-.popArchive .currentsTools { justify-content: space-between; margin: 10px 0; }
-.popArchive .currentsCategories { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
-.popArchive :is(.currentsCategories, .currentsTools, .momentList) button {
+.popArchive .evolutionControlRow { gap: 12px 20px; }
+.popArchive .evolutionActions { margin-inline-start: auto; }
+.popArchive :is(.evolutionNavigation, .evolutionPanelHeading) { justify-content: space-between; }
+.popArchive .evolutionNavigation { margin-block: 12px; }
+.popArchive :is(.evolutionControls, .evolutionNavigation, .momentList, .evolutionDetail) button {
   min-height: 36px;
   padding: 5px 10px;
   border: 1px solid var(--border-control);
@@ -128,19 +85,82 @@
   color: var(--text-secondary);
   font: 13px var(--font-text);
 }
-.popArchive :is(.currentsCategories, .currentsTools) button:is(:hover, [aria-pressed=true]),
-.popArchive .momentList button:hover {
+.popArchive :is(.evolutionControls, .evolutionNavigation, .momentList, .evolutionDetail) button:is(:hover, [aria-pressed=true], [aria-expanded=true]) {
   color: var(--text-primary);
   background: var(--state-active);
 }
-.popArchive .currentsTools button:disabled { opacity: .48; cursor: default; background: transparent; }
-.popArchive .timelineNavigation { margin-top: 18px; }
-.popArchive .timelineNavigation output, .popArchive .currentsLegend {
+.popArchive .evolutionNavigation button:disabled { opacity: .48; cursor: default; background: transparent; }
+.popArchive :is(.evolutionNavigation output, .evolutionControlRow > div > span, .evolutionMeasure) {
   font-size: 12px;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
-.popArchive .currentsLegend { margin-top: 9px; gap: 12px; }
+.popArchive .evolutionLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 5px 9px;
+  padding: 2px;
+  margin: 14px 0 0;
+  max-height: 132px;
+  overflow: auto;
+  list-style: none;
+}
+.popArchive .evolutionLegend > li { display: flex; min-width: 0; }
+.popArchive .evolutionLegend button { display: flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+.popArchive .evolutionLegend .evolutionLegendAction { border-inline-start: 0; padding-inline: 8px; }
+.popArchive .evolutionSwatch { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; }
+.popArchive .evolutionCrumb { margin-top: 14px; font-size: 13px; }
+.popArchive .evolutionMeasure { margin-top: 12px; }
+.popArchive .evolutionPopoverAnchor { position: relative; }
+.popArchive .evolutionPopover {
+  position: absolute;
+  z-index: 24;
+  top: calc(100% + 7px);
+  inset-inline-end: 0;
+  width: min(350px, calc(100vw - 32px));
+  max-height: min(62dvh, 465px);
+  overflow: auto;
+  padding: 14px;
+  box-shadow: 0 12px 42px #0006;
+}
+.popArchive :is(.evolutionPopover, .evolutionDetail) :is(input[type=search], select) {
+  min-height: 36px;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--border-control);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+}
+.popArchive :is(.evolutionPopover, .evolutionDetail) input[type=search] { width: 100%; margin-top: 9px; }
+.popArchive :is(.evolutionPickerActions, .evolutionPickerGroup, .evolutionSetting) { margin-top: 9px; }
+.popArchive .evolutionPickerGroup select { max-width: 100%; }
+.popArchive .evolutionPickerActions span { margin-inline-start: auto; color: var(--text-secondary); }
+.popArchive .evolutionPickerList { list-style: none; padding: 0; margin: 8px 0 0; }
+.popArchive .evolutionPickerList li { content-visibility: auto; contain-intrinsic-block-size: auto 36px; }
+.popArchive .evolutionPickerList label { display: flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.popArchive .evolutionPickerList label:hover { background: var(--bg-surface); }
+.popArchive .evolutionPickerList small { margin-inline-start: auto; color: var(--text-secondary); }
+.popArchive .evolutionDetail {
+  position: fixed;
+  inset: 0 clamp(14px, 4vw, 64px) 0 auto;
+  width: min(450px, calc(100vw - 28px));
+  max-height: 85dvh;
+  padding: clamp(14px, 3vw, 24px);
+  box-shadow: 0 16px 64px #0009;
+  overscroll-behavior: contain;
+}
+.popArchive .evolutionDetail::backdrop { background: #0006; }
+.popArchive .evolutionDetail h3 { margin: 0; flex: 1; font: 400 22px var(--font-heading); overflow-wrap: anywhere; }
+.popArchive .evolutionStatistics { display: grid; justify-items: start; gap: 5px; margin-block: 10px; color: var(--text-secondary); }
+.popArchive .evolutionStatistics p { margin: 0; }
+.popArchive .evolutionStatistics ul { padding-inline-start: 19px; margin: 5px 0; }
+.popArchive .evolutionRelated ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 10px; padding: 0; list-style: none; }
+.popArchive .evolutionRelated li { min-width: 0; }
+.popArchive .evolutionRelated li button { display: block; border: 0; padding: 0; width: 100%; text-align: start; }
+.popArchive .evolutionRelated img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.popArchive .evolutionRelated li span { display: block; padding-block: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .popArchive .timelineNavigator { margin: 14px 23px 0; }
 .popArchive .timelineNavigator p {
@@ -224,18 +244,27 @@
 }
 .popArchive .strataMarker span.alignRight { left: auto; right: 50%; }
 .popArchive .strataMarker:is(:hover, :focus-visible) span { display: block; }
-.popArchive .momentDetails, .popArchive .momentList { margin-top: 16px; }
-.popArchive .momentDetails p { margin-block: 6px; }
-.popArchive .momentDetails ul, .popArchive .momentList ul { margin: 10px 0; padding: 0; list-style: none; }
-.popArchive .momentDetails li + li, .popArchive .momentList li + li { margin-top: 4px; }
+.popArchive .momentList { margin-top: 16px; }
+.popArchive .momentList ul { margin: 10px 0; padding: 0; list-style: none; }
+.popArchive .momentList li + li { margin-top: 4px; }
 .popArchive .momentList { font-size: 13px; color: var(--text-secondary); }
 .popArchive .momentList summary { cursor: pointer; }
 .popArchive .momentList button { text-align: left; }
 
 @media (max-width: 600px) {
-  .popArchive .currentsCategories { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; }
-  .popArchive .currentsCategories button { white-space: nowrap; }
-  .popArchive .currentsTools button { min-height: 40px; }
+  .popArchive .evolutionActions { margin-inline-start: 0; }
+  .popArchive :is(.evolutionPopover, .evolutionDetail) {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 75dvh;
+    margin: 0;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    border-radius: var(--radius-popover) var(--radius-popover) 0 0;
+  }
+  .popArchive :is(.evolutionControls, .evolutionNavigation, .evolutionPopover) button { min-height: 40px; }
+  .popArchive .evolutionPickerList label { min-height: 42px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .popArchive .strataLayer { transition: none; }

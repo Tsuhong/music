@@ -7,24 +7,24 @@
     return 1 - intersection / new Set([...left, ...right]).size;
   };
   const metrics = [
-    { key: 'genres', group: 'music', label: '流派类型', weight: 4, hint: '核心维度；按流派标签的 Jaccard 重合度比较', albumDistance: tagDistance('genres') },
-    { key: 'descriptors', group: 'music', label: '音乐描述', weight: 2.2, hint: '按情绪、质感与主题标签的 Jaccard 重合度比较', albumDistance: tagDistance('descriptors') },
-    { key: 'year', group: 'music', label: '发行年份', weight: .25, hint: '辅助维度；相差 60 年视为最远', distance: (a, b) => Math.min(1, Math.abs(a - b) / 60) },
-    { key: 'userRating', group: 'music', label: '个人评分', weight: .3, hint: '弱辅助维度；按 10 分制归一', distance: (a, b) => Math.min(1, Math.abs(a - b) / 10) },
-    { key: 'communityRating', group: 'music', label: 'RYM 评分', weight: .15, hint: '弱辅助维度；按 10 分制归一', distance: (a, b) => Math.min(1, Math.abs(a - b) / 10) },
-    { key: 'duration', group: 'music', label: '专辑时长', weight: .25, hint: '辅助维度；使用对数比例距离', distance: (a, b) => Math.min(1, Math.abs(Math.log2(a / b)) / 3) },
-    { key: 'brightness', group: 'cover', label: '亮度', weight: 1.6, hint: '显著视觉维度；0–100 线性距离' },
-    { key: 'contrast', group: 'cover', label: '对比度', weight: 1.1, hint: '较显著视觉维度；0–100 线性距离' },
-    { key: 'saturation', group: 'cover', label: '饱和度', weight: 1.6, hint: '显著视觉维度；0–100 线性距离' },
-    { key: 'detail', group: 'cover', label: '细节密度', weight: .2, defaultEnabled: false, hint: '感知较弱，默认不参与计算' },
-    { key: 'entropy', group: 'cover', label: '视觉复杂度', weight: .55, hint: '弱辅助维度；只提供少量影响' },
-    { key: 'warmth', group: 'cover', label: '色温', weight: 1.1, hint: '较显著冷暖连续轴' },
-    { key: 'colorfulness', group: 'cover', label: '色彩丰富度', weight: 1.2, hint: '较显著视觉维度' },
-    { key: 'symmetry', group: 'cover', label: '构图对称度', weight: .35, hint: '弱辅助维度' },
-    { key: 'darkRatio', group: 'cover', label: '暗色占比', weight: .8, hint: '中等视觉维度；按面积比例比较' },
-    { key: 'lightRatio', group: 'cover', label: '亮色占比', weight: .8, hint: '中等视觉维度；按面积比例比较' },
-    { key: 'hue', group: 'cover', label: '主色相', weight: 1.8, hint: '显著视觉维度；环形距离使 0° 与 360° 相邻', distance: (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b)) / 180 },
-    { key: 'hueDiversity', group: 'cover', label: '色相多样性', weight: .45, hint: '弱辅助维度；按离散等级归一', distance: (a, b) => Math.min(1, Math.abs(a - b) / 12) }
+    { key: 'genres', group: 'music', label: '流派類型', weight: 4, hint: '核心維度；按流派標籤的 Jaccard 重合度比較', albumDistance: tagDistance('genres') },
+    { key: 'descriptors', group: 'music', label: '音樂描述', weight: 2.2, hint: '按情緒、質感與主題標籤的 Jaccard 重合度比較', albumDistance: tagDistance('descriptors') },
+    { key: 'year', group: 'music', label: '發行年份', weight: .25, hint: '輔助維度；相差 60 年視為最遠', distance: (a, b) => Math.min(1, Math.abs(a - b) / 60) },
+    { key: 'userRating', group: 'music', label: '個人評分', weight: .3, hint: '弱輔助維度；按 10 分制歸一', distance: (a, b) => Math.min(1, Math.abs(a - b) / 10) },
+    { key: 'communityRating', group: 'music', label: 'RYM 評分', weight: .15, hint: '弱輔助維度；按 10 分制歸一', distance: (a, b) => Math.min(1, Math.abs(a - b) / 10) },
+    { key: 'duration', group: 'music', label: '專輯時長', weight: .25, hint: '輔助維度；使用對數比例距離', distance: (a, b) => Math.min(1, Math.abs(Math.log2(a / b)) / 3) },
+    { key: 'brightness', group: 'cover', label: '亮度', weight: 1.6, hint: '顯著視覺維度；0–100 線性距離' },
+    { key: 'contrast', group: 'cover', label: '對比度', weight: 1.1, hint: '較顯著視覺維度；0–100 線性距離' },
+    { key: 'saturation', group: 'cover', label: '飽和度', weight: 1.6, hint: '顯著視覺維度；0–100 線性距離' },
+    { key: 'detail', group: 'cover', label: '細節密度', weight: .2, defaultEnabled: false, hint: '感知較弱，默認不參與計算' },
+    { key: 'entropy', group: 'cover', label: '視覺複雜度', weight: .55, hint: '弱輔助維度；只提供少量影響' },
+    { key: 'warmth', group: 'cover', label: '色温', weight: 1.1, hint: '較顯著冷暖連續軸' },
+    { key: 'colorfulness', group: 'cover', label: '色彩豐富度', weight: 1.2, hint: '較顯著視覺維度' },
+    { key: 'symmetry', group: 'cover', label: '構圖對稱度', weight: .35, hint: '弱輔助維度' },
+    { key: 'darkRatio', group: 'cover', label: '暗色佔比', weight: .8, hint: '中等視覺維度；按面積比例比較' },
+    { key: 'lightRatio', group: 'cover', label: '亮色佔比', weight: .8, hint: '中等視覺維度；按面積比例比較' },
+    { key: 'hue', group: 'cover', label: '主色相', weight: 1.8, hint: '顯著視覺維度；環形距離使 0° 與 360° 相鄰', distance: (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b)) / 180 },
+    { key: 'hueDiversity', group: 'cover', label: '色相多樣性', weight: .45, hint: '弱輔助維度；按離散等級歸一', distance: (a, b) => Math.min(1, Math.abs(a - b) / 12) }
   ];
   const defaults = { balance: 50, enabled: Object.fromEntries(metrics.map(metric => [metric.key, metric.defaultEnabled !== false])) };
   let settings = defaults;
@@ -70,7 +70,7 @@
     button.id = 'similaritySettingsButton'; button.className = 'similarity-settings-button'; button.type = 'button'; button.setAttribute('aria-expanded', 'false'); button.setAttribute('aria-controls', 'similaritySettingsPanel'); button.textContent = '相似度'; actions.prepend(button);
     const panel = document.createElement('section');
     panel.id = 'similaritySettingsPanel'; panel.className = 'similarity-settings-panel'; panel.hidden = true;
-    panel.innerHTML = `<div class="similarity-settings-head"><div><b>相似度计算</b><span>选择参与空间重排的维度</span></div><button type="button" data-close aria-label="关闭">×</button></div><div class="balance-control"><div><b>音乐属性</b><span data-balance-label></span><b>封面属性</b></div><input type="range" min="0" max="100" step="1" value="${settings.balance}" aria-label="音乐属性与封面属性权重"></div><div class="balance-presets"><button type="button" data-balance="15">偏音乐</button><button type="button" data-balance="50">均衡</button><button type="button" data-balance="85">偏封面</button></div><div class="metric-groups">${['music', 'cover'].map(group => `<fieldset><legend>${group === 'music' ? '音乐属性' : '封面属性'}</legend>${metrics.filter(metric => metric.group === group).map(metric => `<label title="${metric.hint}"><input type="checkbox" data-metric="${metric.key}" ${settings.enabled[metric.key] ? 'checked' : ''}><span><b>${metric.label}<i>权重 ${metric.weight}</i></b><small>${metric.hint}</small></span></label>`).join('')}</fieldset>`).join('')}</div>`;
+    panel.innerHTML = `<div class="similarity-settings-head"><div><b>相似度計算</b><span>選擇參與空間重排的維度</span></div><button type="button" data-close aria-label="關閉">×</button></div><div class="balance-control"><div><b>音樂屬性</b><span data-balance-label></span><b>封面屬性</b></div><input type="range" min="0" max="100" step="1" value="${settings.balance}" aria-label="音樂屬性與封面屬性權重"></div><div class="balance-presets"><button type="button" data-balance="15">偏音樂</button><button type="button" data-balance="50">均衡</button><button type="button" data-balance="85">偏封面</button></div><div class="metric-groups">${['music', 'cover'].map(group => `<fieldset><legend>${group === 'music' ? '音樂屬性' : '封面屬性'}</legend>${metrics.filter(metric => metric.group === group).map(metric => `<label title="${metric.hint}"><input type="checkbox" data-metric="${metric.key}" ${settings.enabled[metric.key] ? 'checked' : ''}><span><b>${metric.label}<i>權重 ${metric.weight}</i></b><small>${metric.hint}</small></span></label>`).join('')}</fieldset>`).join('')}</div>`;
     document.body.appendChild(panel);
     const range = panel.querySelector('input[type="range"]'), balanceLabel = panel.querySelector('[data-balance-label]');
     let changeTimer;

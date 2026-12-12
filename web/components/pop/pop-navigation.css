@@ -1,0 +1,134 @@
+.popNavBar {
+  flex: none;
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: var(--bg-primary);
+  border-block-end: 1px solid var(--border-default);
+}
+.popNavBar > .popNavigation {
+  display: flex;
+  align-items: center;
+  width: min(100%, var(--content-max));
+  min-height: var(--nav-height);
+  margin-inline: auto;
+  padding: var(--space-2) var(--page-gutter);
+}
+.popNavigation, .popDesktopNav { min-width: 0; }
+.popDesktopNav { display: flex; align-items: center; gap: var(--space-4); }
+.popDesktopNav > a, .popNavGroup > button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control-height);
+  padding: 0 var(--space-1);
+  border: 0;
+  border-block-end: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 500 13px/1.2 var(--font-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.popDesktopNav > a:is(:hover, [aria-current]),
+.popNavGroup > button:is(:hover, [data-current], [aria-expanded="true"]) {
+  border-block-end-color: currentColor;
+  color: var(--text-emphasis);
+}
+.popDropdown {
+  position: fixed;
+  width: min(11rem, calc(100vw - 16px));
+  padding: var(--space-1);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-popover);
+  background: var(--bg-elevated);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .35);
+}
+.popDropdown a, .popDrawer a {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-decoration: none;
+}
+.popNavigation :is(.popDropdown, .popDrawer) a:focus-visible { outline-offset: -2px; }
+.popDropdown a:is(:hover, [aria-current]), .popDrawer a:is(:hover, [aria-current]) {
+  background: var(--state-active);
+  color: var(--text-emphasis);
+}
+.popDrawerTrigger { display: none; }
+.popSrOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.popDrawer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+}
+.popDrawer::backdrop { background: rgb(0 0 0 / .65); }
+.popDrawerPanel {
+  width: min(84%, 320px);
+  height: 100%;
+  padding: var(--space-3);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-inline-end: 1px solid var(--border-control);
+  background: var(--bg-elevated);
+  animation: pop-drawer-in var(--motion-enter) var(--ease-out);
+}
+@keyframes pop-drawer-in { from { translate: -100% 0; } }
+html:has(.popDrawer[open]) { overflow: hidden; }
+.popDrawerHeader {
+  position: sticky;
+  top: calc(-1 * var(--space-3));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 56px;
+  background: var(--bg-elevated);
+}
+.popDrawerHeader button { min-width: 44px; min-height: 44px; font-size: 21px; }
+.popDrawerGroup { margin-block: var(--space-2); }
+.popDrawerGroup h2 {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--text-secondary);
+  font: 500 13px/1.2 var(--font-text);
+}
+.popDrawerGroup h2[data-current] { color: var(--text-emphasis); }
+.popDrawer a { min-height: 44px; }
+.popDrawerGroup a { padding-inline-start: var(--space-5); }
+@media (max-width: 760px), (max-width: 1000px) and (pointer: coarse) {
+  .popDesktopNav { display: none; }
+  .popDrawerTrigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control-height);
+    padding: 0 var(--space-3);
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-control);
+    background: var(--bg-surface);
+    color: var(--text-emphasis);
+    font-size: 13px;
+  }
+}

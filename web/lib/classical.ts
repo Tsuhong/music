@@ -36,19 +36,19 @@ export function classicalEntries(library: Library, kind: Kind): Entry[] {
 
   switch (kind) {
     case 'composers': return library.composers.map(row => entry(row.id, row.name, [
-      ['出生年', row.born], ['逝世年', row.died], ['作品', library.works.filter(work => work.composerId === row.id).map(work => work.title).join(' / ')], ['备注', row.notes]
+      ['出生年', row.born], ['逝世年', row.died], ['作品', library.works.filter(work => work.composerId === row.id).map(work => work.title).join(' / ')], ['備註', row.notes]
     ]));
     case 'works': return library.works.map(row => entry(row.id, row.title, [
-      ['作曲家', composerById.get(row.composerId) ?? null], ['目录号', row.catalogNumber],
-      ['年份', row.year], ['体裁', row.form], ['备注', row.notes]
+      ['作曲家', composerById.get(row.composerId) ?? null], ['目錄號', row.catalogNumber],
+      ['年份', row.year], ['體裁', row.form], ['備註', row.notes]
     ]));
     case 'recordings': return library.recordings.map(row => entry(row.id, row.title, [
       ['作品', joinNames(row.workIds, workById)], ['演奏者', row.performers.join(' / ')],
-      ['指挥', row.conductor], ['乐团', row.ensemble], ['录制日期', row.recordedOn], ['备注', row.notes]
+      ['指揮', row.conductor], ['樂團', row.ensemble], ['錄製日期', row.recordedOn], ['備註', row.notes]
     ]));
     case 'releases': return library.releases.map(row => entry(row.id, row.title, [
-      ['录音', joinNames(row.recordingIds, recordingById)], ['厂牌', row.label],
-      ['目录号', row.catalogNumber], ['发行日期', row.releasedOn], ['备注', row.notes]
+      ['錄音', joinNames(row.recordingIds, recordingById)], ['廠牌', row.label],
+      ['目錄號', row.catalogNumber], ['發行日期', row.releasedOn], ['備註', row.notes]
     ], row.cover));
   }
 }

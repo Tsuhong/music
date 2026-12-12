@@ -12,8 +12,9 @@ const host = hostAt === -1 ? '127.0.0.1' : process.argv[hostAt + 1];
 if (!existsSync(join(dir, 'index.html'))) throw new Error('请先运行 npm run build');
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('预览端口无效');
 
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
-  '.webp': 'image/webp', '.svg': 'image/svg+xml', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
+  '.webp': 'image/webp', '.svg': 'image/svg+xml', '.json': 'application/json',
+  '.txt': 'text/plain; charset=utf-8', '.ttf': 'font/ttf' };
 createServer((request, response) => {
   try {
     const path = decodeURIComponent(new URL(request.url, 'http://127.0.0.1').pathname);

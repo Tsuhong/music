@@ -5,28 +5,16 @@
 .popArchive .expandStage,.popArchive .basketStage{position:relative;display:flow-root}.popArchive .expandButton{display:block;margin:12px auto 28px;border:1px solid var(--border-default);background:var(--bg-surface);padding:10px 20px;font-size:11px;z-index:12}.popArchive .expandButton.expanded{position:sticky;bottom:18px}.popArchive .gridToggle{margin:18px auto 30px}.popArchive .gridToggle.expanded{position:sticky;bottom:18px}
 .popArchive .bottomDock{background:var(--bg-elevated);border:1px solid var(--border-default);border-radius:7px}
 .popArchive .expandButton{background:var(--bg-surface);border-color:var(--border-default);border-radius:7px}
-.popArchive .expandDock{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:35;padding:5px}
-.popArchive .expandDock>button{min-height:44px;border:0;border-radius:4px;background:transparent;padding:0 18px;font:14px var(--font-heading);white-space:nowrap}
-.popArchive .expandDock>button:hover{background:var(--bg-surface);color:var(--text-primary)}
 
-/* Newest-to-oldest annual album rows. Dense years become a two-row rail that
-   scrolls as one unit; scrollbar chrome stays out of the visual timeline. */
-.popArchive .timelinePage{padding-bottom:80px}.popArchive .yearRows{display:flex;flex-direction:column}.popArchive .yearRows.collapsed{max-height:100dvh;overflow:hidden}.popArchive .yearRow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--border-default)}
-.popArchive .yearRow>header h2{font:42px/1 var(--font-heading);margin:0}.popArchive .yearRow>header span{display:block;margin-top:7px;font-size:10px;color:var(--text-secondary)}
-.popArchive .yearAlbums{display:flex;align-items:flex-start;gap:10px;min-width:0;overflow-x:auto;scrollbar-width:none}.popArchive .yearAlbums::-webkit-scrollbar{display:none}
-.popArchive .yearAlbums>button{flex:0 0 118px;min-width:0;border:0;background:transparent;padding:0;text-align:left}.popArchive .yearAlbums img{display:block;width:118px;aspect-ratio:1;object-fit:contain}.popArchive .yearAlbums span{display:block;margin-top:6px;font:11px var(--font-heading);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.popArchive .yearRow:not(.dense) .yearAlbums{justify-content:flex-start}.popArchive .yearRow.dense .yearAlbums{display:grid;grid-template-rows:repeat(2,58px);grid-auto-flow:column;grid-auto-columns:58px;gap:8px;align-content:start}.popArchive .yearRow.dense .yearAlbums>button{width:58px;height:58px}.popArchive .yearRow.dense .yearAlbums img{width:58px;height:58px}.popArchive .yearRow.dense .yearAlbums span{display:none}
-.popArchive .timelineChart{margin-top:90px;padding-top:44px;border-top:5px solid var(--border-default)}.popArchive .timelineChart .timelineNote{margin-bottom:24px}
-@media(max-width:700px){.popArchive .yearRow{grid-template-columns:78px minmax(0,1fr);gap:12px}.popArchive .yearRow>header h2{font-size:27px}.popArchive .yearAlbums>button{flex-basis:86px}.popArchive .yearAlbums img{width:86px}.popArchive .timelineChart{margin-top:60px}.popArchive .expandDock{bottom:max(12px,env(safe-area-inset-bottom));padding:4px}.popArchive .expandDock>button{min-height:42px}}
-.popArchive .resultBlock{margin:45px 0}.popArchive .resultBlock>h2{font:26px var(--font-heading)}
+
+.popArchive .evolutionPage{padding-bottom:80px}
+.popArchive .resultBlock{margin:45px 0}
 .popArchive .plot.chartPlot{background-size:10% 10%}
 .popArchive .plot>button{border:0!important}.popArchive .genreGrid article button{border:0!important}
 .popArchive .ticks{position:absolute;inset:0;pointer-events:none;font-size:9px;color:var(--text-secondary)}.popArchive .ticks span{position:absolute}
 .popArchive .ticks-x span{bottom:-22px;transform:translateX(-50%)}.popArchive .ticks-y span{left:-28px;transform:translateY(50%)}
 .popArchive .logTicks{position:absolute;inset:0;pointer-events:none}.popArchive .logTicks span{position:absolute;left:-30px;transform:translateY(50%);font-size:9px}
 .popArchive .logTicksX span{left:auto;bottom:-22px;transform:translateX(-50%)}
-.popArchive .stream{background:repeating-linear-gradient(to bottom,transparent 0,transparent 9.8%,var(--chart-grid) 10%)}.popArchive .rawScale{position:absolute;right:12px;top:12px;font-size:9px}
-.popArchive .stream svg{display:block;width:100%;height:100%;overflow:visible}.popArchive .streamYears{position:absolute!important;left:35px!important;right:25px;top:auto!important;bottom:-24px;height:18px}.popArchive .streamYears span{position:absolute;transform:translateX(-50%);font:10px var(--font-text);white-space:nowrap;color:var(--text-secondary)}.popArchive .emptyStream{display:grid;place-items:center;color:var(--text-secondary);font:14px var(--font-heading)}
 .popArchive .chartNote{font:12px/1.6 var(--font-heading);color:var(--text-secondary);margin:-6px 0 18px}
 .popArchive .baskets>button{position:relative;border-radius:5px!important;transition:transform .18s,box-shadow .18s}.popArchive .baskets>button:hover{transform:translateY(-2px)}.popArchive .baskets>button:active{transform:translateY(1px)}
 .popArchive .baskets>button header{display:grid;grid-template-columns:42px 1fr auto;align-items:end;border-bottom:1px solid var(--border-control);padding-bottom:12px}
@@ -35,8 +23,6 @@
 .popArchive .grid{grid-template-columns:repeat(7,1fr);gap:34px 12px}.popArchive .grid>button{isolation:isolate}.popArchive .grid img{display:block;border:0}.popArchive .grid b{position:relative;z-index:1;font-size:15px;margin-top:9px}.popArchive .grid span{position:relative;z-index:1;font-size:10px;margin-top:3px}.popArchive .grid span+span{color:var(--text-secondary)}
 
 .popArchive .filters,.popArchive .filters button,.popArchive .filters input{font-size:12px}.popArchive .filters legend{font-size:12px}.popArchive .filters legend b{font-size:24px}.popArchive .filters fieldset>div button{font-size:12px;padding:8px 11px}
-
-.popArchive .topChrome{position:sticky;top:0;z-index:20;background:var(--bg-surface)}.popArchive .topChrome>header{height:96px;display:grid;grid-template-columns:auto minmax(760px,1fr) auto auto;align-items:center;gap:28px;padding:0 3vw;background:transparent;border:0}.popArchive .topChrome>header>span{margin:0;white-space:nowrap}.popArchive .topChrome nav{position:static;display:grid;grid-template-columns:repeat(9,minmax(76px,1fr));gap:6px;padding:0;background:transparent}.popArchive .topChrome nav button{color:var(--text-secondary);border:0;border-radius:4px;padding:11px 10px;text-align:left;font-size:10px}.popArchive .topChrome nav button b{font-size:12px;margin-top:3px}.popArchive .topChrome nav button:hover{background:var(--bg-surface);color:var(--text-primary)}.popArchive .topChrome nav button.active{background:var(--state-active);color:var(--text-primary)}
 
 .popArchive .filters{background:var(--bg-elevated);color:var(--text-primary);border:0;scrollbar-width:none}.popArchive .filters::-webkit-scrollbar{display:none}.popArchive .filters fieldset{border-color:var(--border-default)}.popArchive .filters input{color:var(--text-primary);border-color:var(--border-control)}.popArchive .filters input::placeholder{color:var(--text-secondary)}.popArchive .filters button{border-color:var(--border-control);color:var(--text-primary)}.popArchive .filters button.active{background:var(--state-active);color:var(--text-primary)}
 
@@ -49,27 +35,22 @@
 
 @media(prefers-reduced-motion:reduce){.popArchive .baskets>article,.popArchive .basketAlbum{transition:none}}
 @media(max-width:900px){.popArchive .grid{grid-template-columns:repeat(5,1fr)}}
-@media(max-width:1150px){.popArchive .topChrome>header{grid-template-columns:auto 1fr auto}.popArchive .topChrome>header>span{display:none}.popArchive .topChrome nav{overflow:auto}}
 @media(max-width:560px){.popArchive .grid{grid-template-columns:repeat(3,1fr)}.popArchive .baskets>article header{grid-template-columns:34px 1fr auto}.popArchive .baskets>article header b{font-size:23px}.popArchive .baskets>article>div{grid-template-columns:repeat(6,1fr)}}
 
 /* Opaque paper baskets, consistent semantic selection, and relation walk. */
-.popArchive .topChrome>header{grid-template-columns:auto minmax(820px,1fr) auto auto;gap:20px;padding-inline:2vw}.popArchive .topChrome nav{grid-template-columns:repeat(10,minmax(74px,1fr));gap:5px}
-.popArchive .topChrome nav button.active,.popArchive .filters button.active,.popArchive .choiceCloud button.active,.popArchive .tagTools button.active,.popArchive .timelineTools button.active,.popArchive .timelineTools button.picked,.popArchive .axes button.active,.popArchive .sorter button.active,.popArchive .exploreTabs button.active,.popArchive .exploreBar button.active,.popArchive .clusterConfig button.active{background:var(--state-active)!important;color:var(--text-primary)!important;border-color:var(--border-active)!important}
+.popArchive .filters button.active,.popArchive .choiceCloud button.active,.popArchive .tagTools button.active,.popArchive .axes button.active,.popArchive .sorter button.active,.popArchive .exploreTabs button.active,.popArchive .exploreBar button.active,.popArchive .clusterConfig button.active{background:var(--state-active)!important;color:var(--text-primary)!important;border-color:var(--border-active)!important}
 .popArchive .baskets{grid-template-columns:repeat(3,1fr);gap:18px}.popArchive .baskets>article{border:1px solid var(--border-default);border-radius:7px;padding:25px;background:var(--bg-surface)}.popArchive .baskets>article>div{grid-template-columns:repeat(4,1fr);gap:9px;margin-top:20px}
 .popArchive .exploreTabs{display:flex;gap:6px;margin-bottom:16px}.popArchive .exploreTabs button,.popArchive .exploreBar button,.popArchive .clusterConfig button{border:1px solid var(--border-control);background:var(--bg-surface);padding:10px 15px}.popArchive .exploreBar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--bg-surface);color:var(--text-primary)}.popArchive .exploreBar>div{display:flex;gap:5px}.popArchive .exploreBar button{background:transparent;color:var(--text-primary);border-color:var(--border-control)}.popArchive .exploreBar label{font-size:10px;display:flex;align-items:center;gap:10px}.popArchive .exploreBar>span{font-size:9px;color:var(--text-secondary)}.popArchive .forceWorld{height:720px;position:relative;overflow:hidden;background:var(--bg-surface);isolation:isolate}.popArchive .forceWorld svg{position:absolute;inset:0;width:100%;height:100%}.popArchive .forceWorld line{stroke:var(--border-control);stroke-width:.12}.popArchive .forceWorld>button{position:absolute;width:54px;border:0;background:transparent;color:var(--text-primary);padding:0;transition:left .5s,top .5s,transform .35s,opacity .35s}.popArchive .forceWorld>button img{display:block;width:54px;height:54px;object-fit:contain;border-radius:8px;border:2px solid var(--border-control)}.popArchive .forceWorld>button b{display:block;margin-top:4px;font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.popArchive .forceWorld>button:hover,.popArchive .forceWorld>button.active{z-index:400!important}.popArchive .forceWorld>button:hover img,.popArchive .forceWorld>button.active img{border-color:var(--border-active)}.popArchive .forceWorld>aside{position:absolute;z-index:500;right:18px;top:18px;width:290px;background:var(--bg-surface);color:var(--text-secondary);padding:18px}.popArchive .forceWorld>aside>button:first-child{position:absolute;right:8px;top:8px;border:0;background:var(--bg-surface);color:var(--text-primary);border-radius:50%;width:30px;height:30px}.popArchive .forceWorld>aside>img{width:110px;height:110px;object-fit:contain;float:left;margin:0 14px 12px 0}.popArchive .forceWorld>aside small{font-size:9px}.popArchive .forceWorld>aside h2{font:25px/1 var(--font-heading);margin:18px 0 4px}.popArchive .forceWorld>aside h3{font-size:11px}.popArchive .forceWorld>aside p{clear:both;font:11px/1.6 var(--font-heading)}.popArchive .forceWorld>aside>button:last-child{width:100%;border:0;background:var(--bg-surface);color:var(--text-primary);padding:11px}.popArchive .clusterConfig{border:1px solid var(--border-default);background:var(--bg-surface);padding:26px}.popArchive .clusterConfig>header{display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--border-default);padding-bottom:20px}.popArchive .clusterConfig header b,.popArchive .clusterConfig header span{display:block}.popArchive .clusterConfig header b{font:30px var(--font-heading)}.popArchive .clusterConfig header span{font-size:11px;color:var(--text-secondary);margin-top:5px}.popArchive .clusterConfig section{display:grid;grid-template-columns:150px 1fr;padding:18px 0;border-bottom:1px solid var(--border-default)}.popArchive .clusterConfig h3{font:20px var(--font-heading);margin:4px 0}.popArchive .clusterConfig section div{display:flex;flex-wrap:wrap;gap:7px}.popArchive .clusterConfig button{display:flex;align-items:center;gap:7px}.popArchive .clusterConfig button i{width:8px;height:8px;border:1px solid currentColor;border-radius:50%}.popArchive .clusterConfig button.active i{background:var(--state-active);border-color:var(--border-active)}
-@media(max-width:900px){.popArchive .baskets{grid-template-columns:repeat(2,1fr)}.popArchive .topChrome>header{grid-template-columns:auto 1fr auto}.popArchive .forceWorld{height:620px}}
+@media(max-width:900px){.popArchive .baskets{grid-template-columns:repeat(2,1fr)}.popArchive .forceWorld{height:620px}}
 @media(max-width:560px){.popArchive .baskets{grid-template-columns:1fr}.popArchive .baskets>article>div{grid-template-columns:repeat(4,1fr)}.popArchive .forceWorld>aside{width:calc(100% - 24px);right:12px;top:auto;bottom:12px}.popArchive .clusterConfig section{grid-template-columns:1fr}.popArchive .exploreBar>span{display:none}}
 
 /* 2026 refinement: shared ambient field, colored paper choices, and restrained tactile depth. */
-.popArchive .topChrome>header{grid-template-columns:auto minmax(720px,1fr) auto auto}
-.popArchive .topChrome nav{grid-template-columns:repeat(10,minmax(64px,1fr))}
-.popArchive .topChrome nav button,.popArchive .topChrome nav button b{white-space:nowrap}
 .popArchive .viewSwitch{display:flex;justify-content:center;gap:6px;margin:-10px 0 44px}.popArchive .viewSwitch button{border:1px solid var(--border-control);background:var(--bg-elevated);padding:10px 18px}.popArchive .viewSwitch button.active{background:var(--state-active);color:var(--text-primary);border-color:var(--border-active)}
 
-.popArchive .choiceCloud button,.popArchive .filters fieldset>div button,.popArchive .timelineTools button:not(:nth-child(-n+2)),.popArchive .sorter button:not(:last-child){border:0;background:transparent;color:var(--text-secondary);padding:7px 10px}
+.popArchive .choiceCloud button,.popArchive .filters fieldset>div button,.popArchive .sorter button:not(:last-child){border:0;background:transparent;color:var(--text-secondary);padding:7px 10px}
 .popArchive .choiceCloud button{padding:5px 7px}
-.popArchive .choiceCloud button:hover,.popArchive .filters fieldset>div button:hover,.popArchive .timelineTools button:not(:nth-child(-n+2)):hover,.popArchive .sorter button:not(:last-child):hover{background:var(--bg-elevated);color:var(--text-secondary)}
-.popArchive .choiceCloud button.active,.popArchive .filters fieldset>div button.active,.popArchive .timelineTools button.picked,.popArchive .sorter button.active{background:var(--bg-surface)!important;color:var(--text-secondary)!important;border:0!important}
+.popArchive .choiceCloud button:hover,.popArchive .filters fieldset>div button:hover,.popArchive .sorter button:not(:last-child):hover{background:var(--bg-elevated);color:var(--text-secondary)}
+.popArchive .choiceCloud button.active,.popArchive .filters fieldset>div button.active,.popArchive .sorter button.active{background:var(--bg-surface)!important;color:var(--text-secondary)!important;border:0!important}
 
 .popArchive .baskets{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .popArchive .baskets>article{border-radius:16px;padding:28px;background:var(--bg-surface)}
@@ -90,33 +71,32 @@
 
 /* Interaction and density refinements. */
 .popArchive .choiceCloud button.active,.popArchive .filters fieldset>div button.active{background:var(--bg-surface)!important;color:var(--text-secondary)!important;filter:saturate(1.75) brightness(1.06)}
-.popArchive .chartSection{height:calc(100dvh - 96px);min-height:0;padding:48px 10px 42px 38px!important;overflow:hidden}.popArchive .chartSection>.timelineNote,.popArchive .chartSection>.chartNote{display:none}.popArchive .chartSection>.plot,.popArchive .chartSection>.area{height:100%;margin:0}.popArchive .chartSection .axisY{top:-36px;left:0}.popArchive .chartSection .axisX{bottom:-36px;right:0}.popArchive .chartSection .ticks-x span,.popArchive .chartSection .logTicksX span{bottom:-24px}.popArchive .chartSection .ticks-y span,.popArchive .chartSection .logTicks:not(.logTicksX) span{left:-30px}.popArchive .chartSection .ticks-x span:first-child,.popArchive .chartSection .logTicksX span:first-child{transform:none}.popArchive .chartSection .ticks-x span:last-child,.popArchive .chartSection .logTicksX span:last-child{transform:translateX(-100%)}.popArchive .chartSection .ticks-y span:first-child,.popArchive .chartSection .logTicks:not(.logTicksX) span:first-child{transform:translateY(0)}.popArchive .chartSection .ticks-y span:last-child,.popArchive .chartSection .logTicks:not(.logTicksX) span:last-child{transform:translateY(100%)}.popArchive .chartSection .streamYears{bottom:-24px}
+.popArchive .chartSection{height:calc(100dvh - 96px);min-height:0;padding:48px 10px 42px 38px!important;overflow:hidden}.popArchive .chartSection>.chartNote{display:none}.popArchive .chartSection>.plot,.popArchive .chartSection>.area{height:100%;margin:0}.popArchive .chartSection .axisY{top:-36px;left:0}.popArchive .chartSection .axisX{bottom:-36px;right:0}.popArchive .chartSection .ticks-x span,.popArchive .chartSection .logTicksX span{bottom:-24px}.popArchive .chartSection .ticks-y span,.popArchive .chartSection .logTicks:not(.logTicksX) span{left:-30px}.popArchive .chartSection .ticks-x span:first-child,.popArchive .chartSection .logTicksX span:first-child{transform:none}.popArchive .chartSection .ticks-x span:last-child,.popArchive .chartSection .logTicksX span:last-child{transform:translateX(-100%)}.popArchive .chartSection .ticks-y span:first-child,.popArchive .chartSection .logTicks:not(.logTicksX) span:first-child{transform:translateY(0)}.popArchive .chartSection .ticks-y span:last-child,.popArchive .chartSection .logTicks:not(.logTicksX) span:last-child{transform:translateY(100%)}
 .popArchive .animatedPlot>button,.popArchive .covers>button{transition:left .72s cubic-bezier(.22,.8,.22,1),bottom .72s cubic-bezier(.22,.8,.22,1),opacity .25s,transform .25s}.popArchive .animatedPlot>button.plotHidden{opacity:0;pointer-events:none;transform:translate(-50%,50%) scale(.35)}
-.popArchive .basketPanel{margin:50px 0 72px;padding-top:22px;border-top:4px solid var(--border-default)}.popArchive .basketPanel>header{display:grid;grid-template-columns:minmax(240px,.7fr) 1fr;gap:30px;align-items:end;margin-bottom:22px}.popArchive .basketPanel>header h2{font:36px var(--font-heading);margin:0}.popArchive .basketPanel>header p{margin:0;color:var(--text-secondary);font:12px/1.7 var(--font-heading)}.popArchive .basketTools{position:sticky;top:126px;z-index:9;padding:12px;background:var(--bg-surface)}.popArchive .basketTools span{margin-left:auto;font-size:10px}.popArchive .basketPanel .baskets{grid-template-columns:repeat(2,minmax(0,1fr))}.popArchive .basketPanel .baskets>article>div{grid-template-columns:repeat(8,1fr)}
+.popArchive .basketPanel{margin:50px 0 72px;padding-top:22px;border-top:4px solid var(--border-default)}.popArchive .basketPanel>header{display:grid;grid-template-columns:minmax(240px,.7fr) 1fr;gap:30px;align-items:end;margin-bottom:22px}.popArchive .basketPanel>header h2{margin:0}.popArchive .basketPanel>header p{margin:0;color:var(--text-secondary);font:12px/1.7 var(--font-heading)}.popArchive .basketTools{position:sticky;top:126px;z-index:9;padding:12px;background:var(--bg-surface)}.popArchive .basketTools span{margin-left:auto;font-size:10px}.popArchive .basketPanel .baskets{grid-template-columns:repeat(2,minmax(0,1fr))}.popArchive .basketPanel .baskets>article>div{grid-template-columns:repeat(8,1fr)}
 @media(orientation:portrait) and (max-width:900px){.popArchive .basketPanel .baskets{grid-template-columns:repeat(2,1fr)}}
 @media(orientation:portrait) and (max-width:560px){.popArchive .basketPanel>header{grid-template-columns:1fr}.popArchive .basketPanel .baskets{grid-template-columns:1fr}.popArchive .basketTools{top:112px}.popArchive .basketTools span{width:100%;margin:5px 0 0}}
 @media(prefers-reduced-motion:reduce){.popArchive .animatedPlot>button,.popArchive .covers>button{transition:none}}
 .popArchive .choiceCloud button,.popArchive .filters fieldset>div button,.popArchive .chips button,.popArchive .tags button{border:0!important;outline:0!important}.popArchive .choiceCloud button.active,.popArchive .filters fieldset>div button.active,.popArchive .chips button.active,.popArchive .tags button.active{border:0!important;outline:0!important}
 .popArchive .basketPage{position:relative}.popArchive .basketDirectory,.popArchive .basketTools{position:fixed;left:max(36px,3vw);z-index:18;width:150px;display:flex;flex-direction:column;gap:5px;margin:0;padding:9px}.popArchive .basketDirectory{top:150px;background:transparent}.popArchive .basketTools{top:346px;background:transparent}.popArchive .basketDirectory button,.popArchive .basketTools button{min-height:44px;border:0;background:transparent;color:var(--text-secondary);padding:9px 10px;text-align:left;font:16px var(--font-heading);transform:rotate(-1.2deg)}.popArchive .basketDirectory button:nth-child(even),.popArchive .basketTools button:nth-child(even){transform:rotate(1.2deg)}.popArchive .basketDirectory button.active,.popArchive .basketTools button.active{background:var(--choice-color,var(--state-active))!important;color:var(--text-secondary)!important;filter:saturate(1.35)}.popArchive .basketDirectory button:hover,.popArchive .basketTools button:hover{background:var(--bg-surface)}.popArchive .basketTools span{margin:8px 10px 0;font:14px/1.45 var(--font-heading)}
-@media(max-width:1180px){.popArchive .basketDirectory,.popArchive .basketTools{position:sticky;left:auto;top:106px;width:auto;flex-direction:row}.popArchive .basketDirectory{margin-bottom:6px}.popArchive .basketTools{top:152px}}
+@media(max-width:1180px){.popArchive .basketDirectory,.popArchive .basketTools{position:sticky;left:auto;top:max(106px, var(--pop-header-height));width:auto;flex-direction:row}.popArchive .basketDirectory{margin-bottom:6px}.popArchive .basketTools{top:152px}}
 
 /* Shared left-side paper controls for data views. */
-.popArchive .tagTools:not(.basketTools),.popArchive .viewSwitch,.popArchive .timelineTools,.popArchive .axes,.popArchive .sorter{position:fixed;left:max(36px,3vw);top:150px;z-index:18;width:190px;margin:0;padding:9px;display:flex;flex-direction:column;align-items:stretch;gap:5px;background:transparent;border:0}
-.popArchive .tagTools:not(.basketTools) button,.popArchive .viewSwitch button,.popArchive .timelineTools button,.popArchive .axes button,.popArchive .sorter button{min-height:42px;border:0!important;background:transparent;color:var(--text-secondary);padding:8px 10px;text-align:left;font:15px var(--font-heading);transform:rotate(-1.2deg)}
-.popArchive .tagTools:not(.basketTools) button:nth-child(even),.popArchive .viewSwitch button:nth-child(even),.popArchive .timelineTools button:nth-child(even),.popArchive .axes button:nth-child(even),.popArchive .sorter button:nth-child(even){transform:rotate(1.2deg)}
-.popArchive .tagTools:not(.basketTools) button:hover,.popArchive .viewSwitch button:hover,.popArchive .timelineTools button:hover,.popArchive .axes button:hover,.popArchive .sorter button:hover{background:var(--bg-elevated)!important;color:var(--text-secondary)!important}
-.popArchive .tagTools button.active[style*="--choice-color"],.popArchive .viewSwitch button.active[style*="--choice-color"],.popArchive .timelineTools button.picked[style*="--choice-color"],.popArchive .axes button.active[style*="--choice-color"],.popArchive .sorter button.active[style*="--choice-color"]{background:var(--bg-surface)!important;color:var(--text-secondary)!important}
-.popArchive .tagTools:not(.basketTools) button.active,.popArchive .viewSwitch button.active,.popArchive .timelineTools button.picked,.popArchive .axes button.active,.popArchive .sorter button.active{background:var(--choice-color,var(--state-active))!important;color:var(--text-secondary)!important;filter:saturate(1.35)}
-.popArchive .tagTools:not(.basketTools) button:active,.popArchive .viewSwitch button:active,.popArchive .timelineTools button:active,.popArchive .axes button:active,.popArchive .sorter button:active{background:var(--choice-color,var(--bg-elevated))!important}
-.popArchive .timelineTools{width:252px;max-height:calc(100dvh - 180px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:auto;scrollbar-width:none}.popArchive .timelineTools::-webkit-scrollbar{display:none}.popArchive .timelineTools button{min-height:36px;font-size:13px;padding:7px 8px}.popArchive .timelineTools button:nth-child(-n+2){position:sticky;top:-9px;z-index:2;background:var(--bg-elevated)!important}.popArchive .timelineTools button:nth-child(-n+2).active{background:var(--state-active)!important;color:var(--text-primary)!important}.popArchive .timelineTools button:last-child{grid-column:1/-1}
+.popArchive .tagTools:not(.basketTools),.popArchive .viewSwitch,.popArchive .axes,.popArchive .sorter{position:fixed;left:max(36px,3vw);top:150px;z-index:18;width:190px;margin:0;padding:9px;display:flex;flex-direction:column;align-items:stretch;gap:5px;background:transparent;border:0}
+.popArchive .tagTools:not(.basketTools) button,.popArchive .viewSwitch button,.popArchive .axes button,.popArchive .sorter button{min-height:42px;border:0!important;background:transparent;color:var(--text-secondary);padding:8px 10px;text-align:left;font:15px var(--font-heading);transform:rotate(-1.2deg)}
+.popArchive .tagTools:not(.basketTools) button:nth-child(even),.popArchive .viewSwitch button:nth-child(even),.popArchive .axes button:nth-child(even),.popArchive .sorter button:nth-child(even){transform:rotate(1.2deg)}
+.popArchive .tagTools:not(.basketTools) button:hover,.popArchive .viewSwitch button:hover,.popArchive .axes button:hover,.popArchive .sorter button:hover{background:var(--bg-elevated)!important;color:var(--text-secondary)!important}
+.popArchive .tagTools button.active[style*="--choice-color"],.popArchive .viewSwitch button.active[style*="--choice-color"],.popArchive .axes button.active[style*="--choice-color"],.popArchive .sorter button.active[style*="--choice-color"]{background:var(--bg-surface)!important;color:var(--text-secondary)!important}
+.popArchive .tagTools:not(.basketTools) button.active,.popArchive .viewSwitch button.active,.popArchive .axes button.active,.popArchive .sorter button.active{background:var(--choice-color,var(--state-active))!important;color:var(--text-secondary)!important;filter:saturate(1.35)}
+.popArchive .tagTools:not(.basketTools) button:active,.popArchive .viewSwitch button:active,.popArchive .axes button:active,.popArchive .sorter button:active{background:var(--choice-color,var(--bg-elevated))!important}
 .popArchive .axes{width:266px;max-height:calc(100dvh - 180px);display:grid;grid-template-columns:1fr;overflow:auto;scrollbar-width:none}.popArchive .axes::-webkit-scrollbar{display:none}.popArchive .axes>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.popArchive .axes>div>b{grid-column:1/-1;margin:4px 8px;font:17px var(--font-heading)}.popArchive .axes>button{order:2;text-align:center;font-size:22px}.popArchive .axes>div:last-child{order:3}.popArchive .axes>div button{min-height:34px;font-size:12px;padding:6px 7px}
 .popArchive .axes>div:last-child{padding-bottom:14px}
 .popArchive .sorter{max-height:calc(100dvh - 180px);overflow-y:auto;scrollbar-width:none;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important}.popArchive .sorter::-webkit-scrollbar{display:none}.popArchive .sorterToggle{display:flex!important;align-items:center;justify-content:space-between;transform:none!important;width:100%}.popArchive .sorterToggle b{margin:0;font:17px var(--font-heading)}.popArchive .sorterToggle span{font:20px/1 var(--font-text)}.popArchive .sorterOptions{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch;width:100%;gap:5px}.popArchive .sorter.collapsed{overflow:hidden}.popArchive .sorter.collapsed .sorterOptions{display:none!important}.popArchive .sorter .sortClear{margin-top:6px}.popArchive .sorter .sortClear,.popArchive .sorter .sortClear:hover,.popArchive .sorter .sortClear:active,.popArchive .axes>button,.popArchive .axes>button:hover,.popArchive .axes>button:active{background:transparent!important;filter:none!important}.popArchive .sorterOptions>button:not(.active):hover,.popArchive .sorterOptions>button:not(.active):active{background:transparent!important;filter:none!important}
 .popArchive .genreDirectory{position:fixed;left:max(36px,3vw);top:150px;z-index:18;width:150px;display:flex;flex-direction:column;gap:5px;padding:9px;background:transparent}.popArchive .genreDirectory button{min-height:44px;border:0;background:transparent;color:var(--text-secondary);padding:9px 10px;text-align:left;font:16px var(--font-heading);transform:rotate(-1.2deg)}.popArchive .genreDirectory button:nth-child(even){transform:rotate(1.2deg)}.popArchive .genreDirectory button:hover{background:var(--bg-surface)}.popArchive .genreDirectory button.active{background:var(--choice-color,var(--state-active))!important;color:var(--text-secondary)!important;filter:saturate(1.35)}.popArchive .genrePage .sorter{top:306px}.popArchive .tagPage .sorter{top:310px}.popArchive .basketPage .basketTools{top:362px}.popArchive .basketPage .sorter{top:582px;max-height:max(64px,calc(100dvh - 600px))}
 .popArchive .genrePage>.tagTools,.popArchive .tagPage>.tagTools{top:310px}.popArchive .genrePage .sorter,.popArchive .tagPage .sorter{top:468px;max-height:max(64px,calc(100dvh - 486px))}
 .popArchive .genreGrid.genreGrid article{position:relative;cursor:pointer}.popArchive .genreGrid.genreGrid article.active:after{content:"✓ 已选";position:absolute;right:18px;top:-12px;padding:5px 9px;border-radius:999px;background:var(--bg-surface);color:var(--text-primary);font-size:10px;font-weight:700;letter-spacing:.08em}
-@media(max-width:700px){.popArchive .tagTools:not(.basketTools),.popArchive .viewSwitch,.popArchive .timelineTools,.popArchive .axes,.popArchive .sorter{position:sticky;left:auto;top:106px;width:auto;max-height:none;flex-direction:row;flex-wrap:wrap;margin-bottom:18px;background:var(--bg-elevated)}.popArchive .timelineTools,.popArchive .axes{display:flex;overflow:visible}.popArchive .axes>div{display:flex;flex-wrap:wrap}.popArchive .axes>div>b{width:100%}.popArchive .timelineTools button:last-child{grid-column:auto}}
-@media(max-width:700px){.popArchive .genreDirectory{position:sticky;left:auto;top:106px;width:auto;flex-direction:row;margin-bottom:18px;background:var(--bg-surface)}.popArchive .genrePage>.tagTools,.popArchive .tagPage>.tagTools,.popArchive .genrePage .sorter,.popArchive .tagPage .sorter,.popArchive .basketPage .sorter{top:106px;max-height:none}}
+@media(max-width:700px){.popArchive .tagTools:not(.basketTools),.popArchive .viewSwitch,.popArchive .axes,.popArchive .sorter{position:sticky;left:auto;top:max(106px, var(--pop-header-height));width:auto;max-height:none;flex-direction:row;flex-wrap:wrap;margin-bottom:18px;background:var(--bg-elevated)}.popArchive .axes{display:flex;overflow:visible}.popArchive .axes>div{display:flex;flex-wrap:wrap}.popArchive .axes>div>b{width:100%}}
+@media(max-width:700px){.popArchive .genreDirectory{position:sticky;left:auto;top:max(106px, var(--pop-header-height));width:auto;flex-direction:row;margin-bottom:18px;background:var(--bg-surface)}.popArchive .genrePage>.tagTools,.popArchive .tagPage>.tagTools,.popArchive .genrePage .sorter,.popArchive .tagPage .sorter,.popArchive .basketPage .sorter{top:max(106px, var(--pop-header-height));max-height:none}}
 
 /* Fluid color field inspired by the referenced water surface. */
 
@@ -129,28 +109,6 @@
 
 /* Portrait layout only. Landscape keeps the desktop composition above unchanged. */
 @media(orientation:portrait){
-  .popArchive .topChrome>header{
-    height:auto;
-    min-height:96px;
-    grid-template-columns:minmax(0,1fr) auto;
-    gap:8px 12px;
-    padding:12px 4vw 10px;
-  }
-  .popArchive .topChrome>header>b{min-width:0}
-  .popArchive .topChrome>header>span{display:none}
-  .popArchive .topChrome nav{
-    grid-column:1/-1;
-    grid-row:2;
-    display:flex;
-    gap:5px;
-    width:100%;
-    overflow-x:auto;
-    overscroll-behavior-inline:contain;
-    scrollbar-width:none;
-  }
-  .popArchive .topChrome nav::-webkit-scrollbar{display:none}
-  .popArchive .topChrome nav button{flex:0 0 auto;min-width:84px;padding:8px 9px}
-  .popArchive .filterButton{grid-column:2;grid-row:1;white-space:nowrap}
 
   .popArchive .filters.open{max-height:calc(100dvh - 96px)}
   .popArchive .filters>div{gap:8px}
@@ -164,14 +122,14 @@
     padding:34px 5px 72px 32px!important;
     overflow:visible;
   }
-  .popArchive .chartSection>.timelineNote,.popArchive .chartSection>.chartNote{display:block}
+  .popArchive .chartSection>.chartNote{display:block}
   .popArchive .chartSection>.plot,.popArchive .chartSection>.area{height:62dvh;min-height:460px;margin:46px 0}
   .popArchive .plot>button,.popArchive .covers>button{width:30px;height:30px}
 
-  .popArchive .tagTools:not(.basketTools),.popArchive .viewSwitch,.popArchive .timelineTools,.popArchive .axes,.popArchive .sorter,.popArchive .genreDirectory,.popArchive .basketDirectory,.popArchive .basketTools{
+  .popArchive .tagTools:not(.basketTools),.popArchive .viewSwitch,.popArchive .axes,.popArchive .sorter,.popArchive .genreDirectory,.popArchive .basketDirectory,.popArchive .basketTools{
     position:sticky;
     left:auto;
-    top:96px;
+    top:max(96px, var(--pop-header-height));
     z-index:18;
     width:auto;
     max-height:none;
@@ -184,15 +142,13 @@
     background:var(--bg-elevated);
     scrollbar-width:none;
   }
-  .popArchive .tagTools:not(.basketTools)::-webkit-scrollbar,.popArchive .viewSwitch::-webkit-scrollbar,.popArchive .timelineTools::-webkit-scrollbar,.popArchive .axes::-webkit-scrollbar,.popArchive .sorter::-webkit-scrollbar,.popArchive .genreDirectory::-webkit-scrollbar,.popArchive .basketDirectory::-webkit-scrollbar,.popArchive .basketTools::-webkit-scrollbar{display:none}
-  .popArchive .tagTools:not(.basketTools) button,.popArchive .viewSwitch button,.popArchive .timelineTools button,.popArchive .axes button,.popArchive .sorter button,.popArchive .genreDirectory button,.popArchive .basketDirectory button,.popArchive .basketTools button{flex:0 0 auto;white-space:nowrap;transform:none}
-  .popArchive .timelineTools button:nth-child(-n+2){position:static}
-  .popArchive .timelineTools button:last-child{grid-column:auto}
+  .popArchive .tagTools:not(.basketTools)::-webkit-scrollbar,.popArchive .viewSwitch::-webkit-scrollbar,.popArchive .axes::-webkit-scrollbar,.popArchive .sorter::-webkit-scrollbar,.popArchive .genreDirectory::-webkit-scrollbar,.popArchive .basketDirectory::-webkit-scrollbar,.popArchive .basketTools::-webkit-scrollbar{display:none}
+  .popArchive .tagTools:not(.basketTools) button,.popArchive .viewSwitch button,.popArchive .axes button,.popArchive .sorter button,.popArchive .genreDirectory button,.popArchive .basketDirectory button,.popArchive .basketTools button{flex:0 0 auto;white-space:nowrap;transform:none}
   .popArchive .axes>div,.popArchive .sorterOptions{display:flex!important;flex-flow:row nowrap!important;width:auto}
   .popArchive .axes>div>b{grid-column:auto;width:auto;white-space:nowrap;align-self:center}
   .popArchive .sorterToggle{width:auto}
   .popArchive .sorter.collapsed .sorterOptions{display:none!important}
-  .popArchive .genrePage .sorter,.popArchive .tagPage .sorter,.popArchive .basketPage .basketTools,.popArchive .basketPage .sorter{top:96px;max-height:none}
+  .popArchive .genrePage .sorter,.popArchive .tagPage .sorter,.popArchive .basketPage .basketTools,.popArchive .basketPage .sorter{top:max(96px, var(--pop-header-height));max-height:none}
   .popArchive .basketTools{align-items:center}
   .popArchive .basketTools span{flex:0 0 auto;width:auto!important;margin:0 4px;white-space:nowrap}
 
@@ -206,20 +162,14 @@
   .popArchive .basketPanel .baskets{grid-template-columns:1fr}
 }
 @media(orientation:portrait) and (max-width:560px){
-  .popArchive .topChrome>header{padding-inline:12px}
-  .popArchive .topChrome>header>b small{display:none}
+
   .popArchive .genreGrid{grid-template-columns:1fr}
   .popArchive .grid{gap:24px 8px}
 }
 
-/* The overlay only dims the page; the panel alone owns the glass blur. */
-.popArchive .topChrome{
-  background:var(--bg-surface)
-}
-
 @media(orientation:portrait){
 
-  .popArchive .tagTools:not(.basketTools),.popArchive .viewSwitch,.popArchive .timelineTools,.popArchive .axes,.popArchive .sorter,.popArchive .genreDirectory,.popArchive .basketDirectory,.popArchive .basketTools{
+  .popArchive .tagTools:not(.basketTools),.popArchive .viewSwitch,.popArchive .axes,.popArchive .sorter,.popArchive .genreDirectory,.popArchive .basketDirectory,.popArchive .basketTools{
     padding:10px;
     border:1px solid var(--border-default);
     border-radius:12px;
@@ -268,16 +218,6 @@
   .popArchive .sorterOptions::-webkit-scrollbar{display:none}
   .popArchive .sorterOptions button{min-width:0;width:100%;white-space:normal;text-align:center}
 
-  .popArchive .timelineTools{
-    display:grid!important;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    max-height:34dvh;
-    overflow-y:auto;
-    overflow-x:hidden;
-    overscroll-behavior:contain
-  }
-  .popArchive .timelineTools button{min-width:0;width:100%;white-space:normal;text-align:center;transform:none}
-
   .popArchive .axes{
     display:grid!important;
     grid-template-columns:1fr;
@@ -296,103 +236,27 @@
   .popArchive .axes>div:last-child{order:3}
   .popArchive .axes.collapsed{overflow:hidden}
   .popArchive .axes.collapsed>div,.popArchive .axes.collapsed>.axesSwap{display:none!important}
-
-  .popArchive .stream{container-type:size;overflow:hidden}
-  .popArchive .stream svg{
-    position:absolute;
-    left:50%;
-    top:50%;
-    width:100cqh;
-    height:100cqw;
-    transform:translate(-50%,-50%) rotate(90deg)
-  }
-  .popArchive .streamYears{
-    left:50%!important;
-    right:auto;
-    top:50%!important;
-    bottom:auto!important;
-    width:100cqh;
-    transform:translate(-50%,-50%) rotate(90deg)
-  }
-  .popArchive .streamYears span{transform:translateX(-50%) rotate(-90deg)}
-  .popArchive .stream .rawScale{right:auto;left:10px}
 }
 
 /* Final portrait cascade: replace the former card-and-scroller treatment. */
 @media(orientation:portrait){
-  .popArchive .topChrome>header{min-height:64px;padding-block:10px;transition:min-height .22s ease}
-  .popArchive .topChrome nav{max-height:58px;opacity:1;transition:max-height .22s ease,opacity .16s ease,margin .22s ease}
-  .popArchive .topChrome.tabsCollapsed nav{max-height:0;opacity:0;margin:0;overflow:hidden;pointer-events:none}
+
   .popArchive .filters.open{max-height:none;overflow:visible}
   .popArchive .chartSection{min-height:0;padding-top:24px!important}
 
   .popArchive .chartSection>.plot{height:78dvh;min-height:560px;margin:34px 0 20px}
-  .popArchive .chartSection>.stream{height:110dvh;min-height:760px;margin:34px 0 28px}
 }
-@media(orientation:portrait) and (max-width:560px){.popArchive .chartSection>.stream{height:120dvh;min-height:820px}}
 
-/* The development badge is replaced by the portrait navigation control. */
 .popArchive nextjs-portal{display:none!important}
-.popArchive .portraitMenuButton{display:none}
-
-@media(orientation:portrait){
-  .popArchive .portraitMenuButton{
-    position:fixed;display:grid;place-content:center;gap:4px;left:18px;bottom:18px;z-index:42;
-    width:58px;height:58px;padding:0;border:1px solid var(--border-default);border-radius:50%;
-    background:var(--bg-surface);
-    transition:transform .48s cubic-bezier(.2,1.45,.32,1),background .25s,box-shadow .25s
-  }
-  .popArchive .portraitMenuButton:hover{transform:scale(1.06)}
-  .popArchive .portraitMenuButton i{display:block;width:22px;height:2px;border-radius:2px;background:var(--bg-surface);transition:transform .42s cubic-bezier(.2,1.45,.32,1),opacity .2s,width .3s}
-  .popArchive .portraitMenuOpen .portraitMenuButton{transform:rotate(90deg);background:var(--bg-surface)}
-  .popArchive .portraitMenuOpen .portraitMenuButton i:first-child{transform:translateY(6px) rotate(45deg)}
-  .popArchive .portraitMenuOpen .portraitMenuButton i:nth-child(2){width:0;opacity:0}
-  .popArchive .portraitMenuOpen .portraitMenuButton i:last-child{transform:translateY(-6px) rotate(-45deg)}
-}
-
-@media(orientation:portrait) and (prefers-reduced-motion:reduce){
-  .popArchive .portraitMenuButton,.popArchive .portraitMenuButton i,.popArchive .tagTools:not(.basketTools),.popArchive .viewSwitch,.popArchive .timelineTools,.popArchive .axes,.popArchive .sorter,.popArchive .genreDirectory,.popArchive .basketDirectory,.popArchive .basketTools{transition:none}
-}
-
-/* One page layer and one menu layer; this supersedes the earlier per-control portrait patches. */
 .popArchive .pageSurface{opacity:1;visibility:visible;transition:filter .42s ease,opacity .18s ease}
 .popArchive .pageSurface.loading{opacity:0;visibility:hidden}
 .popArchive .pageSurface.ready{opacity:1;visibility:visible}
 .popArchive .pageSurface>section{width:min(1480px,94vw);margin:auto;padding:65px 0 120px;min-height:80vh}
-.popArchive .portraitMenuLayer{display:contents}
 @media(orientation:portrait){
   .popArchive .pageSurface>section{width:92vw;padding:24px 0 72px}
-  .popArchive .portraitMenuOpen .pageSurface{opacity:.38;pointer-events:none}
-  .popArchive .portraitMenuOpen .pageSurface *{filter:none!important}
-  .popArchive .portraitMenuLayer{
-    position:fixed;display:flex;flex-direction:column-reverse;align-items:stretch;gap:0;
-    left:18px;bottom:86px;z-index:39;width:calc(100vw - 36px);max-height:calc(100dvh - 112px);
-    overflow:visible;pointer-events:none;visibility:hidden;opacity:0;
-    transform:translate(-18px,28px) rotate(-9deg) scale(.82);transform-origin:29px calc(100% + 63px);
-    clip-path:circle(0 at 29px calc(100% + 63px));
-    transition:transform .56s cubic-bezier(.16,1.3,.3,1),clip-path .5s cubic-bezier(.18,.84,.28,1),opacity .22s,visibility 0s linear .5s
-  }
-  .popArchive .portraitMenuOpen .portraitMenuLayer{
-    pointer-events:auto;visibility:visible;opacity:1;transform:none;
-    clip-path:circle(160% at 29px calc(100% + 63px));transition-delay:0s
-  }
-  .popArchive .portraitMenuLayer>.tagTools:not(.basketTools),.popArchive .portraitMenuLayer>.viewSwitch,.popArchive .portraitMenuLayer>.timelineTools,.popArchive .portraitMenuLayer>.axes,.popArchive .portraitMenuLayer>.sorter,.popArchive .portraitMenuLayer>.genreDirectory,.popArchive .portraitMenuLayer>.basketDirectory,.popArchive .portraitMenuLayer>.basketTools{
-    position:static!important;inset:auto!important;flex:0 0 auto;width:100%!important;max-height:none!important;
-    margin:0!important;padding:6px 0!important;overflow:visible!important;visibility:visible!important;opacity:1!important;
-    transform:none!important;clip-path:none!important;border:0!important;border-radius:0!important;
-    background:transparent!important;filter:none!important;transition:none!important
-  }
-  .popArchive .portraitMenuLayer>.sorterOptions{max-height:none!important;overflow:visible!important}
-  .popArchive .portraitMenuLayer>.timelineTools,.popArchive .portraitMenuLayer>.axes,.popArchive .portraitMenuLayer>.sorter,.popArchive .portraitMenuLayer>.genreDirectory,.popArchive .portraitMenuLayer>.basketDirectory,.popArchive .portraitMenuLayer>.basketTools{padding-bottom:14px!important}
-  .popArchive .portraitMenuLayer .sorterOptions,.popArchive .portraitMenuLayer .axes>div:last-child{padding-bottom:14px}
   .popArchive .choiceCloud{overflow:visible;padding-bottom:18px}
 }
 @media(orientation:portrait) and (max-width:560px){.popArchive .pageSurface>section{width:calc(100vw - 24px)}}
-@media(orientation:portrait){
-  .popArchive .topChrome{
-    background:var(--bg-surface)
-  }
-}
 
 /* Match genre album density to the portrait theme baskets. */
 .popArchive .genreGrid article button:nth-child(n+19){display:none}
@@ -405,70 +269,22 @@
 }
 
 @media (orientation:landscape) and (min-width:1181px){
-  .popArchive .pageSurface>section:has(.genreDirectory,.tagTools:not(.basketTools),.basketDirectory,.basketTools,.viewSwitch,.timelineTools,.axes,.sorter){padding-left:290px}
+  .popArchive .pageSurface>section:has(.genreDirectory,.tagTools:not(.basketTools),.basketDirectory,.basketTools,.viewSwitch,.axes,.sorter){padding-left:290px}
 }
 @media (orientation:landscape) and (min-width:701px) and (max-width:1180px){
-  .popArchive .tagTools:not(.basketTools),.popArchive .viewSwitch,.popArchive .timelineTools,.popArchive .axes,.popArchive .sorter,.popArchive .genreDirectory{position:sticky;left:auto;top:106px;width:auto;max-height:none;flex-direction:row;flex-wrap:wrap;margin-bottom:18px;background:var(--bg-elevated)}
-  .popArchive .timelineTools,.popArchive .axes{display:flex;overflow:visible}
+  .popArchive .tagTools:not(.basketTools),.popArchive .viewSwitch,.popArchive .axes,.popArchive .sorter,.popArchive .genreDirectory{position:sticky;left:auto;top:max(106px, var(--pop-header-height));width:auto;max-height:none;flex-direction:row;flex-wrap:wrap;margin-bottom:18px;background:var(--bg-elevated)}
+  .popArchive .axes{display:flex;overflow:visible}
   .popArchive .axes>div{display:flex;flex-wrap:wrap}
   .popArchive .axes>div>b{width:100%}
-  .popArchive .timelineTools button:last-child{grid-column:auto}
-  .popArchive .genrePage>.tagTools,.popArchive .tagPage>.tagTools,.popArchive .genrePage .sorter,.popArchive .tagPage .sorter,.popArchive .basketPage .sorter{top:106px;max-height:none}
+  .popArchive .genrePage>.tagTools,.popArchive .tagPage>.tagTools,.popArchive .genrePage .sorter,.popArchive .tagPage .sorter,.popArchive .basketPage .sorter{top:max(106px, var(--pop-header-height));max-height:none}
 }
 
-/* Timeline is a long-form page: the annual archive owns the full content
-   width, while the chart controls join the visualization only at the end. */
-.popArchive .pageSurface>section.chartSection:has(.timelinePage){width:calc(100vw - clamp(32px,6vw,96px));max-width:none;height:auto;min-height:100dvh;overflow:visible;padding-left:0!important;padding-right:0!important}
-.popArchive .timelinePage{width:100%;padding-bottom:110px}
-.popArchive .yearRow{grid-template-columns:180px minmax(0,1fr);gap:36px;padding:36px 0}
-.popArchive .yearRow>header h2{font-size:63px}.popArchive .yearRow>header span{margin-top:10px;font-size:15px}
-.popArchive .yearAlbums{gap:15px;padding:10px 10px 16px;margin:-10px -10px -16px}
-.popArchive .yearAlbumRail{position:relative;min-width:0}
-.popArchive .yearAlbumRail:not(.atLeft):not(.atRight) .yearAlbums{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.08) 12px,rgba(0,0,0,.25) 28px,rgba(0,0,0,.5) 50px,rgba(0,0,0,.76) 76px,#000 110px,#000 calc(100% - 110px),rgba(0,0,0,.76) calc(100% - 76px),rgba(0,0,0,.5) calc(100% - 50px),rgba(0,0,0,.25) calc(100% - 28px),rgba(0,0,0,.08) calc(100% - 12px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.08) 12px,rgba(0,0,0,.25) 28px,rgba(0,0,0,.5) 50px,rgba(0,0,0,.76) 76px,#000 110px,#000 calc(100% - 110px),rgba(0,0,0,.76) calc(100% - 76px),rgba(0,0,0,.5) calc(100% - 50px),rgba(0,0,0,.25) calc(100% - 28px),rgba(0,0,0,.08) calc(100% - 12px),transparent 100%)}
-.popArchive .yearAlbumRail.atLeft:not(.atRight) .yearAlbums{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 110px),rgba(0,0,0,.76) calc(100% - 76px),rgba(0,0,0,.5) calc(100% - 50px),rgba(0,0,0,.25) calc(100% - 28px),rgba(0,0,0,.08) calc(100% - 12px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 110px),rgba(0,0,0,.76) calc(100% - 76px),rgba(0,0,0,.5) calc(100% - 50px),rgba(0,0,0,.25) calc(100% - 28px),rgba(0,0,0,.08) calc(100% - 12px),transparent 100%)}
-.popArchive .yearAlbumRail.atRight:not(.atLeft) .yearAlbums{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.08) 12px,rgba(0,0,0,.25) 28px,rgba(0,0,0,.5) 50px,rgba(0,0,0,.76) 76px,#000 110px,#000 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.08) 12px,rgba(0,0,0,.25) 28px,rgba(0,0,0,.5) 50px,rgba(0,0,0,.76) 76px,#000 110px,#000 100%)}
-.popArchive .yearAlbumRail.atLeft.atRight .yearAlbums{-webkit-mask-image:none;mask-image:none}
-/* Keep the physical overflow cut fully invisible, then reveal content along a
-   wider gamma-like ramp so a partially visible cover never exposes a hard edge. */
-.popArchive .yearAlbumRail:not(.atLeft):not(.atRight) .yearAlbums{-webkit-mask-image:linear-gradient(90deg,transparent 0 16px,rgba(0,0,0,.02) 36px,rgba(0,0,0,.08) 64px,rgba(0,0,0,.2) 100px,rgba(0,0,0,.42) 140px,rgba(0,0,0,.7) 180px,#000 220px,#000 calc(100% - 220px),rgba(0,0,0,.7) calc(100% - 180px),rgba(0,0,0,.42) calc(100% - 140px),rgba(0,0,0,.2) calc(100% - 100px),rgba(0,0,0,.08) calc(100% - 64px),rgba(0,0,0,.02) calc(100% - 36px),transparent calc(100% - 16px) 100%);mask-image:linear-gradient(90deg,transparent 0 16px,rgba(0,0,0,.02) 36px,rgba(0,0,0,.08) 64px,rgba(0,0,0,.2) 100px,rgba(0,0,0,.42) 140px,rgba(0,0,0,.7) 180px,#000 220px,#000 calc(100% - 220px),rgba(0,0,0,.7) calc(100% - 180px),rgba(0,0,0,.42) calc(100% - 140px),rgba(0,0,0,.2) calc(100% - 100px),rgba(0,0,0,.08) calc(100% - 64px),rgba(0,0,0,.02) calc(100% - 36px),transparent calc(100% - 16px) 100%)}
-.popArchive .yearAlbumRail.atLeft:not(.atRight) .yearAlbums{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 220px),rgba(0,0,0,.7) calc(100% - 180px),rgba(0,0,0,.42) calc(100% - 140px),rgba(0,0,0,.2) calc(100% - 100px),rgba(0,0,0,.08) calc(100% - 64px),rgba(0,0,0,.02) calc(100% - 36px),transparent calc(100% - 16px) 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 220px),rgba(0,0,0,.7) calc(100% - 180px),rgba(0,0,0,.42) calc(100% - 140px),rgba(0,0,0,.2) calc(100% - 100px),rgba(0,0,0,.08) calc(100% - 64px),rgba(0,0,0,.02) calc(100% - 36px),transparent calc(100% - 16px) 100%)}
-.popArchive .yearAlbumRail.atRight:not(.atLeft) .yearAlbums{-webkit-mask-image:linear-gradient(90deg,transparent 0 16px,rgba(0,0,0,.02) 36px,rgba(0,0,0,.08) 64px,rgba(0,0,0,.2) 100px,rgba(0,0,0,.42) 140px,rgba(0,0,0,.7) 180px,#000 220px,#000 100%);mask-image:linear-gradient(90deg,transparent 0 16px,rgba(0,0,0,.02) 36px,rgba(0,0,0,.08) 64px,rgba(0,0,0,.2) 100px,rgba(0,0,0,.42) 140px,rgba(0,0,0,.7) 180px,#000 220px,#000 100%)}
+
+.popArchive .pageSurface>section.chartSection:has(.evolutionPage){width:calc(100vw - clamp(32px,6vw,96px));max-width:none;height:auto;min-height:100dvh;overflow:visible;padding-left:0!important;padding-right:0!important}
+.popArchive .evolutionPage{width:100%;padding-bottom:110px}
 /* The left reveal is intentionally tighter; the right side keeps the longer
    look-ahead fade that hints at more albums off canvas. */
-.popArchive .yearAlbumRail:not(.atLeft):not(.atRight) .yearAlbums{-webkit-mask-image:linear-gradient(90deg,transparent 0 8px,rgba(0,0,0,.02) 18px,rgba(0,0,0,.08) 32px,rgba(0,0,0,.2) 50px,rgba(0,0,0,.42) 70px,rgba(0,0,0,.7) 90px,#000 110px,#000 calc(100% - 220px),rgba(0,0,0,.7) calc(100% - 180px),rgba(0,0,0,.42) calc(100% - 140px),rgba(0,0,0,.2) calc(100% - 100px),rgba(0,0,0,.08) calc(100% - 64px),rgba(0,0,0,.02) calc(100% - 36px),transparent calc(100% - 16px) 100%);mask-image:linear-gradient(90deg,transparent 0 8px,rgba(0,0,0,.02) 18px,rgba(0,0,0,.08) 32px,rgba(0,0,0,.2) 50px,rgba(0,0,0,.42) 70px,rgba(0,0,0,.7) 90px,#000 110px,#000 calc(100% - 220px),rgba(0,0,0,.7) calc(100% - 180px),rgba(0,0,0,.42) calc(100% - 140px),rgba(0,0,0,.2) calc(100% - 100px),rgba(0,0,0,.08) calc(100% - 64px),rgba(0,0,0,.02) calc(100% - 36px),transparent calc(100% - 16px) 100%)}
-.popArchive .yearAlbumRail.atRight:not(.atLeft) .yearAlbums{-webkit-mask-image:linear-gradient(90deg,transparent 0 8px,rgba(0,0,0,.02) 18px,rgba(0,0,0,.08) 32px,rgba(0,0,0,.2) 50px,rgba(0,0,0,.42) 70px,rgba(0,0,0,.7) 90px,#000 110px,#000 100%);mask-image:linear-gradient(90deg,transparent 0 8px,rgba(0,0,0,.02) 18px,rgba(0,0,0,.08) 32px,rgba(0,0,0,.2) 50px,rgba(0,0,0,.42) 70px,rgba(0,0,0,.7) 90px,#000 110px,#000 100%)}
-
-/* Shared cross-year shelf grid. Large covers and 2x2 compact clusters consume
-   the same 177px column, so every album edge aligns vertically between years. */
-.popArchive .yearAlbums{display:grid;grid-auto-flow:column;grid-auto-columns:177px;grid-template-rows:auto;align-items:start;column-gap:15px;overflow-x:auto}
-.popArchive .yearAlbums>.yearAlbumLarge{width:177px;min-width:0}
-.popArchive .yearAlbumCluster{width:177px;height:177px;display:grid;grid-template-columns:repeat(2,81px);grid-template-rows:repeat(2,81px);grid-auto-flow:column;gap:15px}
-.popArchive .yearAlbumCluster>button{width:81px;height:81px;min-width:0;padding:0;border:0;background:transparent;transition:transform .2s}
-.popArchive .yearAlbumCluster>button:hover{transform:translateY(-3px)}
-.popArchive .yearAlbumCluster>button>img{display:block;width:81px;height:81px;object-fit:contain}
 
 @media(max-width:700px){
-  .popArchive .yearAlbums{grid-auto-columns:129px;column-gap:12px}
-  .popArchive .yearAlbums>.yearAlbumLarge{width:129px}
-  .popArchive .yearAlbumCluster{width:129px;height:129px;grid-template-columns:repeat(2,60px);grid-template-rows:repeat(2,60px);gap:9px}
-  .popArchive .yearAlbumCluster>button,.popArchive .yearAlbumCluster>button>img{width:60px;height:60px}
-}
-.popArchive .yearAlbums>button{flex-basis:177px;transition:transform .2s}.popArchive .yearAlbums>button:hover{transform:translateY(-4px)}.popArchive .yearAlbums img{width:177px}.popArchive .yearAlbums span{margin-top:9px;font-size:16px}
-.popArchive .yearRow.dense .yearAlbums{grid-template-rows:repeat(2,88px);grid-auto-columns:88px;gap:12px}
-.popArchive .yearRow.dense .yearAlbums>button,.popArchive .yearRow.dense .yearAlbums img{width:88px;height:88px}
-.popArchive .timelineChart{display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-rows:auto auto;column-gap:34px;align-items:start;margin-top:120px;padding-top:54px}
-.popArchive .timelineChart>.timelineTools{position:static;grid-column:1;grid-row:1/3;width:100%;max-height:none;margin:0;padding:9px;overflow:visible;align-self:start}
-.popArchive .timelineChart>.timelineNote{grid-column:2;grid-row:1;margin:0 0 24px}
-.popArchive .timelineChart>.stream{grid-column:2;grid-row:2;width:100%;height:620px;margin:0}
-
-@media(max-width:700px){
-  .popArchive .pageSurface>section.chartSection:has(.timelinePage){width:calc(100vw - 32px);padding-inline:0!important}
-  .popArchive .yearRow{grid-template-columns:117px minmax(0,1fr);gap:18px;padding:30px 0}
-  .popArchive .yearRow>header h2{font-size:41px}.popArchive .yearRow>header span{font-size:12px}
-  .popArchive .yearAlbums{gap:12px}.popArchive .yearAlbums>button{flex-basis:129px}.popArchive .yearAlbums img{width:129px}.popArchive .yearAlbums span{font-size:14px}
-  .popArchive .yearRow.dense .yearAlbums{grid-template-rows:repeat(2,64px);grid-auto-columns:64px;gap:9px}
-  .popArchive .yearRow.dense .yearAlbums>button,.popArchive .yearRow.dense .yearAlbums img{width:64px;height:64px}
-  .popArchive .timelineChart{display:block;margin-top:80px;padding-top:40px}
-  .popArchive .timelineChart>.timelineTools{position:sticky;top:96px;display:flex;width:100%;margin-bottom:24px;overflow-x:auto;overflow-y:hidden;flex-flow:row nowrap!important}
-  .popArchive .timelineChart>.stream{height:62dvh;min-height:460px}
+  .popArchive .pageSurface>section.chartSection:has(.evolutionPage){width:calc(100vw - 32px);padding-inline:0!important}
 }

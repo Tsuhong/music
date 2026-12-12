@@ -1,6 +1,10 @@
+import { categories, editorialTables, managedImage, musicKey, reviewKinds, reviewSlug, roles, sectionKinds } from '../utils/editorial.mjs';
+import { seasonInfo, seasonNames } from '../utils/seasons.mjs';
+
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const id = value => typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,79}$/.test(value);
+const uuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value);
 const integer = value => Number.isSafeInteger(value) && value >= 0;
 const year = value => Number.isInteger(value) && value >= 1 && value <= 9999;
 const number = value => Number.isFinite(value) && value >= 0;
@@ -47,6 +51,17 @@ const timestamp = value => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\
   Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value;
 const rank = shape({ position: value => integer(value) && value > 0, scope: text, year: nullable(year) });
 const track = shape({ title: text, durationSeconds: nullable(integer) });
+const selectionTarget = shape({ kind: some(...Object.values(sectionKinds).flat()), id });
+const reviewTarget = shape({ kind: some(...reviewKinds), id, role: value => value === undefined || value === null || Object.hasOwn(roles, value) });
+const positive = value => integer(value) && value > 0;
+const externalLink = value => {
+  if (typeof value !== 'string' || !/^https:\/\//i.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return Boolean(url.hostname && !url.username && !url.password);
+  } catch { return false; }
+};
+export const legacyOptionalTables = ['pop/style-moments', ...editorialTables];
 const listening = {
   listenedOn: nullable(isoDate), rating: nullable(score), alternateRating: nullable(score),
   comment: nullable(text), publicComment: value => typeof value === 'boolean', source: some(...sources),
@@ -92,7 +107,29 @@ export const catalog = {
   },
   'classical/listening': Object.assign(Object.fromEntries(Object.entries(listening).map(([key, check]) => [
     key, [check, ({ publicComment: false, source: 'manual', needsReview: [] })[key] ?? null]
-  ])), { target: [reference, null] })
+  ])), { target: [reference, null] }),
+  'editorial/reviews': {
+    slug: [reviewSlug, ''], title: [text, ''], subtitle: [nullable(text), null],
+    writtenOn: [isoDate, null], publishedOn: [isoDate, null], updatedAt: [timestamp, null],
+    category: [some(...Object.keys(categories)), 'essay'], tags: [list(text), []], excerpt: [nullable(text), null],
+    bodyMarkdown: [text, ''], cover: [nullable(managedImage), null], coverCaption: [nullable(text), null],
+    relatedMusic: [list(reviewTarget), []]
+  },
+  'editorial/quarters': {
+    year: [year, null], season: [some(...Object.keys(seasonNames)), 'spring'],
+    title: [nullable(text), null], introduction: [nullable(text), null],
+    publishedOn: [isoDate, null], updatedAt: [timestamp, null]
+  },
+  'editorial/selections': {
+    quarterId: [value => Boolean(seasonInfo(value)), ''], section: [some('albums', 'tracks'), 'albums'],
+    order: [positive, 1], target: [selectionTarget, null], recommendationMarkdown: [text, ''],
+    reviewId: [nullable(id), null], cover: [nullable(managedImage), null], links: [list(externalLink), []]
+  },
+  'pop/tracks': {
+    title: [text, ''], artist: [text, ''], albumId: [nullable(id), null],
+    durationSeconds: [nullable(integer), null], releaseYear: [nullable(year), null],
+    cover: [nullable(managedImage), null], links: [list(externalLink), []]
+  }
 };
 
 export function defaults(kind) {
@@ -105,14 +142,15 @@ export function validateDatabase(db) {
   const tables = {};
   const unique = (items, message) => { if (new Set(items).size !== items.length) errors.push(message); };
   for (const [kind, fields] of Object.entries(catalog)) {
-    const records = kind === 'pop/style-moments' && !Object.hasOwn(db, kind) ? [] : db[kind];
+    const records = legacyOptionalTables.includes(kind) && !Object.hasOwn(db, kind) ? [] : db[kind];
     if (!Array.isArray(records)) {
       errors.push(kind + ' 必须是数组');
       tables[kind] = new Map();
       continue;
     }
     const fieldName = key => Object.hasOwn(fields, key);
-    const check = shape({ id, locks: list(fieldName), fieldSources: dictionary(fieldName, some(...sources)),
+    const check = shape({ id: editorialTables.includes(kind) && kind !== 'editorial/quarters' ? uuid : id,
+      locks: list(fieldName), fieldSources: dictionary(fieldName, some(...sources)),
       ...Object.fromEntries(Object.entries(fields).map(([key, [checkField]]) => [key, checkField])) });
     const valid = records.filter((row, index) => {
       if (!check(row)) {
@@ -189,5 +227,26 @@ export function validateDatabase(db) {
     for (const key of row.recordingIds) ref('classical/recordings', key, row.id);
   }
   for (const row of rows('classical/listening')) ref('classical/' + row.target.kind, row.target.id, row.id);
+  const reviews = rows('editorial/reviews');
+  unique(reviews.map(row => row.slug), '音乐评论存在重复 slug');
+  for (const row of reviews) {
+    unique(row.relatedMusic.map(musicKey), row.slug + ' 存在重复关联音乐');
+    for (const target of row.relatedMusic) ref(target.kind, target.id, '音乐评论 ' + row.slug + '（请先解除关联）');
+  }
+  for (const row of rows('editorial/quarters')) {
+    const info = seasonInfo(row.id);
+    if (!info || info.year !== row.year || info.season !== row.season) errors.push(row.id + ' 季节 ID 与年份或季节不一致');
+  }
+  const selections = rows('editorial/selections');
+  unique(selections.map(row => [row.quarterId, row.section, musicKey(row.target)].join(':')), '同一期同一区块存在重复推介');
+  unique(selections.map(row => [row.quarterId, row.section, row.order].join(':')), '同一期同一区块的排序重复');
+  for (const row of selections) {
+    const owner = '季度推介 ' + row.quarterId + '（请先解除关联）';
+    ref('editorial/quarters', row.quarterId, owner);
+    ref(row.target.kind, row.target.id, owner);
+    if (!sectionKinds[row.section].includes(row.target.kind)) errors.push(owner + ' 目标类型与区块不一致');
+    if (row.reviewId) ref('editorial/reviews', row.reviewId, owner);
+  }
+  for (const row of rows('pop/tracks')) if (row.albumId) ref('pop/albums', row.albumId, '单曲 ' + row.title + '（请先解除所属专辑）');
   return errors;
 }

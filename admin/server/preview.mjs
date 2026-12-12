@@ -36,7 +36,7 @@ async function start() {
     await new Promise(resolve => setTimeout(resolve, 300));
     if (await online()) return { url };
   }
-  throw new Error('网页预览未能启动，请检查管理终端的输出和端口 3001');
+  throw new Error('網頁預覽未能啓動，請檢查管理終端的輸出和端口 3001');
 }
 
 export function stopPreview() { child?.kill(); }

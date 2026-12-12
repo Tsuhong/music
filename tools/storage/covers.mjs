@@ -3,38 +3,48 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import { root } from '../config.mjs';
 import { atomicWrite, storage, uid } from './database.mjs';
+import { validateEditorialAssets } from './editorial-assets.mjs';
 
 const tables = { pop: 'pop/albums', classical: 'classical/releases' };
-const directory = kind => join(root, 'data', 'covers', kind);
+const directory = (kind, workspace) => join(workspace, 'data', 'covers', kind);
 const validId = value => typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,79}$/.test(value);
 const validWebP = bytes => bytes.length >= 20 &&
   bytes.subarray(0, 4).toString() === 'RIFF' && bytes.subarray(8, 12).toString() === 'WEBP' &&
   bytes.readUInt32LE(4) === bytes.length - 8;
 
-export function validateCovers(db) {
+export function validateCovers(db, workspace = root) {
+  validateEditorialAssets(workspace, db);
   for (const [kind, table] of Object.entries(tables)) {
-    if (!existsSync(directory(kind))) continue;
-    if (!lstatSync(directory(kind)).isDirectory()) throw new Error('封面目录无效');
+    const dir = directory(kind, workspace);
+    if (!existsSync(dir)) continue;
+    if (!lstatSync(dir).isDirectory()) throw new Error('封面目录无效');
     const ids = new Set(db[table].map(row => row.id));
-    for (const entry of readdirSync(directory(kind), { withFileTypes: true })) {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
       if (!entry.isFile() || !entry.name.endsWith('.webp') || !ids.has(entry.name.slice(0, -5)) ||
-          !validWebP(readFileSync(join(directory(kind), entry.name)))) {
+          !validWebP(readFileSync(join(dir, entry.name)))) {
         throw new Error('封面文件无效或无关联记录 ' + kind + '/' + entry.name);
       }
     }
   }
 }
 
-export function coverFile(kind, id) {
+export async function encodeCover(input, { bitmapOnly = false } = {}) {
+  if (input.length > 20 * 1024 * 1024) throw new Error('封面超过 20 MiB');
+  const pipeline = sharp(input, { limitInputPixels: 36_000_000 });
+  if (bitmapOnly && !['jpeg', 'png', 'webp', 'avif', 'heif', 'gif', 'tiff'].includes((await pipeline.metadata()).format)) {
+    throw new Error('请选择受支持的位图图片');
+  }
+  return pipeline.rotate().resize(1200, 1200, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 88 }).toBuffer();
+}
+
+export function coverFile(kind, id, workspace = root) {
   if (!Object.hasOwn(tables, kind) || !validId(id)) throw new Error('无效的封面关联');
-  return join(directory(kind), id + '.webp');
+  return join(directory(kind, workspace), id + '.webp');
 }
 
 export async function changeCover(kind, id, input) {
   const path = coverFile(kind, id);
-  if (input && input.length > 20 * 1024 * 1024) throw new Error('封面超过 20 MiB');
-  const image = input ? await sharp(input, { limitInputPixels: 36_000_000 })
-    .rotate().resize(1200, 1200, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 88 }).toBuffer() : null;
+  const image = input ? await encodeCover(input) : null;
   return storage.withSnapshot(db => {
     if (!db[tables[kind]].some(row => row.id === id)) throw new Error('关联记录不存在');
     const exists = existsSync(path);

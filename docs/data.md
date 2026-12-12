@@ -12,6 +12,12 @@
 | `classical/recordings` | `title`，必含至少一个 `workIds`，以及 `performers`、`conductor`、`ensemble`、`recordedOn`、`notes`。 |
 | `classical/releases` | `title`、至少一个 `recordingIds`、`label`、`catalogNumber`、`releasedOn`、`notes`。同一录音可在多个发行版本出现。 |
 | `classical/listening` | `target` 指定 `{kind,id}`，其中 `kind` 可为 `works`、`recordings`、`releases`。未来现场演出可独立增加实体和引用类型。 |
+| `editorial/reviews` | UUID、固定的唯一 URL `slug`、标题、副标题、`writtenOn`、首次确认公开的 `publishedOn`、`updatedAt`、分类、标签、摘要、`bodyMarkdown`、可空的 `cover` 与 `coverCaption`。每个 `relatedMusic` 项通过 `{kind,id,role?}` 指向现代专辑或古典作品、录音、唱片。 |
+| `editorial/quarters` | 唯一 ID `YYYY-season` 与 `year`、`season` 对应。另有可空主题 `title`、Markdown 编者按 `introduction`、`publishedOn` 和 `updatedAt`。 |
+| `editorial/selections` | `quarterId`、`section`（`albums` 或 `tracks`）、区块内从 1 开始的 `order`、`target`、`recommendationMarkdown`、可空的 `reviewId` 与 `cover`，以及 HTTPS `links`。同一期同区块的目标和顺序均唯一。 |
+| `pop/tracks` | UUID、曲名、艺术家、可空 `albumId`、`durationSeconds`、`releaseYear`、独立封面和 HTTPS `links`。未设独立封面时可继承所属专辑封面。只有选用的曲目需要独立 ID。 |
+
+季节由 `shared/utils/seasons.mjs` 统一按上海日历定义。春、夏、秋分别从 3 月、6 月、9 月的第一天开始，冬从 12 月 1 日到次年 2 月末。ID 的年份取季节开始年份。季度归档按季节开始日期排序，入选音乐的发行日期和聆听日期由策展人自行决定。
 
 ## 聆听字段和评分
 
@@ -26,3 +32,5 @@
 ## 公开字段
 
 构建显式选择可公开专辑资料、关联、日期、评分、批准公开的评论、正式备注和封面。它不会复制整个 `data/` 树。导出路径为 `web/public/data/albums.json` 和 `web/public/data/classical.json`，封面、生成数据、关系 bundle 均由构建再生。
+
+音乐评论列表用 `reviews.json`，按需加载 `reviews-search.json` 搜索正文；文章和期刊按各自的永久 URL 生成静态页。季度目录与单曲资料分别导出到 `quarters.json`、`tracks.json`。构建从公开引用生成 `editorial-related.json`，供音乐详情查找评论与推介。编辑图片是以内容哈希命名的 WebP，正式引用形如 `/covers/editorial/<sha256>.webp`。Markdown 正文图片通过管理端转换为此类引用，脚注和 Markdown 图片标题可用于注释。

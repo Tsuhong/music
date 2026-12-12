@@ -1,20 +1,20 @@
 export const labels = {
-  'pop/albums': '现代音乐 · 专辑', 'pop/listening': '现代音乐 · 聆听',
-  'pop/community': '现代音乐 · 社群资料', 'classical/composers': '古典 · 作曲家',
-  'classical/works': '古典 · 作品', 'classical/recordings': '古典 · 录音',
-  'classical/releases': '古典 · 唱片', 'classical/listening': '古典 · 聆听',
-  title: '标题', artist: '艺术家', year: '年份', releaseDate: '发行日期', releaseType: '发行类型',
-  language: '语言', durationSeconds: '时长（秒）', trackCount: '曲目数', avgTrackSeconds: '平均曲长（秒）',
-  tracks: '曲目（JSON）', douban: '豆瓣', rym: 'RYM', listenedOn: '实际聆听日期', rating: '评分',
-  alternateRating: '附加评分', comment: '公开评论', publicComment: '确认评论可以公开', source: '来源',
-  needsReview: '待补录字段', albumId: '关联专辑', ratingCount: '评分人数', ranks: '排名（JSON）',
-  genres: '流派', descriptors: '描述词', updatedAt: '最近成功更新时间（UTC）',
-  name: '姓名', born: '出生年份', died: '逝世年份', notes: '公开备注', composerId: '作曲家',
-  catalogNumber: '目录号', form: '体裁', workIds: '作品', performers: '演奏者', conductor: '指挥',
-  ensemble: '乐团', recordedOn: '录制日期', recordingIds: '录音', label: '厂牌', releasedOn: '发行日期',
-  target: '聆听对象', 'pop/style-moments': '现代音乐 · 风格标注',
-  targetId: '自动标注 ID', startsOn: '开始日期', endsOn: '结束日期（含当天）',
-  note: '公开标注文案', categories: '相关流派（每行一个）', albumIds: '代表专辑', hidden: '隐藏标注'
+  'pop/albums': '現代音樂 · 專輯', 'pop/listening': '現代音樂 · 聆聽',
+  'pop/community': '現代音樂 · 社羣資料', 'classical/composers': '古典 · 作曲家',
+  'classical/works': '古典 · 作品', 'classical/recordings': '古典 · 錄音',
+  'classical/releases': '古典 · 唱片', 'classical/listening': '古典 · 聆聽',
+  title: '標題', artist: '藝人', year: '年份', releaseDate: '發行日期', releaseType: '發行類型',
+  language: '語言', durationSeconds: '時長（秒）', trackCount: '曲目數', avgTrackSeconds: '平均曲長（秒）',
+  tracks: '曲目（JSON）', douban: '豆瓣', rym: 'RYM', listenedOn: '實際聆聽日期', rating: '評分',
+  alternateRating: '附加評分', comment: '公開評論', publicComment: '確認評論可以公開', source: '來源',
+  needsReview: '待補錄字段', albumId: '關聯專輯', ratingCount: '評分人數', ranks: '排名（JSON）',
+  genres: '流派', descriptors: '描述詞', updatedAt: '最近成功更新時間（UTC）',
+  name: '姓名', born: '出生年份', died: '逝世年份', notes: '公開備註', composerId: '作曲家',
+  catalogNumber: '目錄號', form: '體裁', workIds: '作品', performers: '演奏者', conductor: '指揮',
+  ensemble: '樂團', recordedOn: '錄製日期', recordingIds: '錄音', label: '廠牌', releasedOn: '發行日期',
+  target: '聆聽對象', 'pop/style-moments': '現代音樂 · 風格標註',
+  targetId: '自動標註 ID', startsOn: '開始日期', endsOn: '結束日期（含當天）',
+  note: '公開標註文案', categories: '相關流派（每行一個）', albumIds: '代表專輯', hidden: '隱藏標註'
 };
 
 export function element(tag, text, options = {}) {
@@ -25,7 +25,7 @@ export function element(tag, text, options = {}) {
 
 export const option = (value, label = value) => element('option', label, { value });
 export const display = (row, table, data) => {
-  if (table === 'pop/style-moments') return (row.title ?? row.targetId) + (row.hidden ? ' · 已隐藏' : '');
+  if (table === 'pop/style-moments') return (row.title ?? row.targetId) + (row.hidden ? ' · 已隱藏' : '');
   if (row.name || row.title) return row.name ?? row.title;
   const kind = table.startsWith('pop/') ? 'pop/albums' : 'classical/' + row.target?.kind;
   const target = data[kind]?.find(entry => entry.id === (row.albumId ?? row.target?.id));
@@ -70,11 +70,11 @@ export function editForm(table, baseline, state, initialValues) {
     wrapper.append(element('legend', labels[key] ?? key));
     let read;
     if (key === 'targetId') {
-      wrapper.append(element('small', value ?? '手动标注'));
+      wrapper.append(element('small', value ?? '手動標註'));
       read = () => value;
     } else if (refs[key]) {
       const multi = Array.isArray(value);
-      const choice = select([...(multi ? [] : [['', '请选择']]), ...choices(refs[key])], value, multi);
+      const choice = select([...(multi ? [] : [['', '請選擇']]), ...choices(refs[key])], value, multi);
       choice.setAttribute('aria-label', labels[key]);
       if (!multi) choice.required = true;
       wrapper.append(choice);
@@ -84,18 +84,18 @@ export function editForm(table, baseline, state, initialValues) {
       const type = select(kinds.map(kind => [kind, labels['classical/' + kind]]), value?.kind ?? 'works');
       const record = element('select', undefined, { required: true });
       const setOptions = selected => {
-        record.replaceChildren(option('', '请选择'), ...choices('classical/' + type.value).map(([id, name]) => option(id, name)));
+        record.replaceChildren(option('', '請選擇'), ...choices('classical/' + type.value).map(([id, name]) => option(id, name)));
         record.value = selected ?? '';
       };
       type.addEventListener('change', () => setOptions(''));
       setOptions(value?.id);
-      wrapper.append(labelled('类别', type), labelled('记录', record));
+      wrapper.append(labelled('類別', type), labelled('記錄', record));
       read = () => ({ kind: type.value, id: record.value });
     } else if (platform.has(key)) {
       const id = input('text', value?.id);
       const url = input('url', value?.url);
       id.pattern = '[0-9]{1,20}';
-      wrapper.append(labelled('平台 ID', id), labelled('专辑链接', url));
+      wrapper.append(labelled('平台 ID', id), labelled('專輯鏈接', url));
       read = () => {
         if (value?.id === (id.value.trim() || null) && value?.url === (url.value.trim() || null)) return value;
         if (!id.value.trim() && !url.value.trim()) return null;
@@ -112,11 +112,11 @@ export function editForm(table, baseline, state, initialValues) {
         { value: Number(score.value), original: Number(score.value), scale: 10, source: 'manual' };
     } else if (key === 'publicComment' || key === 'hidden') {
       const checkbox = element('input', undefined, { type: 'checkbox', checked: value });
-      wrapper.append(labelled(key === 'hidden' ? '在网站上隐藏' : '允许随正式数据发布', checkbox));
+      wrapper.append(labelled(key === 'hidden' ? '在網站上隱藏' : '允許隨正式數據發佈', checkbox));
       read = () => checkbox.checked;
     } else if (key === 'source') {
       const choice = select(['manual', 'douban', 'rym'].map(source => [source, source]), value);
-      choice.setAttribute('aria-label', '来源');
+      choice.setAttribute('aria-label', '來源');
       wrapper.append(choice);
       read = () => choice.value;
     } else if (key === 'updatedAt') {
@@ -139,10 +139,10 @@ export function editForm(table, baseline, state, initialValues) {
       };
     }
     if (read) readers.push([key, read]);
-    if (row.fieldSources?.[key]) wrapper.append(element('small', '字段来源 · ' + row.fieldSources[key]));
+    if (row.fieldSources?.[key]) wrapper.append(element('small', '字段來源 · ' + row.fieldSources[key]));
     if (row.locks?.includes(key)) {
       const checkbox = element('input', undefined, { type: 'checkbox' });
-      const field = labelled('解除人工锁定', checkbox);
+      const field = labelled('解除人工鎖定', checkbox);
       field.className = 'check';
       wrapper.append(field);
       unlock.push([key, checkbox]);

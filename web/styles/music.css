@@ -36,7 +36,7 @@
 .classicalItems details:first-child { border-block-start: 1px solid var(--border-default); }
 .classicalItems summary { padding-block: var(--space-4); overflow-wrap: anywhere; font: 400 18px/1.3 var(--font-heading); }
 .classicalItems summary:hover { color: var(--text-emphasis); }
-.classicalItems summary span { margin-inline-start: var(--space-3); font: 500 14px/1.5 var(--font-text); }
+.classicalItems .classicalRating { margin-inline-start: var(--space-3); font: 500 14px/1.5 var(--font-text); }
 .classicalItems dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); max-width: var(--reading-max); }
 .classicalItems dt { color: var(--text-secondary); }
 .classicalItems dd { margin: 0; overflow-wrap: anywhere; }

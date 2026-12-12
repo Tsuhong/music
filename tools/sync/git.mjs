@@ -6,7 +6,7 @@ import { digest, kinds, storage } from '../storage/database.mjs';
 import { validateCovers } from '../storage/covers.mjs';
 
 const dataPaths = new Set(kinds.map(kind => 'data/' + kind + '.json'));
-const allowed = path => dataPaths.has(path) || /^data\/covers\/(pop|classical)\/[a-z0-9_-]+\.webp$/.test(path);
+const allowed = path => dataPaths.has(path) || /^data\/covers\/(?:(pop|classical)\/[a-z0-9_-]+|editorial\/[a-f0-9]{64})\.webp$/.test(path);
 
 export function createGit(workspace = root, settings = config, database = storage, checkCovers = validateCovers, runGit = spawnSync) {
   const git = (args, failureOk = false, input) => {

@@ -9,14 +9,15 @@ import {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const links = [
-  ['/music/', '音乐'],
-  ['/music/pop/', '现代音乐'],
-  ['/music/classical/', '古典音乐'],
-  ['/music/pop/year-in-music/', '年度报告'],
-  ['/music/pop/relations/', '关系漫游'],
+  ['/music/', '首頁'],
+  ['/music/pop/', '現代音樂'],
+  ['/music/classical/', '古典音樂'],
+  ['/music/reviews/', '音樂評論'],
+  ['/music/quarterly/', '季度推介'],
 ];
 const covers = '[data-archive-cover]';
 const sources = ['[data-ambient-detail]', '[data-ambient-year]', '[data-ambient-visible]'];
+const passage = '[data-ambient-passage]';
 const emptyRamp = new Float32Array(rampSize * 3);
 
 function coverKey(image: HTMLImageElement) {
@@ -27,6 +28,7 @@ function coverKey(image: HTMLImageElement) {
 
 export default function ArchiveShell() {
   const pathname = usePathname();
+  const current = pathname.endsWith('/') ? pathname : pathname + '/';
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engine = useRef<{ refresh: () => void; setEnabled: (enabled: boolean) => void } | null>(null);
   const [preference, setPreference] = useState({ enabled: true, ready: false, reduced: false });
@@ -99,6 +101,18 @@ export default function ArchiveShell() {
         const area = feature ? 1 : visible.get(image) ?? 0;
         if (area) areas.set(key, (areas.get(key) ?? 0) + area);
       }
+      const gallery = !feature && document.querySelector(passage);
+      if (gallery) {
+        const clip = gallery.getBoundingClientRect();
+        for (const image of gallery.querySelectorAll<HTMLImageElement>(`button:not([hidden]) ${covers}`)) {
+          const key = coverKey(image);
+          if (!palettes[key]?.length) continue;
+          const bounds = image.getBoundingClientRect();
+          const width = Math.min(clip.right, bounds.right, innerWidth) - Math.max(clip.left, bounds.left, 0);
+          const height = Math.min(clip.bottom, bounds.bottom, innerHeight) - Math.max(clip.top, bounds.top, 0);
+          if (width > 0 && height > 0) areas.set(key, (areas.get(key) ?? 0) + width * height);
+        }
+      }
       const strength = motion.matches ? ambient.staticStrength : detail ? ambient.detailStrength : ambient.strength;
       const nextSignature = JSON.stringify([strength, [...areas].sort().map(([key, area]) => [key, feature ? area : Math.max(1, Math.round(area / 192))])]);
       if (nextSignature === signature) return;
@@ -145,7 +159,7 @@ export default function ArchiveShell() {
       render();
     };
     const coverChanged = (event: Event) => {
-      if (event.target instanceof HTMLImageElement && observed.has(event.target)) schedule();
+      if (event.target instanceof HTMLImageElement && (observed.has(event.target) || event.target.closest(passage))) schedule();
     };
     const setEnabled = (value: boolean) => {
       enabled = value;
@@ -164,6 +178,7 @@ export default function ArchiveShell() {
     document.addEventListener('load', coverChanged, true);
     document.addEventListener('error', coverChanged, true);
     document.addEventListener('visibilitychange', visibility);
+    document.addEventListener('archive:passage-settled', schedule);
     window.addEventListener('resize', resize);
     motion.addEventListener('change', motionChanged);
     canvas.addEventListener('contextlost', contextLost);
@@ -184,6 +199,7 @@ export default function ArchiveShell() {
       document.removeEventListener('load', coverChanged, true);
       document.removeEventListener('error', coverChanged, true);
       document.removeEventListener('visibilitychange', visibility);
+      document.removeEventListener('archive:passage-settled', schedule);
       window.removeEventListener('resize', resize);
       motion.removeEventListener('change', motionChanged);
       canvas.removeEventListener('contextlost', contextLost);
@@ -197,15 +213,15 @@ export default function ArchiveShell() {
     <canvas className="ambientCanvas" ref={canvasRef} aria-hidden="true" hidden />
     <header className="siteNav">
       <div className="siteNavInner">
-        <nav className="siteLinks" aria-label="全站导航">
+        <nav className="siteLinks" aria-label="全站導覽">
           {links.map(([href, label]) => <Link key={href} href={href}
-            aria-current={pathname === href || pathname + '/' === href || (href === '/music/' && pathname === '/') ? 'page' : undefined}>
+            aria-current={(href === '/music/' ? current === href || current === '/' : current.startsWith(href)) ? 'page' : undefined}>
             {label}
           </Link>)}
         </nav>
         <button className="ambientSetting" type="button" aria-pressed={preference.enabled} disabled={!preference.ready}
           onClick={() => engine.current?.setEnabled(!preference.enabled)}>
-          背景 · {preference.enabled ? preference.reduced ? '静态' : '动态' : '关闭'}
+          背景 · {preference.enabled ? preference.reduced ? '靜態' : '動態' : '關閉'}
         </button>
       </div>
     </header>

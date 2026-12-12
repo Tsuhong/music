@@ -1,0 +1,185 @@
+.genreLibrary { overflow-wrap: anywhere; }
+.genreLibrary .title h1 { scroll-margin-top: calc(var(--pop-header-height) + var(--space-4)); }
+.genreLibrary .genreLayout {
+  display: grid;
+  grid-template-columns: clamp(210px, 24%, 350px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+.genreLibrary .genreSidebar {
+  position: sticky;
+  top: calc(var(--pop-header-height) + var(--space-4));
+  max-height: calc(100dvh - var(--pop-header-height) - 2 * var(--space-4));
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: var(--space-1) var(--space-3) var(--space-2) var(--space-1);
+  border-inline-end: 1px solid var(--border-default);
+}
+.popArchive:has(.filters.open) .genreLibrary .genreSidebar { position: static; }
+.genreLibrary .genreMobileBar { display: none; }
+.genreLibrary ul { list-style: none; padding: 0; margin: 0; }
+.genreLibrary button { cursor: pointer; }
+.genreLibrary button:disabled { cursor: default; opacity: .55; }
+.genreLibrary :is(button, input, select):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.genreLibrary .genreChoice:has(:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.genreLibrary :is(.genreIndexHeading, .genreMobileBar, .genreControls, .genrePaths, .genrePills) {
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+}
+.genreLibrary :is(.genreIndexHeading, .genreControls, .genrePaths, .genrePills) { display: flex; }
+.genreLibrary .genreIndexHeading { justify-content: space-between; margin-block-end: var(--space-3); }
+.genreLibrary .genreIndexHeading h2 { margin: 0; }
+.genreLibrary :is(.genreControls, .genreMobileBar, .genreIndexHeading, .genrePaths, .genrePills, .genreAlbumSort) button,
+.semanticPanel .genreAlbumSort button,
+.genreLibrary :is(input[type="search"], select) {
+  min-height: var(--control-height);
+  padding: var(--space-1) var(--space-2);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  font: 500 13px/1.35 var(--font-text);
+}
+.genreLibrary :is(.genreControls, .genreMobileBar, .genreIndexHeading, .genrePaths, .genrePills, .genreAlbumSort) button:not(:disabled):hover,
+.semanticPanel .genreAlbumSort button:not(:disabled):hover,
+.semanticPanel .genreAlbumSort button[aria-pressed="true"],
+.genreLibrary :is(.genreControls, .genreAlbumSort) button[aria-pressed="true"] {
+  background: var(--state-active);
+  border-color: var(--border-hover);
+  color: var(--text-emphasis);
+}
+.genreLibrary :is(input[type="search"], select) { width: 100%; min-width: 0; font-size: 16px; }
+.genreLibrary .genreField {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-end: var(--space-3);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.genreLibrary .genreFamilyList { margin-block-start: var(--space-4); }
+.genreLibrary .genreFamilyList > li { border-block-start: 1px solid var(--border-default); }
+.genreLibrary .genreFamilyRow { display: flex; align-items: stretch; }
+.genreLibrary .genreDisclosure {
+  flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  color: var(--genre-accent, var(--text-secondary));
+  background: transparent;
+  font-size: 15px;
+}
+.genreLibrary button.genreDisclosure:focus-visible { outline-offset: -2px; }
+.genreLibrary .genreChoice {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: var(--space-2);
+  border: 0;
+  border-inline-start: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font: 500 14px/1.35 var(--font-text);
+  text-align: start;
+  cursor: pointer;
+}
+.genreLibrary .genreChoice small { display: block; font-weight: 400; color: var(--text-secondary); }
+.genreLibrary .genreChoice input { accent-color: var(--genre-accent, var(--accent-neutral)); flex: none; margin: 0; }
+.genreLibrary :is(.genreChoice, button.genreDisclosure):hover { background: var(--bg-surface); }
+.genreLibrary .genreChoice:is([aria-current], [data-selected]) {
+  border-inline-start-color: var(--genre-accent, var(--accent-neutral));
+  background: color-mix(in srgb, var(--genre-accent, var(--accent-neutral)) 13%, var(--bg-primary));
+  color: var(--text-emphasis);
+}
+.genreLibrary .genreHome { margin-block-end: var(--space-4); }
+.genreLibrary .genreChildList { padding-inline-start: 36px; padding-block-end: var(--space-1); }
+.genreLibrary .genreCount { margin-inline-start: auto; white-space: nowrap; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.genreLibrary .genreGallery { min-width: 0; }
+.genreLibrary .genreGallery > h2 { margin-block-end: var(--space-2); }
+.genreLibrary :is(.genreGallery p, .genreIndex p, .genreMobileBar span) { color: var(--text-secondary); }
+.genreLibrary :is(.genreTranslation, .genreDescription) { margin: 0 0 var(--space-3); }
+.genreLibrary .genrePaths { margin-block-end: var(--space-3); }
+.genreLibrary .genreStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) clamp(20px, 3vw, 48px);
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) 0;
+  border-block-end: 1px solid var(--border-default);
+}
+.genreLibrary .genreStats dt { color: var(--text-secondary); font-size: 13px; }
+.genreLibrary .genreStats dd { margin: var(--space-1) 0 0; font: 400 clamp(24px, 3vw, 34px)/1.1 var(--font-heading); }
+.genreLibrary .genreScope { display: grid; gap: var(--space-1); padding-block: var(--space-2); font-size: 13px; color: var(--text-secondary); }
+.genreLibrary .genreScope strong { color: var(--text-primary); font-weight: 500; }
+.genreLibrary .genreGallerySection { margin-block-start: var(--space-6); }
+.genreLibrary .genreDistribution li { border-block-end: 1px solid var(--border-default); }
+.genreLibrary .genreDistribution button {
+  display: grid;
+  grid-template-columns: minmax(8ch, 1fr) minmax(3ch, 2fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: start;
+  font: inherit;
+}
+.genreLibrary .genreDistribution button:hover { background: var(--bg-surface); }
+.genreLibrary .genreBar { background: var(--border-default); height: 4px; }
+.genreLibrary .genreBar i { display: block; height: 100%; background: var(--text-muted); }
+.genreLibrary .genrePills { font-size: 13px; color: var(--text-secondary); }
+.genreLibrary .genrePills li { padding-inline-end: var(--space-1); }
+.genreLibrary .genreCombination { margin-block-start: var(--space-3); }
+.genreLibrary .genreCombination .genrePills { margin-block-start: var(--space-3); }
+:is(.genreLibrary, .semanticPanel) .genreAlbumSort { margin-block: 0 var(--space-4); }
+:is(.genreLibrary, .semanticPanel) .genreSortToggle { display: inline-flex; align-items: center; gap: var(--space-2); }
+:is(.genreLibrary, .semanticPanel) .genreSortOptions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-start: var(--space-2); }
+:is(.genreLibrary, .semanticPanel) .genreAlbumSort.collapsed .genreSortOptions { display: none; }
+.popArchive .genreLibrary .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+
+@media (max-width: 820px) {
+  .genreLibrary .genreLayout { display: block; }
+  .genreLibrary .genreSidebar { display: none; }
+  .genreLibrary .genreMobileBar { display: flex; margin-block-end: var(--space-5); }
+  .genreLibrary .genreDrawer {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(390px, 92vw);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: max(var(--space-4), env(safe-area-inset-top)) var(--space-4) max(var(--space-4), env(safe-area-inset-bottom));
+    border: 0;
+    border-inline-end: 1px solid var(--border-default);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overscroll-behavior: contain;
+  }
+  .genreLibrary .genreDrawer::backdrop { background: rgb(0 0 0 / .66); }
+  .genreLibrary .genreDrawer .genreIndexHeading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: var(--space-2);
+    background: var(--bg-primary);
+  }
+  .genreLibrary .genreDrawer .genreDisclosure { flex-basis: 44px; }
+}
+@media (max-width: 560px) {
+  .popArchive .genreLibrary .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .genreLibrary .genreDistribution button { grid-template-columns: minmax(8ch, 2fr) minmax(3ch, 1fr) auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .popArchive .genreLibrary .albumCover [data-archive-cover] { transition: none; }
+}

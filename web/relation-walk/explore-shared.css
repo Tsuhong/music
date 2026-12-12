@@ -20,7 +20,7 @@
   .focus-image-wrap,.focus-image-button{height:auto;min-height:0;aspect-ratio:1}
   .focus-info{min-height:0;overflow:visible}
   .focus-copy{padding:clamp(16px,2.6vh,24px) 30px clamp(12px,2vh,18px)}
-  .focus-copy h1{font-size:clamp(32px,4.2vh,48px);margin-bottom:10px}
+  .focus-copy h1{margin-bottom:10px}
   .focus-hint{margin:10px 0;min-height:0;line-height:1.55}
   .focus-actions button,.focus-actions a{min-height:34px}
   .trail-block{min-height:0;padding:0 30px 12px}
@@ -49,7 +49,7 @@
   .focus-panel.panel-hidden{pointer-events:none;opacity:0;transform:translateY(calc(100% + 20px))}
   .focus-panel-close{display:grid;position:sticky;z-index:8;float:right;top:10px;right:10px;width:34px;height:34px;margin:10px 10px -44px auto;place-items:center;border:1px solid var(--border-default);border-radius:50%;background:var(--bg-elevated);color:var(--text-primary);font-size:22px;cursor:pointer}
   .focus-image-wrap,.focus-image-button{min-height:0;height:min(34dvh,280px)}
-  .focus-copy{padding:20px 20px 14px}.focus-copy h1{margin-bottom:10px;font-size:32px}.focus-hint{min-height:0;margin:10px 0}.relation-path{margin:12px 0 14px}.trail-block{padding:0 20px 18px}
+  .focus-copy{padding:20px 20px 14px}.focus-copy h1{margin-bottom:10px}.focus-hint{min-height:0;margin:10px 0}.relation-path{margin:12px 0 14px}.trail-block{padding:0 20px 18px}
 }
 @media(max-width:800px) and (orientation:landscape){
   .focus-panel{left:auto;width:min(390px,48vw);max-height:calc(100% - 20px)}
@@ -87,8 +87,8 @@
 .focus-image-button img{display:block;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:contain;object-position:center!important}
 .focus-copy{padding:18px 30px 18px}
 .focus-copy>.eyebrow{display:none}
-.focus-copy h1{margin:0 0 7px;font:38px/1.02 var(--font-heading)"Times New Roman",serif;letter-spacing:normal}
-.focus-copy h2{margin:0 0 15px;font-size:13px}
+.focus-copy h1{margin:0 0 7px}
+.focus-copy h2{margin:0 0 15px}
 .type-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
 .type-row span{padding:5px 8px;border:1px solid var(--border-default);border-radius:999px;background:transparent;color:var(--text-primary);font-size:9px}
 .focus-actions{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
@@ -110,7 +110,6 @@
   .network-node.secondary .portrait{width:96px}
   .focus-image-wrap,.focus-image-button{height:min(34dvh,280px)}
   .focus-copy{padding:16px 20px 18px}
-  .focus-copy h1{font-size:30px}
   .focus-palette{margin:14px 20px 0}
   .focus-panel-close{position:absolute!important;right:10px;top:10px;float:none!important;margin:0!important}
   .trail button,.trail img{width:42px!important;height:42px!important}

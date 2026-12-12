@@ -32,8 +32,8 @@ function evidence(window, categories) {
     shares: Object.fromEntries(categories.map(genre => [genre, window.weights.get(genre) ?? 0])) };
 }
 
-/** @param {ListeningEvent[]} events @param {DateRange} [scope] @returns {StyleMoment[]} */
-export function analyzeStyleMoments(events, scope) {
+/** @param {ListeningEvent[]} events @param {DateRange} [scope] @param {{label?: (key: string) => string, categoryName?: string}} [options] @returns {StyleMoment[]} */
+export function analyzeStyleMoments(events, scope, { label = key => key, categoryName = '流派' } = {}) {
   const domain = listeningDomain(events);
   if (!domain) return [];
   const monthList = dateBuckets(events, domain, 'month')
@@ -51,7 +51,7 @@ export function analyzeStyleMoments(events, scope) {
       id: 'dominant-' + formatDay(month.start), type: 'dominant', source: 'automatic',
       start: month.start, end: month.end, categories, metrics: { share }, evidence: [evidence(month, categories)],
       albumIds: examples(month.events, categories),
-      title: categories.join('、') + (categories.length > 1 ? ' 并列该月聆听占比最高' : ' 是该月聆听占比最高的流派'),
+      title: categories.map(label).join('、') + (categories.length > 1 ? ' 並列該月聆聽佔比最高' : ' 是該月聆聽佔比最高的' + categoryName),
       note: null
     });
   }
@@ -68,7 +68,7 @@ export function analyzeStyleMoments(events, scope) {
       id: 'emerging-' + formatDay(after.start), type: 'emerging', source: 'automatic',
       start: before.start, end: after.end, categories, metrics: { maxIncrease: Math.max(...rising.map(item => item.change)) },
       evidence: [evidence(before, categories), evidence(after, categories)],
-      albumIds: examples(after.events, categories), title: categories.join('、') + ' 的聆听占比上升', note: null
+      albumIds: examples(after.events, categories), title: categories.map(label).join('、') + ' 的聆聽佔比上升', note: null
     });
   }
 
@@ -98,8 +98,8 @@ export function analyzeStyleMoments(events, scope) {
       start: before.start, end: follow.end, categories, metrics: { jsd },
       evidence: [evidence(before, categories), evidence(after, categories), evidence(follow, categories)],
       albumIds: examples(after.events, growing.length ? growing : categories),
-      title: [growing.length && growing.join('、') + ' 占比上升', shrinking.length && shrinking.join('、') + ' 占比下降'].filter(Boolean).join('，'),
-      note: '比较连续且互不重叠的两个三个月窗口，主要变化在紧随其后的完整月份仍可观察到。'
+      title: [growing.length && growing.map(label).join('、') + ' 佔比上升', shrinking.length && shrinking.map(label).join('、') + ' 佔比下降'].filter(Boolean).join('，'),
+      note: '比較連續且互不重疊的兩個三個月窗口，主要變化在緊隨其後的完整月份仍可觀察到。'
     });
   }
 
@@ -121,7 +121,7 @@ export function analyzeStyleMoments(events, scope) {
       id: 'discovery-' + key, type: 'discovery', source: 'automatic', start: day, end,
       categories: category, metrics: { matchingEvents: records.filter(record => record.genres.includes(genre)).length },
       evidence: [evidence({ start: day, end, events: records, weights: distribution(records) }, category)],
-      albumIds: examples(records, category), title: '档案中首次记录 ' + genre, note: null
+      albumIds: examples(records, category), title: '聆聽檔案中首次記錄 ' + label(genre), note: null
     });
   }
 
@@ -137,8 +137,8 @@ export function analyzeStyleMoments(events, scope) {
         id: 'diversity-' + formatDay(peak.start), type: 'diversity', source: 'automatic',
         start: peak.start, end: peak.end, categories, metrics: { entropy: peak.bits, comparedMonths: diversity.length },
         evidence: diversity.map(month => evidence(month, month === peak ? categories : [])),
-        albumIds: examples(peak.events, []), title: peaks.length > 1 ? '该月并列风格多样性最高' : '该月风格多样性最高',
-        note: `比较 ${formatDay(range.start)} 至 ${formatDay(range.end - 1)} 内达到样本门槛的完整月份。`
+        albumIds: examples(peak.events, []), title: peaks.length > 1 ? '該月並列風格多樣性最高' : '該月風格多樣性最高',
+        note: `比較 ${formatDay(range.start)} 至 ${formatDay(range.end - 1)} 內達到樣本門檻的完整月份。`
       });
     }
   }

@@ -5,9 +5,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   outline-offset: 3px;
 }
 .explore-header { background: var(--bg-primary); }
-.explore-title b, .focus-copy h1 { font-family: var(--font-heading); font-weight: 400; letter-spacing: normal; }
-.focus-copy h1 { overflow-wrap: anywhere; }
+.explore-title h1 { margin: 0; }
 .focus-copy h2 { color: var(--text-secondary); }
+.focus-copy h2.musicName, .focus-copy dl dd { font-size: inherit; }
 .network-shell, .three-viewport { background: var(--bg-primary); }
 .network-node .portrait, .network-node.center .portrait, .network-node.secondary .portrait { border-radius: var(--radius-cover); }
 .network-node.center .portrait { border-width: 2px; border-color: var(--border-active); }

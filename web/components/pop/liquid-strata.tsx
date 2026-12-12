@@ -1,38 +1,11 @@
 'use client';
 
 import { useMemo, useRef, useState, useEffect, type PointerEvent, type RefObject } from 'react';
-import CoverImage from '@/components/common/cover-image';
-import type { Album } from './album-lab-v2';
 import { centeredBounds, strataSegments, thicknessAt } from '../../../shared/utils/liquid-strata.mjs';
-import type { Series } from '../../../shared/utils/listening-timeline.mjs';
+import type { Category, Measure } from '../../../shared/utils/time-evolution.mjs';
 import type { Stratum, StratumSegment } from '../../../shared/utils/liquid-strata.mjs';
 
-const minerals = ['#9CBBDB', '#C4A5C8', '#D5AB94', '#89C5B1', '#ACA4DF', '#D6CB96', '#D496AC'];
-const margin = 23;
-
-export function mineralColor(series: Series) {
-  if (series.kind === 'other') return '#8295AA';
-  if (series.kind === 'unknown') return '#ADA9A3';
-  let hash = 2166136261;
-  for (const char of series.label) hash = Math.imul(hash ^ char.codePointAt(0)!, 16777619);
-  hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b);
-  hash ^= hash >>> 13;
-  const tone = (hash >>> 0) % (minerals.length * 3);
-  const mix = 15 + ((hash >>> 12) % 19);
-  const base = minerals[tone % minerals.length];
-  return tone < minerals.length ? base : tone < minerals.length * 2
-    ? 'color-mix(in srgb, ' + base + ', #d7dfed ' + mix + '%)'
-    : 'color-mix(in srgb, ' + base + ', #605973 ' + mix + '%)';
-}
-
-export function AlbumCovers({ ids, albums, open }: { ids: string[]; albums: Map<string, Album>; open: (album: Album) => void }) {
-  return <div className="strataCovers">{ids.map(id => {
-    const album = albums.get(id);
-    return album && <button key={id} onClick={() => open(album)} title={album.title} aria-label={'查看专辑 ' + album.title}>
-      <CoverImage src={album.cover} alt=""/>
-    </button>;
-  })}</div>;
-}
+export const plotMargin = 23;
 
 function paths(segments: StratumSegment[], xAt: (x: number) => number, yAt: (y: number) => number, count: number) {
   if (!segments.length) return [];
@@ -63,32 +36,52 @@ function paths(segments: StratumSegment[], xAt: (x: number) => number, yAt: (y: 
 
 export type PlotTick = { at: number; label: string; major?: boolean };
 export type PlotMarker = { id: string; at: number; title: string; active: boolean; span: number; priority: number };
+type Period = Stratum & { label: string; partial?: string; total: number };
+export type BandDetails = { period: Period; category: Category; value: Stratum['values'][number]; measure: Measure; listening: boolean; family: boolean };
+
+export const percent = (value: number) => (value * 100).toLocaleString('zh-Hant', { maximumFractionDigits: 1 }) + '%';
+
+export function BandStatistics({ detail }: { detail: BandDetails }) {
+  const { period, value, measure, listening, family } = detail;
+  const unit = listening ? '條聆聽記錄' : '張唱片';
+  return <>
+    <span>{period.label}</span>
+    {period.partial && <span>{period.partial}</span>}
+    <span>{value.count} {unit}{listening && ` · ${value.albumIds.length} 張唱片`}</span>
+    <span>{measure === 'composition'
+      ? `${family ? '家族內分數計權構成' : '分數計權構成'} ${percent(value.weight)}`
+      : `${measure === 'log' ? '對數' : '線性'}尺度`} · 區間共 {period.total} {unit}</span>
+  </>;
+}
 
 type PlotProps = {
   label: string;
-  periods: (Stratum & { label: string; partial?: string })[];
-  series: Series[];
+  periods: Period[];
+  series: Category[];
   domain: { start: number; end: number };
   ticks: PlotTick[];
   scale: number;
-  albums: Map<string, Album>;
-  open: (album: Album) => void;
-  relative?: boolean;
-  listening?: boolean;
-  transitionKey?: string;
+  measure: Measure;
+  listening: boolean;
+  family: boolean;
+  highlight?: string | null;
+  onDetails: (info: BandDetails) => void;
+  transitionKey: string;
   markers?: PlotMarker[];
   onMarker?: (id: string) => void;
   svgRef?: RefObject<SVGSVGElement | null>;
   onDrag?: (fraction: number, reset: boolean) => void;
 };
 
-export function LiquidStrata({ label, periods, series, domain, ticks, scale, albums, open, relative, listening, transitionKey, markers, onMarker, svgRef, onDrag }: PlotProps) {
+export function LiquidStrata({ label, periods, series, domain, ticks, scale, measure, listening, family, highlight, onDetails, transitionKey, markers, onMarker, svgRef, onDrag }: PlotProps) {
+  const margin = plotMargin;
   const ownRef = useRef<SVGSVGElement>(null);
   const ref = svgRef ?? ownRef;
   const [size, setSize] = useState({ width: 600, height: 350 });
-  const [tip, setTip] = useState<{ start: number; end: number; key: string; pinned: boolean; context?: string } | null>(null);
+  const [tip, setTip] = useState<{ start: number; end: number; key: string; keyboard: boolean; context: string } | null>(null);
   const gesture = useRef<{ id: number; x: number; y: number; started: boolean } | null>(null);
-  const visible = useMemo(() => strataSegments(periods, relative), [periods, relative]);
+  const tap = useRef(false);
+  const visible = useMemo(() => strataSegments(periods, measure === 'composition'), [periods, measure]);
   useEffect(() => {
     const svg = ref.current;
     if (!svg) return;
@@ -98,13 +91,13 @@ export function LiquidStrata({ label, periods, series, domain, ticks, scale, alb
   }, [ref]);
 
   const { width, height } = size, chartWidth = Math.max(1, width - margin * 2);
-  const center = (height + (markers ? 23 : 0) - 30) / 2;
-  const unit = Math.max(1, height - (markers ? 86 : 64)) / scale;
+  const center = (height + (listening ? 23 : 0) - 30) / 2;
+  const unit = Math.max(1, height - (listening ? 86 : 64)) / scale;
   const xAt = (x: number) => margin + (x - domain.start) / (domain.end - domain.start) * chartWidth;
   const yAt = (y: number) => center - y * unit;
   const { start, end } = domain;
   const geometry = useMemo(() => paths(visible, x => margin + (x - start) / (end - start) * chartWidth,
-    y => center - y * unit, series.length), [visible, start, end, chartWidth, center, unit, series.length]);
+    y => center - y * unit, series.length), [visible, start, end, chartWidth, center, unit, series.length, margin]);
   const tickGap = width <= 460 ? 67 : 83;
   const tickLabels: PlotTick[] = [];
   for (const tick of [...ticks].sort((a, b) => Number(b.major ?? false) - Number(a.major ?? false))) {
@@ -123,16 +116,13 @@ export function LiquidStrata({ label, periods, series, domain, ticks, scale, alb
   const period = periods[periodIndex], entry = series[seriesIndex];
   const value = period?.values[seriesIndex];
   const activeTip = value?.count > 0 ? tip : null;
-  const focusPeriod = (i: number, j: number, pinned: boolean) => {
-    if (!periods[i]?.values[j]?.count) {
-      if (!pinned) setTip(null);
-      return;
-    }
+  const details = (i: number, j: number): BandDetails => ({ period: periods[i], value: periods[i].values[j], category: series[j], measure, listening, family });
+  const focusPeriod = (i: number, j: number, keyboard: boolean) => {
     const { start, end } = periods[i];
     setTip(current => current?.start === start && current?.end === end && current?.key === series[j].key &&
-      current?.pinned === pinned && current?.context === transitionKey ? current : { start, end, key: series[j].key, pinned, context: transitionKey });
+      current?.keyboard === keyboard && current?.context === transitionKey ? current : { start, end, key: series[j].key, keyboard, context: transitionKey });
   };
-  function inspect(event: PointerEvent<SVGSVGElement>, pinned: boolean) {
+  function inspect(event: Pick<PointerEvent<SVGSVGElement>, 'currentTarget' | 'clientX' | 'clientY'>, activate: boolean) {
     const box = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - box.left, y = event.clientY - box.top;
     const at = domain.start + (x - margin) / chartWidth * (domain.end - domain.start);
@@ -143,7 +133,11 @@ export function LiquidStrata({ label, periods, series, domain, ticks, scale, alb
       const bucket = periods[i];
       const sample = bucket.values[layer]?.count ? i : i + (at < (bucket.start + bucket.end) / 2 ? -1 : 1);
       if (periods[sample]?.values[layer]?.count) {
-        focusPeriod(sample, layer, pinned);
+        if (activate) {
+          ref.current?.focus({ preventScroll: true });
+          setTip(null);
+          onDetails(details(sample, layer));
+        } else focusPeriod(sample, layer, false);
         return;
       }
     }
@@ -164,18 +158,24 @@ export function LiquidStrata({ label, periods, series, domain, ticks, scale, alb
       }
       return;
     }
-    if (event.pointerType === 'mouse' && !activeTip?.pinned) inspect(event, false);
+    if (event.pointerType === 'mouse') inspect(event, false);
   }
 
   const titleX = activeTip ? xAt((period.start + period.end) / 2) : 0;
   return <div className="liquidStrata" onPointerLeave={() => {
       if (!gesture.current?.started) gesture.current = null;
-      if (!activeTip?.pinned) setTip(null);
+      if (!activeTip?.keyboard) setTip(null);
     }}
     onKeyDown={event => { if (event.key === 'Escape' && activeTip) { event.stopPropagation(); ref.current?.focus(); setTip(null); } }}>
     <svg ref={ref} className={onDrag ? 'strataSvg isPannable' : 'strataSvg'} viewBox={'0 0 ' + width + ' ' + height}
-      aria-label={label + '。用左右方向键查看时期，上下方向键切换色带。'} role="group" tabIndex={0}
+      aria-label={label + '。用左右方向鍵查看時期，上下方向鍵切換色帶，按 Enter 查看相關唱片。'} role="group" tabIndex={0}
+      onBlur={() => setTip(current => current?.keyboard ? null : current)}
       onKeyDown={event => {
+        if ((event.key === 'Enter' || event.key === ' ') && activeTip) {
+          event.preventDefault();
+          onDetails(details(periodIndex, seriesIndex));
+          return;
+        }
         const vertical = event.key === 'ArrowUp' || event.key === 'ArrowDown';
         const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown';
         if (!vertical && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -193,6 +193,7 @@ export function LiquidStrata({ label, periods, series, domain, ticks, scale, alb
         }
       }}
       onPointerDown={event => {
+        tap.current = false;
         if (event.isPrimary && event.button === 0) gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, started: false };
         else if (!event.isPrimary) gesture.current = null;
       }}
@@ -200,21 +201,26 @@ export function LiquidStrata({ label, periods, series, domain, ticks, scale, alb
       onPointerUp={event => {
         const drag = gesture.current;
         gesture.current = null;
-        if (drag?.id === event.pointerId && !drag.started && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 7) inspect(event, true);
+        tap.current = drag?.id === event.pointerId && !drag.started && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 7;
+      }}
+      onClick={event => {
+        // A touch generates a click after pointerup. Open here so that click stays on the plot.
+        if (tap.current) inspect(event, true);
+        tap.current = false;
       }}
       onPointerCancel={() => { gesture.current = null; }}
       onLostPointerCapture={() => { gesture.current = null; }}>
       <g aria-hidden="true" pointerEvents="none">
         {ticks.filter(tick => tick.major || tickLabels.includes(tick)).map(tick =>
-          <line key={tick.at} className="strataGrid" x1={xAt(tick.at)} x2={xAt(tick.at)} y1={markers ? 28 : 15} y2={height - 28}/>)}
+          <line key={tick.at} className="strataGrid" x1={xAt(tick.at)} x2={xAt(tick.at)} y1={listening ? 28 : 15} y2={height - 28}/>)}
         <line className="strataBaseline" x1={margin} x2={width - margin} y1={center} y2={center}/>
         <line className="strataGrid" x1={margin} x2={width - margin} y1={height - 28} y2={height - 28}/>
         {tickLabels.map(tick => <text key={tick.at} x={xAt(tick.at)} y={height - 10} textAnchor={xAt(tick.at) < 40 ? 'start' : xAt(tick.at) > width - 42 ? 'end' : 'middle'}>{tick.label}</text>)}
         <g key={transitionKey} className="strataLayers">
           {series.map((item, i) => geometry[i]?.fill &&
-            <g key={item.key} className={'strataLayer' + (activeTip ? item.key === entry?.key ? ' isActive' : ' isMuted' : '')}>
-              <path d={geometry[i].fill} className="strataFill" fill={mineralColor(item)}/>
-              <path d={geometry[i].outline} className="strataOutline" fill="none" stroke={mineralColor(item)}/>
+            <g key={item.key} data-category={item.key} className={'strataLayer' + (activeTip || highlight ? item.key === (activeTip ? entry?.key : highlight) ? ' isActive' : ' isMuted' : '')}>
+              <path d={geometry[i].fill} className="strataFill" fill={item.color}/>
+              <path d={geometry[i].outline} className="strataOutline" fill="none" stroke={item.color}/>
             </g>)}
         </g>
         {activeTip && <line className="strataGuide" x1={titleX} x2={titleX} y1={25} y2={height - 28}/>}
@@ -225,14 +231,10 @@ export function LiquidStrata({ label, periods, series, domain, ticks, scale, alb
       aria-expanded={marker.active} style={{ left: xAt(marker.at) }} onClick={() => onMarker?.(marker.id)}>
       <i aria-hidden="true"/><span className={xAt(marker.at) > width / 2 ? 'alignRight' : undefined}>{marker.title}</span>
     </button>)}
-    {activeTip && value && <aside className="strataTip" aria-live={activeTip.pinned ? 'polite' : 'off'}
+    {activeTip && value && <aside className="strataTip" role="tooltip" aria-live={activeTip.keyboard ? 'polite' : 'off'}
       style={{ left: Math.max(4, Math.min(titleX + 8, width - Math.min(252, width - 4))) }}>
-      <div><strong>{entry.label}</strong><button className="strataClose" aria-label="关闭色带详情" onClick={() => { setTip(null); ref.current?.focus(); }}>×</button></div>
-      <span>{period.label}</span>
-      {period.partial && <span>{period.partial}</span>}
-      <span>{relative && (value.weight * 100).toLocaleString('zh', { maximumFractionDigits: 1 }) + '% · '}
-        {listening ? value.count + ' 条聆听 · ' + value.albumIds.length + ' 张专辑' : value.count + ' 张专辑'}</span>
-      <AlbumCovers ids={value.albumIds} albums={albums} open={open}/>
+      <strong>{entry.label}</strong>
+      <BandStatistics detail={details(periodIndex, seriesIndex)}/>
     </aside>}
   </div>;
 }

@@ -1,4 +1,5 @@
 .popArchive {
+  --pop-header-height: var(--nav-height);
   --p: var(--bg-surface);
   --i: var(--text-primary);
   --l: var(--border-default);
@@ -8,13 +9,13 @@
 .popArchive .topChrome {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 25;
   background: var(--bg-primary);
   border-block-end: 1px solid var(--border-default);
 }
 .popArchive .topChrome > header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   width: min(100%, var(--content-max));
   height: auto;
   min-height: var(--nav-height);
@@ -23,43 +24,7 @@
   align-items: center;
   gap: var(--space-3);
 }
-.popArchive .topChrome nav {
-  position: static;
-  grid-area: auto;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0 var(--space-2);
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  max-height: none;
-  background: transparent;
-  scrollbar-width: thin;
-}
-.popArchive .topChrome nav :is(button, a) {
-  flex: 0 0 auto;
-  min-width: 0;
-  min-height: var(--control-height);
-  display: inline-flex;
-  align-items: center;
-  padding: 0 var(--space-1);
-  border: 0;
-  border-block-end: 1px solid transparent;
-  border-radius: 0;
-  color: var(--text-secondary);
-  background: transparent;
-  font: 500 13px/1.2 var(--font-text);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.popArchive .topChrome nav button.active,
-.popArchive .topChrome nav :is(button, a):hover {
-  border-block-end-color: var(--text-emphasis) !important;
-  color: var(--text-emphasis) !important;
-  background: transparent !important;
-  transform: none;
-}
+.popArchive .archiveTools { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 .popArchive .archiveSearch { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
 .popArchive .archiveSearch label { position: relative; flex: 1; min-width: 0; }
 .popArchive .archiveSearch svg { position: absolute; inset-inline-start: 10px; top: 50%; translate: 0 -50%; color: var(--text-secondary); pointer-events: none; }
@@ -76,7 +41,7 @@
 .popArchive .archiveSearch button { white-space: nowrap; }
 .popArchive .filterButton { grid-area: auto; white-space: nowrap; }
 .popArchive :is(.filterButton, .archiveSearch button, .filters button, .sorter button, .expandButton, .viewSwitch button,
-  .tagTools button, .timelineTools button, .axes button, .genreDirectory button, .basketDirectory button,
+  .tagTools button, .axes button, .genreDirectory button, .basketDirectory button,
   .choiceCloud button, .redraw) {
   padding: 0 var(--space-3);
   min-height: var(--control-height);
@@ -88,7 +53,7 @@
   transition: color var(--motion-feedback), background-color var(--motion-feedback), border-color var(--motion-feedback);
 }
 .popArchive :is(.filterButton, .archiveSearch button, .filters button, .sorter button, .expandButton, .viewSwitch button,
-  .tagTools button, .timelineTools button, .axes button, .genreDirectory button, .basketDirectory button,
+  .tagTools button, .axes button, .genreDirectory button, .basketDirectory button,
   .choiceCloud button, .redraw):not(.active):hover { border-color: var(--border-hover); background: var(--bg-elevated); }
 .popArchive :is(button.active, button.picked) {
   border-color: var(--border-active) !important;
@@ -111,7 +76,7 @@
 .popArchive sup { margin-inline-start: var(--space-1); color: var(--text-secondary); }
 .popArchive .pageSurface.loading { visibility: visible; opacity: 1; }
 .popArchive .pageSurface > section,
-.popArchive .pageSurface > section.chartSection:has(.timelinePage) {
+.popArchive .pageSurface > section.chartSection:has(.evolutionPage) {
   width: min(calc(100% - 2 * var(--page-gutter)), var(--content-max));
   padding: var(--space-7) 0 var(--space-8);
   min-height: auto;
@@ -124,56 +89,8 @@
   padding: 0 0 var(--space-4);
   border-block-end: 1px solid var(--border-default);
 }
-.popArchive .title h1 { margin: 0; font: 400 clamp(30px, 4.5vw, 48px)/1.18 var(--font-heading); letter-spacing: normal; }
+.popArchive .title h1 { margin: 0; }
 .popArchive .title p { margin: var(--space-2) 0 0; font: 400 13px/1.5 var(--font-text); color: var(--text-secondary); }
-.popArchive .pageSurface > section.overviewSection { padding-top: var(--space-7); }
-.popArchive .home {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: auto;
-  gap: var(--space-4) var(--space-5);
-  height: auto;
-}
-.popArchive .overviewSection .home article > div > button { padding: 0; background: var(--bg-surface); }
-.popArchive .overviewSection .home article {
-  display: block;
-  grid-column: 1 / -1;
-  grid-row: auto;
-  min-height: 0;
-  padding: 0 0 var(--space-5);
-  background: transparent !important;
-  border: 0 !important;
-  overflow: visible;
-}
-.popArchive .overviewSection .home article > span { font-size: 13px; color: var(--text-secondary); }
-.popArchive .overviewSection .home .redraw { position: static; margin: 0 0 0 var(--space-3); border-radius: var(--radius-control); border: 1px solid var(--border-control) !important; background: var(--bg-surface) !important; }
-.popArchive .overviewSection .home article > div {
-  display: grid;
-  height: auto;
-  max-height: 62dvh;
-  grid-template: none;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--space-3);
-  overflow: auto;
-  scrollbar-width: thin;
-  margin-top: var(--space-4);
-}
-.popArchive .overviewSection .home article > div > button { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 0; border-radius: var(--radius-cover); overflow: hidden; }
-.popArchive .overviewSection .home > :is(button, .relationEntry) {
-  display: block;
-  padding: var(--space-4) 0;
-  min-height: 0;
-  border: 0 !important;
-  border-top: 1px solid var(--border-default) !important;
-  border-radius: 0;
-  background: transparent !important;
-  text-align: left;
-  transform: none;
-  text-decoration: none;
-}
-.popArchive .overviewSection .home > :is(button, a) h2 { margin: 0 0 var(--space-1); font: 400 clamp(17px, 2vw, 23px)/1.25 var(--font-heading); }
-.popArchive .overviewSection .home > :is(button, a) span { font-size: 12px; color: var(--text-secondary); }
-.popArchive .overviewSection .home > :is(button, a):hover { border-top-color: var(--border-hover) !important; }
 .popArchive .grid {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
   gap: var(--space-6) var(--space-5);
@@ -182,14 +99,20 @@
 .popArchive .grid > button:hover b { text-decoration: underline; text-underline-offset: .2em; }
 .popArchive .grid .albumCover { display: block; position: static; overflow: hidden; aspect-ratio: 1; border-radius: var(--radius-cover); background: var(--bg-surface); margin: 0; }
 .popArchive .grid .albumLine { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-2); margin-top: var(--space-2); }
-.popArchive .grid .albumLine b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin: 0; color: var(--text-primary); white-space: normal; overflow-wrap: anywhere; font: 500 15px/1.35 var(--font-text); }
+.popArchive .grid .albumLine b { display: block; margin: 0; color: var(--text-primary); white-space: normal; font-family: var(--font-text); font-weight: 500; }
 .popArchive .grid .personalScore { color: var(--text-emphasis); font-size: 14px; margin-top: 0; }
-.popArchive .grid > button > span:not(.albumCover) { margin-top: 2px; color: var(--text-secondary); font-size: 12px; }
+.popArchive .grid > button > span:not(.albumCover) { margin-top: 2px; color: var(--text-secondary); }
+.popArchive .grid > button > span:not(.albumCover),
+.yearReport :is(.podium, .discovery) button small { font-size: 12px; }
+.popArchive .sortDateOptions { display: grid; gap: 5px; grid-column: 1 / -1; }
+.popArchive .sortDateOption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; }
+.popArchive .sorter .sortDateOption > button { transform: none; }
+.popArchive .sorter .sortDateOption > .sortDirection { width: 32px; padding-inline: 0; text-align: center; }
 .popArchive [data-archive-cover], .yearReport [data-archive-cover] {
   object-fit: contain;
   border-radius: var(--radius-cover);
 }
-.popArchive :is(.albumCover, .home article > div > button) [data-archive-cover],
+.popArchive .albumCover [data-archive-cover],
 .yearReport :is(.heroCovers, .podium, .colorCovers) [data-archive-cover] {
   display: block;
   width: 100%;
@@ -198,7 +121,7 @@
   transition: transform var(--motion-cover) var(--ease-out);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .popArchive .grid > button:hover .albumCover img, .popArchive .home article > div > button:hover img,
+  .popArchive .grid > button:hover .albumCover img,
   .yearReport .heroCovers button:hover img { transform: scale(1.025); }
 }
 .popArchive .choiceCloud { justify-content: start; gap: var(--space-2); }
@@ -219,46 +142,22 @@
   background: var(--state-active);
 }
 .popArchive .genreGrid article button { border-radius: var(--radius-cover); }
-.popArchive :is(.timelineChart, .basketPanel) { border-top-width: 1px; }
+.popArchive :is(.basketPanel) { border-top-width: 1px; }
 .popArchive .bottomDock { background: var(--bg-elevated); border-color: var(--border-control); }
 .popArchive .matrixScroll { overflow: auto; }
 .popArchive .matrix { min-width: max-content; }
 .popArchive .matrix > div > i { background: color-mix(in srgb, var(--chart-blue) 42%, var(--bg-primary)); font-style: normal; color: var(--text-emphasis); }
-.popArchive .stream > aside { background: var(--bg-elevated); border: 1px solid var(--border-control); color: var(--text-primary); max-width: calc(100% - 12px); border-radius: var(--radius-popover); }
-.popArchive .chartSection:not(:has(.timelinePage)) { padding: var(--space-7) 0 var(--space-8) !important; }
+.popArchive .chartSection:not(:has(.evolutionPage)) { padding: var(--space-7) 0 var(--space-8) !important; }
 .popArchive .chartSection > .plot { height: clamp(340px, 60dvh, 610px); min-height: 0; margin: 64px 16px 50px 42px; }
 .popArchive .plot { border-color: var(--border-control); background-image: linear-gradient(var(--chart-grid) 1px, transparent 1px), linear-gradient(90deg, var(--chart-grid) 1px, transparent 1px); }
 .popArchive .plot > button.plotHidden { visibility: hidden; }
 .popArchive .plot > button:hover { z-index: 5; scale: 1.12; transform: translate(-50%,50%); }
 .popArchive .plot .axisY, .popArchive .plot .axisX { color: var(--text-secondary); }
 .popArchive .animatedPlot > button, .popArchive .covers > button { transition-duration: var(--motion-cover); }
-.popArchive .stream svg path { stroke: var(--bg-primary); stroke-width: .9px; }
 .popArchive .seriesSwatch { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-inline-end: 5px; }
-.popArchive :is(.sorter, .genreDirectory, .tagTools, .viewSwitch, .axes, .basketDirectory):not(.portraitMenuLayer > *) {
+.popArchive :is(.sorter, .genreDirectory, .tagTools, .viewSwitch, .axes, .basketDirectory) {
   max-width: 100%;
 }
-.popArchive .portraitMenuButton { background: var(--bg-elevated); border: 1px solid var(--border-active); border-radius: var(--radius-control); transform: none; width: 48px; height: 48px; }
-.popArchive .portraitMenuButton i { background: var(--text-primary); }
-.popArchive .portraitMenuLayer {
-  display: block;
-  position: fixed;
-  inset: auto var(--space-4) 76px;
-  max-height: min(65dvh, 560px);
-  padding: var(--space-3);
-  overflow: auto;
-  visibility: hidden;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-popover);
-  translate: 0 var(--space-1);
-  transition: opacity 180ms var(--ease-out), translate 180ms var(--ease-out);
-}
-.popArchive.portraitMenuOpen .portraitMenuLayer { visibility: visible; opacity: 1; pointer-events: auto; translate: 0; transform: none; clip-path: none; }
-.popArchive.portraitMenuOpen .pageSurface { opacity: .45; pointer-events: none; }
-.popArchive.portraitMenuOpen .portraitMenuButton i:first-child { transform: translateY(6px) rotate(45deg); }
-.popArchive.portraitMenuOpen .portraitMenuButton i:nth-child(2) { opacity: 0; }
-.popArchive.portraitMenuOpen .portraitMenuButton i:last-child { transform: translateY(-6px) rotate(-45deg); }
-body:has(.portraitMenuOpen) { overflow: hidden; }
 .archiveDetail {
   position: relative;
   display: grid;
@@ -270,9 +169,9 @@ body:has(.portraitMenuOpen) { overflow: hidden; }
 .archiveDetail .detailArt img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: var(--radius-cover); background: var(--bg-surface); }
 .archiveDetail .palette { display: flex; width: 100%; height: 6px; overflow: hidden; margin-top: var(--space-2); border-radius: 2px; }
 .archiveDetail .detailCopy { min-width: 0; overflow-wrap: anywhere; }
-.archiveDetail .detailCopy h1 { margin: var(--space-2) 0; font: 400 clamp(28px, 4vw, 42px)/1.14 var(--font-heading); }
-.archiveDetail .detailCopy h3 { margin: 0; color: var(--text-secondary); }
-.archiveDetail .detailCopy small, .archiveDetail .detailCopy h4 { color: var(--text-secondary); font-size: 13px; }
+.archiveDetail .detailCopy h1 { margin: var(--space-2) 0; }
+.archiveDetail .detailCopy h3 { margin: 0; }
+.archiveDetail .detailCopy :is(h3.musicName, small) { color: var(--text-secondary); font-size: 13px; }
 .archiveDetail .detailCopy h4 { margin: var(--space-5) 0 var(--space-2); }
 .archiveDetail .scores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-5); padding-block: var(--space-4); border-block: 1px solid var(--border-default); }
 .archiveDetail .scores span { color: var(--text-secondary); font-size: 12px; }
@@ -287,30 +186,31 @@ body:has(.portraitMenuOpen) { overflow: hidden; }
 .archiveDetail .detailCopy a { display: inline-flex; min-height: 44px; align-items: center; margin-inline-end: var(--space-3); font-size: 13px; }
 .archiveDetail .detailCopy ul { margin: 0; padding-inline-start: var(--space-5); line-height: 1.75; }
 @media (min-width: 1181px) and (orientation: landscape) {
-  .popArchive .pageSurface > section:has(.genreDirectory, .tagTools, .basketDirectory, .viewSwitch, .axes, .sorter):not(:has(.timelinePage)) {
+  .popArchive .pageSurface > section:has(.genreDirectory, .tagTools, .basketDirectory, .viewSwitch, .axes, .sorter):not(:has(.evolutionPage)) {
     padding-inline-start: 270px !important;
   }
   .popArchive .pageSurface > section:has(> .sorter):not(:has(.genreDirectory, .basketDirectory, .tagTools)) { padding-inline-start: 224px !important; }
 }
 @media (max-width: 1280px) {
   .popArchive .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .popArchive .topChrome > header { grid-template-columns: minmax(0, 1fr) auto; }
-  .popArchive .topChrome nav { grid-area: auto / 1 / auto / -1; order: 3; }
 }
 @media (max-width: 1000px) {
-  .popArchive .grid, .popArchive .overviewSection .home article > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .popArchive .topChrome nav { flex-wrap: nowrap; overflow: auto; }
-  .popArchive .topChrome.tabsCollapsed nav:focus-within { max-height: 58px; opacity: 1; overflow: auto; pointer-events: auto; }
+  .popArchive .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .popArchive .pageSurface > section, .popArchive .pageSurface > section.overviewSection { padding-block-start: var(--space-6); }
-  .popArchive .grid, .popArchive .home, .popArchive .overviewSection .home article > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .popArchive .pageSurface > section { padding-block-start: var(--space-6); }
+  .popArchive .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .popArchive .grid { gap: var(--space-5) var(--space-3); }
   .popArchive .topChrome > header { gap: var(--space-2); }
-  .popArchive .topChrome nav { gap: var(--space-3); }
   .popArchive .archiveSearch button { font-size: 12px; padding-inline: var(--space-1); }
   .popArchive .chartSection > .plot { margin-left: 32px; margin-right: 12px; }
   .archiveDetail { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: var(--space-7) var(--space-4) var(--space-5); }
   .archiveDetail .scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+
+@media (max-width: 760px), (max-width: 1000px) and (pointer: coarse) {
+  .popArchive { --pop-header-height: calc(2 * var(--control-height) + 3 * var(--space-2) + 1px); }
+  .popArchive .topChrome > header { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .popArchive .archiveSearch { flex: 1; }
+}

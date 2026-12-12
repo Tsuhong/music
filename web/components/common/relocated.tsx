@@ -9,5 +9,5 @@ export default function Relocated({ href }: { href: string }) {
     window.location.replace(base + href + window.location.search + window.location.hash);
   }, [href]);
 
-  return <main className="musicLanding"><Link href={href}>打开新页面</Link></main>;
+  return <main className="musicLanding"><Link href={href}>打開新頁面</Link></main>;
 }

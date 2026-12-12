@@ -13,7 +13,7 @@ npm run validate
 npm run admin
 ```
 
-浏览器访问 <http://localhost:3000/>。另开一个终端运行 `npm run dev`，访问 <http://localhost:3001/>。管理页面也可以启动网页预览。Windows 可双击 `start-admin.cmd` 或 `start-web.cmd`。使用 `npm run build` 产生 `web/out/`，再运行 `npm run start` 可预览静态产物。
+浏览器访问 <http://localhost:3000/> 打开管理页面。另开一个终端运行 `npm run dev`，访问 <http://localhost:3001/>。当前配置的部署前缀为 `/music`，开发入口会跳转到 <http://localhost:3001/music/music/>。管理页面也可以启动网页预览。Windows 可双击 `start-admin.cmd` 或 `start-web.cmd`。使用 `npm run build` 产生 `web/out/`，再运行 `npm run start` 可预览静态产物。
 
 HTML、CSV 和 RYM SingleFile 导入需要 Python 3.11+ 与仓库锁定的依赖。豆瓣 JSON 导入、网页和管理员浏览无需 Python。
 
@@ -29,6 +29,13 @@ macOS、Linux 使用 `.venv/bin/python -m pip install -r requirements.txt`。工
 - 在管理页「资料与聆听」中选择数据表。先录入专辑，或按作曲家、作品、录音、唱片的顺序建立古典条目。个人聆听可以直接关联作品、录音或唱片。可以编辑字段、解除人工锁定或筛选待补录。涉及引用的删除会给出错误，可先调整关联。
 - 在「导入与更新」中选择文件，查看差异并处理待匹配记录。确认写入后可继续补录。RYM SingleFile 导入预览默认勾选随导入保存内嵌封面，也可取消勾选，导入后再逐张保存。
 - 在「同步与发布」中校验并查看本地网页。核对 Git 变更并确认可公开后，才提交并推送当前音乐数据。页面提供通往 Pages 工作流的链接。网页刷新预览前重新生成导出。
+
+### 音乐评论与季度推介
+
+1. 打开管理页的「内容管理」。在「音乐评论」手写、粘贴或读取 UTF-8 的 `.md` 文件。可用 `---` 包围 YAML front matter，支持 `title`、`subtitle`、`date`（写作日期，YYYY-MM-DD）、`category`、`tags`（列表）、`excerpt` 和 `slug`。`id` 可辅助提示已有文章；导入后可编辑字段。分类值为 `modern`、`classical`、`mixed` 或 `essay`。
+2. 在 Markdown 预览中为列出的本地图片补齐文件，或上传新图直接插入。可另选题图及图注，并在音乐库中按名称、作者或内部 ID 搜索关联对象。
+3. 在「季度推介」选起始年份和季节，填写编者按，并分别添加、排列专辑与单曲。可以复用已有单曲、从专辑曲目建立单曲或手动录入。春为 3–5 月、夏为 6–8 月、秋为 9–11 月、冬为 12 月至次年 2 月末。「2026 冬」从 2026-12-01 到 2027-02-28，归入 2026 年报告。
+4. 「保存草稿」只更新本机 `local/drafts/editorial/`。确认预览后点「确认公开」或「确认更新公开版本」，将内容和用到的图片写入正式数据。随后在「同步与发布」重建预览、核对 Git 变更并选择是否推送。已公开内容的后续草稿与公开版本独立。
 
 ### 豆瓣和 RYM
 

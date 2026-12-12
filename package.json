@@ -24,5 +24,11 @@
     "validate": "node tools/cli/music.mjs validate",
     "sync": "node tools/cli/music.mjs sync",
     "publish": "node tools/cli/music.mjs publish"
+  },
+  "dependencies": {
+    "js-yaml": "^4.3.3",
+    "markdown-it": "^14.3.3",
+    "markdown-it-footnote": "^4.0.0",
+    "opencc-js": "1.4.2"
   }
 }

@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node ../tools/build/build.mjs && node ../node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3001",
-    "build": "node ../tools/build/build.mjs && node ../node_modules/next/dist/bin/next build",
+    "build": "node ../tools/build/build.mjs && node ../node_modules/next/dist/bin/next build && node ../tools/build/build.mjs --finish-export",
     "lint": "node ../node_modules/eslint/bin/eslint.js ."
   },
   "dependencies": {

@@ -1,0 +1,202 @@
+.semanticPage { width: 100%; }
+.semanticHeading { grid-area: title; margin: 0; }
+.semanticLoadingTitle, .semanticLoading { margin-inline: var(--page-gutter); }
+.semanticLoading { min-height: 50dvh; color: var(--text-secondary); }
+.semanticStage {
+  --semantic-panel-top: 100px;
+  position: relative;
+  isolation: isolate;
+  height: max(340px, calc(100dvh - var(--semantic-top, 2 * var(--nav-height))));
+  overflow: clip;
+  background: radial-gradient(ellipse at 52% 48%, #17181c 0%, #0d0e10 55%, var(--bg-primary) 95%);
+  font: 400 13px/1.5 var(--font-text);
+}
+.semanticStage:fullscreen, .semanticStage.isFullscreen {
+  width: 100%;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+}
+.semanticStage.isFullscreen { position: fixed; inset: 0; z-index: 100; }
+.semanticStage button, .semanticStage select, .semanticStage input[type="search"], .semanticLoading button {
+  min-height: var(--control-height);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-3);
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  font: inherit;
+}
+.semanticStage button { cursor: pointer; }
+.semanticStage button:hover, .semanticLoading button:hover { background: var(--bg-elevated); border-color: var(--border-hover); }
+.semanticStage button:disabled { opacity: .42; cursor: default; }
+.semanticStage button[aria-pressed="true"] { background: var(--state-active); border-color: var(--border-active); }
+.semanticStage :is(button, input, select, summary, aside):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.semanticCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.semanticCanvas:active { cursor: grabbing; }
+.semanticCanvas:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: -2px; }
+.semanticTop {
+  position: absolute;
+  z-index: 3;
+  inset: var(--space-3) var(--page-gutter) auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'title toolbar' 'stats stats';
+  gap: var(--space-2) var(--space-5);
+  align-items: center;
+  pointer-events: none;
+}
+.semanticTop :is(input, button, select, .semanticPopover) { pointer-events: auto; }
+.semanticToolbar { grid-area: toolbar; display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: start; justify-content: space-between; }
+.semanticSearch, .semanticActions, .semanticContext, .semanticPanelActions, .semanticPagination {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+.semanticActions, .semanticContext, .semanticPanelActions { flex-wrap: wrap; }
+.semanticSearch { position: relative; min-width: 0; flex: 0 1 390px; }
+.semanticSearch input { flex: 1; min-width: 0; }
+.semanticSearch button { flex-shrink: 0; }
+.semanticStats {
+  grid-area: stats;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  align-items: baseline;
+  color: var(--text-secondary);
+  text-shadow: 0 1px 3px var(--bg-deep);
+}
+.semanticStats span { white-space: nowrap; }
+.semanticStats .semanticFilterScope { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.semanticContext { grid-column: 1 / -1; color: var(--text-emphasis); }
+.semanticContext > span { padding-inline: var(--space-2); }
+.semanticCombo .semanticChips { display: flex; gap: var(--space-1); flex: 1; min-width: min(100%, 110px); overflow-x: auto; pointer-events: auto; }
+.semanticChips button { white-space: nowrap; }
+.semanticActions { position: relative; }
+.semanticPopover, .semanticPanel {
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-popover);
+  background: var(--bg-surface);
+}
+.semanticPopover {
+  position: absolute;
+  z-index: 6;
+  inset: calc(100% + var(--space-1)) 0 auto auto;
+  width: min(310px, calc(100vw - 60px));
+  padding: var(--space-3);
+  max-height: min(53dvh, 380px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.semanticPopover[hidden] { display: none; }
+.semanticSettings .semanticPopover { width: min(310px, 100%); }
+.semanticMatches { width: 100%; inset-inline: 0; }
+.semanticMatches ul, .semanticRelated ul { list-style: none; padding: 0; margin: 0; }
+.semanticStage :is(.semanticMatches, .semanticRelated) li > button, .semanticGenre {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  padding: var(--space-2);
+  width: 100%;
+  border: 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.semanticMatches small, .semanticRelated small, .semanticPagination, .semanticDensity small { color: var(--text-secondary); }
+.semanticPagination { justify-content: space-between; margin-block-start: var(--space-2); }
+.semanticSettings label { display: block; margin-block-end: var(--space-2); }
+.semanticSettings select { display: block; max-width: 100%; }
+.semanticDensity input { display: block; width: 100%; margin-block: var(--space-2); accent-color: var(--chart-gold); }
+.semanticDensity span { display: flex; justify-content: space-between; }
+.semanticPanel {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: var(--page-gutter);
+  inset-block: var(--semantic-panel-top) calc(var(--space-3) + 45px);
+  width: clamp(320px, 32vw, 414px);
+  padding: var(--space-4);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.semanticPanel header { display: flex; align-items: flex-start; gap: var(--space-2); }
+.semanticPanel header > div { min-width: 0; flex: 1; }
+.semanticPanel header h2 { margin: 0; overflow-wrap: anywhere; }
+.semanticPanel :is(p, small) { color: var(--text-secondary); }
+.semanticPanel header p { margin: var(--space-1) 0 var(--space-2); }
+.semanticStage:has(.semanticContext) .semanticPanel { inset-block-start: calc(var(--semantic-panel-top) + 40px); }
+.semanticPanel h3, .semanticRelated summary { margin: var(--space-4) 0 var(--space-2); color: var(--text-emphasis); }
+.semanticPanel h3 { font: 400 16px var(--font-heading-zh); }
+.semanticPanel [hidden], .semanticPanel .semanticCollapse { display: none; }
+.semanticStage .semanticPanel .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.semanticStage .semanticPanel .grid > button {
+  background: transparent; border: 0; text-align: start; padding: 0; overflow-wrap: anywhere;
+}
+.semanticPanel .semanticMore { margin-block-start: var(--space-2); }
+.semanticRelated { border-block-start: 1px solid var(--border-default); margin-block-start: var(--space-3); }
+.semanticRelated summary { cursor: pointer; }
+.semanticTooltip {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  translate: 12px calc(-100% - 8px);
+  padding: var(--space-1) var(--space-2);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  max-width: min(230px, 45%);
+  overflow-wrap: anywhere;
+}
+.semanticTooltip.toLeft { translate: calc(-100% - 12px) calc(-100% - 8px); }
+.semanticTooltip strong, .semanticTooltip span { display: block; }
+.semanticTooltip span { color: var(--text-secondary); }
+.semanticZoom {
+  position: absolute;
+  bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  right: var(--page-gutter);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.semanticZoom output {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: var(--control-height);
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border-radius: var(--radius-control);
+}
+.semanticStatus { position: absolute; inset: 40% var(--space-4) auto; text-align: center; }
+@media (max-width: 850px) {
+  .semanticPanel, .semanticStage:has(.semanticContext) .semanticPanel {
+    inset: auto var(--space-2) max(var(--space-2), env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 43%;
+    padding: var(--space-3);
+  }
+  .semanticPanel .semanticCollapse { display: inline-block; }
+  .semanticStage:has(.semanticPanel:not(.isCollapsed)) .semanticZoom { bottom: calc(43% + 16px); }
+  .semanticStage:has(.semanticPanel.isCollapsed) .semanticZoom { bottom: 97px; }
+}
+@media (max-width: 1050px) {
+  .semanticStage { --semantic-panel-top: 145px; }
+  .semanticTop {
+    inset: var(--space-2) var(--page-gutter) auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'title' 'toolbar' 'stats';
+  }
+}
+@media (max-width: 600px) {
+  .semanticSearch { flex-basis: 100%; }
+  .semanticToolbar, .semanticActions, .semanticContext { gap: var(--space-1); }
+  .semanticStage button { padding-inline: var(--space-2); }
+  .semanticContext button { min-height: 36px; }
+}
+

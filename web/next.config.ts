@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -21,4 +22,14 @@ const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
-export default nextConfig;
+export default function configure(phase: string): NextConfig {
+  if (phase !== PHASE_DEVELOPMENT_SERVER || !basePath) return nextConfig;
+
+  return {
+    ...nextConfig,
+    output: undefined,
+    async redirects() {
+      return [{ source: '/', destination: `${basePath}/music/`, basePath: false, permanent: false }];
+    },
+  };
+}

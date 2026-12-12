@@ -1,0 +1,11 @@
+@font-face {
+  font-family: "I.Ming";
+  src: url("./I.Ming-8.10.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  /* Keep Latin and the Japanese syllabaries in the existing font stack. */
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+31C0-31EF, U+3400-4DBF,
+    U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF00-FF60,
+    U+20000-2FFFF, U+30000-323AF;
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "bodyMarkdown": "\n有些音樂並不試圖講述一個故事，而是試圖創造一種時間。Radiohead 的《Kid A》最迷人的地方，在於它讓我們重新意識到聲音、沉默與聆聽者之間的關係。當熟悉的旋律、清晰的人聲與富有方向感的節奏不再是音樂唯一的中心，我們也就不得不重新思考自己究竟在聽甚麼。\n\n## 一、失去方向的聆聽\n\n〈Everything in Its Right Place〉並沒有迫不及待地把聆聽者引向某個高潮。鍵盤聲在反覆之中形成相對穩定的空間，人聲卻像被拆散的記憶，在這個空間裏浮現、重疊，又逐漸消失。\n\n我總覺得這首歌有一種特殊的矛盾：它給予人安全感，卻又不讓人真正安定下來。那些音樂中看似熟悉的元素，被重新安置在一個陌生的環境裏。即使我們大致知道下一個聲音將會怎樣出現，也很難確定自己正在向何處前進。\n\n**這種不確定並不是音樂表達的缺陷，而是它所創造的經驗本身。**\n\n與其急於辨認其中的情緒，我更願意把這段聆聽理解為一種停留：不用為每一個聲音尋找意義，也不用期待每一段旋律必須抵達終點。\n\n## 二、聲音中的身體\n\n到了〈The National Anthem〉，音樂的空間開始變得擁擠。低音在反覆中維持着某種秩序，其他聲音卻不斷向這個秩序施加壓力。它不是一場簡單的規律與混亂之間的對抗，而像是一個逐漸失去平衡、卻仍然保持運動的身體。\n\n相較之下，〈How to Disappear Completely〉中的疏離感更為內向。弦樂與人聲的相互關係令人難以判斷：究竟是周遭世界逐漸遠去，還是聆聽者本身正在從世界中撤離？\n\n> 有時，音樂最富有表現力的時刻，恰恰是它拒絕替我們說明一切的時刻。\n\n這也是我喜歡這張專輯的原因。它並不要求聆聽者共享一種完全明確的感情。音樂可以同時容納焦慮、疲憊、溫柔，以及一種無法被準確命名的情緒。\n\n## 三、從《OK Computer》到《Kid A》\n\n將《Kid A》與《OK Computer》並置聆聽，可以感受到兩種不同的藝術表達方式。前者在我看來更接近一種被感知的世界，後者則更像是試圖描述身處其中的人的處境。\n\n這不是說其中一張專輯比另一張更為成熟，也不是說電子聲響必然比結他更具實驗性。我真正感興趣的是，兩張唱片如何運用不同的音樂語言去處理相近的問題：\n\n- 人如何在陌生的環境中感知自己？\n- 重複的聲音如何改變我們對時間的理解？\n- 音樂能否在不提供明確敘事的情況下，仍然傳達深刻的情緒？\n\n如果說《OK Computer》讓我開始思考音樂如何描述人的處境，那麼《Kid A》則讓我進一步思考：音樂是否能夠暫時改變人感知自身處境的方式？\n\n## 四、餘音\n\n〈Motion Picture Soundtrack〉結束後，我往往不想立刻播放下一張唱片。我願意給剛剛結束的聲音留下一點空間，也給自己留下一些時間。\n\n或許一張真正重要的唱片並不一定會提供新的答案。它也可以只是改變我們提出問題的方式，使原本習以為常的感知重新變得陌生。\n\n*聆聽本身，也是一種理解時間的方式。*\n\n---\n\n**相關聆聽：**\n\n- Radiohead — *Kid A*\n- Radiohead — *OK Computer*\n\n![](/covers/editorial/c5cc22d2747c04347e8c11970234a23880515d7243fc1a6361fb5d1371c39883.webp)\n",
+    "category": "modern",
+    "cover": null,
+    "coverCaption": null,
+    "excerpt": "有些音樂並不試圖講述一個故事，而是試圖創造一種時間。《Kid A》最迷人的地方，在於它讓我們重新意識到聲音、沉默與聆聽者之間的關係。",
+    "fieldSources": {
+      "bodyMarkdown": "manual",
+      "category": "manual",
+      "cover": "manual",
+      "coverCaption": "manual",
+      "excerpt": "manual",
+      "publishedOn": "manual",
+      "relatedMusic": "manual",
+      "slug": "manual",
+      "subtitle": "manual",
+      "tags": "manual",
+      "title": "manual",
+      "updatedAt": "manual",
+      "writtenOn": "manual"
+    },
+    "id": "98995a3a-5e39-4e28-85a0-d155c9cb4227",
+    "locks": [
+      "bodyMarkdown",
+      "category",
+      "cover",
+      "coverCaption",
+      "excerpt",
+      "publishedOn",
+      "relatedMusic",
+      "slug",
+      "subtitle",
+      "tags",
+      "title",
+      "updatedAt",
+      "writtenOn"
+    ],
+    "publishedOn": "2026-12-09",
+    "relatedMusic": [
+      {
+        "id": "album-15c3109b8c4c01743ef647ec7f72b0c3",
+        "kind": "pop/albums",
+        "role": "primary"
+      }
+    ],
+    "slug": "test-kid-a-and-musical-time",
+    "subtitle": "On Music and the Experience of Time",
+    "tags": [
+      "音樂美學",
+      "實驗搖滾",
+      "電子音樂",
+      "Radiohead"
+    ],
+    "title": "【測試】在聲音的裂縫中尋找時間：重聽《Kid A》",
+    "updatedAt": "2026-12-09T12:03:53.839Z",
+    "writtenOn": "2026-12-09"
+  }
+]
