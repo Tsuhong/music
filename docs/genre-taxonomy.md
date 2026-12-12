@@ -1,6 +1,6 @@
 # 流派分類維護
 
-[家族設定](../data/taxonomy/genre-families.json)記錄英名、繁中譯名、索引色與順序。[流派映射](../data/taxonomy/genre-mapping.json)記錄來源名稱、別名及一個或多個家族。這套分類供 CHROMA 的流派索引使用。唱片的原始流派標籤仍保存在原資料中。
+[家族設定](../data/taxonomy/genre-families.json)記錄英名、繁中譯名、索引色與順序。[流派映射](../data/taxonomy/genre-mapping.json)記錄來源名稱、別名及一個或多個家族。這套分類供現代音樂的流派索引使用。唱片的原始流派標籤仍保存在原資料中。
 
 在專案根目錄執行以下命令。
 

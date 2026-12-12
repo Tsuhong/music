@@ -1,5 +1,6 @@
+import { preferenceKeys, readPreference, writePreference } from '@/relation-walk/browser-storage.js';
+
 const popPath = '/music/pop/';
-const tabKey = 'chroma-tab';
 const viewChange = 'pop-view-change';
 
 // Array positions are the original persisted view indices.
@@ -27,10 +28,8 @@ export function popViewHref(index: PopView) {
 export function readPopView(): InternalView {
   const index = popViews.findIndex(view => 'hash' in view && `#${view.hash}` === location.hash);
   if (index >= 0) return index as InternalView;
-  try {
-    const saved = Number(localStorage.getItem(tabKey));
-    if (Number.isInteger(saved) && saved >= 0 && saved < 8) return saved as InternalView;
-  } catch {}
+  const saved = Number(readPreference(preferenceKeys.popView));
+  if (Number.isInteger(saved) && saved >= 0 && saved < 8) return saved as InternalView;
   return 0;
 }
 
@@ -41,7 +40,7 @@ export function subscribeToPopView(onChange: () => void) {
     const view = readPopView();
     // Pin the restored default so revisiting this history entry restores the same view.
     if (!location.hash) history.replaceState(history.state, '', `#${popViews[view].hash}`);
-    try { localStorage.setItem(tabKey, String(view)); } catch {}
+    writePreference(preferenceKeys.popView, String(view));
     onChange();
   };
   sync();

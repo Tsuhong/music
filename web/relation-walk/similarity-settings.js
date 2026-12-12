@@ -1,5 +1,7 @@
+import { preferenceKeys, readStoredObject, writePreference } from './browser-storage.js';
+
 (function () {
-  const STORAGE_KEY = 'rym-relation-similarity-v2';
+  const STORAGE_KEY = preferenceKeys.relationSimilarity;
   const tagDistance = key => (a, b) => {
     const left = new Set(a[key] || []), right = new Set(b[key] || []);
     if (!left.size && !right.size) return null;
@@ -11,7 +13,7 @@
     { key: 'descriptors', group: 'music', label: '音樂描述', weight: 2.2, hint: '按情緒、質感與主題標籤的 Jaccard 重合度比較', albumDistance: tagDistance('descriptors') },
     { key: 'year', group: 'music', label: '發行年份', weight: .25, hint: '輔助維度；相差 60 年視為最遠', distance: (a, b) => Math.min(1, Math.abs(a - b) / 60) },
     { key: 'userRating', group: 'music', label: '個人評分', weight: .3, hint: '弱輔助維度；按 10 分制歸一', distance: (a, b) => Math.min(1, Math.abs(a - b) / 10) },
-    { key: 'communityRating', group: 'music', label: 'RYM 評分', weight: .15, hint: '弱輔助維度；按 10 分制歸一', distance: (a, b) => Math.min(1, Math.abs(a - b) / 10) },
+    { key: 'communityRating', group: 'music', label: '社群評分', weight: .15, hint: '弱輔助維度；按 10 分制歸一', distance: (a, b) => Math.min(1, Math.abs(a - b) / 10) },
     { key: 'duration', group: 'music', label: '專輯時長', weight: .25, hint: '輔助維度；使用對數比例距離', distance: (a, b) => Math.min(1, Math.abs(Math.log2(a / b)) / 3) },
     { key: 'brightness', group: 'cover', label: '亮度', weight: 1.6, hint: '顯著視覺維度；0–100 線性距離' },
     { key: 'contrast', group: 'cover', label: '對比度', weight: 1.1, hint: '較顯著視覺維度；0–100 線性距離' },
@@ -27,11 +29,8 @@
     { key: 'hueDiversity', group: 'cover', label: '色相多樣性', weight: .45, hint: '弱輔助維度；按離散等級歸一', distance: (a, b) => Math.min(1, Math.abs(a - b) / 12) }
   ];
   const defaults = { balance: 50, enabled: Object.fromEntries(metrics.map(metric => [metric.key, metric.defaultEnabled !== false])) };
-  let settings = defaults;
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (saved && typeof saved === 'object') settings = { balance: Number.isFinite(saved.balance) ? Math.max(0, Math.min(100, saved.balance)) : 50, enabled: { ...defaults.enabled, ...(saved.enabled || {}) } };
-  } catch {}
+  const saved = readStoredObject(STORAGE_KEY);
+  const settings = { balance: Number.isFinite(saved.balance) ? Math.max(0, Math.min(100, saved.balance)) : defaults.balance, enabled: { ...defaults.enabled, ...(saved.enabled || {}) } };
   function metricDistance(metric, a, b) {
     if (!Number.isFinite(a) || !Number.isFinite(b) || metric.key === 'duration' && (a <= 0 || b <= 0)) return null;
     return metric.distance ? metric.distance(a, b) : Math.min(1, Math.abs(a - b) / 100);
@@ -62,7 +61,7 @@
     const groupWeight = item => item.group === 'music' ? (100 - settings.balance) / 100 : settings.balance / 100;
     return eligible.sort((x, y) => (1 - y.distance) * y.weight * groupWeight(y) - (1 - x.distance) * x.weight * groupWeight(x)).slice(0, limit);
   }
-  function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); }
+  function save() { writePreference(STORAGE_KEY, JSON.stringify(settings)); }
   function bind(onChange) {
     const actions = document.querySelector('.header-actions');
     if (!actions || document.querySelector('#similaritySettingsButton')) return;

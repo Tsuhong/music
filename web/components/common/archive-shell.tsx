@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ambient, paintAmbient, paletteRamp, rampSize, type PaletteIndex,
 } from '@/lib/ambient';
+import { preferenceKeys, readPreference, writePreference } from '@/relation-walk/browser-storage.js';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const links = [
@@ -38,8 +39,7 @@ export default function ArchiveShell() {
     const context = canvas?.getContext('2d', { alpha: false });
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const supported = Boolean(context) && typeof IntersectionObserver !== 'undefined';
-    let enabled = true;
-    try { enabled = localStorage.getItem(ambient.storageKey) !== 'off'; } catch {}
+    let enabled = readPreference(preferenceKeys.ambientMotion) !== 'off';
     const updatePreference = () => setPreference({ enabled, ready: supported, reduced: motion.matches });
     const preferenceFrame = requestAnimationFrame(updatePreference);
     if (!canvas || !context || !supported) return () => cancelAnimationFrame(preferenceFrame);
@@ -163,7 +163,7 @@ export default function ArchiveShell() {
     };
     const setEnabled = (value: boolean) => {
       enabled = value;
-      try { localStorage.setItem(ambient.storageKey, value ? 'on' : 'off'); } catch {}
+      writePreference(preferenceKeys.ambientMotion, value ? 'on' : 'off');
       updatePreference();
       if (enabled) { signature = ''; scan(); render(); }
       else { clearTimeout(timer); stop(); canvas.hidden = true; }

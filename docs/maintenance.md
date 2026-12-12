@@ -2,7 +2,7 @@
 
 ## 架构与迁移
 
-`web/` 为静态 Next.js 网站，`admin/` 为绑定 127.0.0.1 的本地应用。GUI 和 CLI 使用同一个 `tools/` 存储、匹配和更新入口。`shared/schemas/music.mjs` 校验类型、唯一标识及引用。CI 执行校验、检查、测试和构建。定时任务在同一工作流更新后直接从指定提交构建，Pages 从 `web/out/` 部署。
+`music` 是根套件。`web/`（`music-web`）是靜態 Next.js 網站，`admin/`（`music-admin`）是綁定 127.0.0.1 的本機應用程式。GUI 和 CLI 使用同一个 `tools/` 存储、匹配和更新入口。`shared/schemas/music.mjs` 校验类型、唯一标识及引用。CI 执行校验、检查、测试和构建。定时任务在同一工作流更新后直接从指定提交构建，Pages 从 `web/out/` 部署。
 
 原始 `data/enriched.json`、`web/public/data/albums.json` 和两处封面的字节备份位于 `local/archive/original-871df1a/`，含原路径与 SHA-256 的 `manifest.json`。相同字节仅保存一份。已有 Git 历史也包含原始文件。原 `web/public/relation-walk/` 的可编辑文件已移至 `web/relation-walk/`，3D bundle 由 esbuild 重建。
 
@@ -26,8 +26,12 @@ git status --short
 
 ## 样式和功能
 
-全局基础样式与新页面布局在 `web/styles/`。原 CHROMA 的 CSS 跟随 `web/components/pop/`，关系漫游样式在 `web/relation-walk/`，古典列表目前共享 `web/styles/music.css`。修改视觉样式后分别查看移动和桌面宽度。管理界面的布局和样式位于 `admin/ui/`。数据来源和公共字段由 `tools/` 与共享模式管理，年度报告和古典浏览统计由网站模块处理。
+全局基础样式与新页面布局在 `web/styles/`。現代音樂的 CSS 位於 `web/components/pop/`，关系漫游样式在 `web/relation-walk/`，古典列表目前共享 `web/styles/music.css`。修改视觉样式后分别查看移动和桌面宽度。管理界面的布局和样式位于 `admin/ui/`。数据来源和公共字段由 `tools/` 与共享模式管理，年度报告和古典浏览统计由网站模块处理。
 
 音乐评论和季度推介由 `tools/importers/editorial.mjs` 管理草稿与公开事务，由 `tools/build/editorial-data.mjs` 派生公开数据。草稿、草稿图片和备份都在 Git 忽略的 `local/` 下。正式内容位于 `data/editorial/` 和 `data/pop/tracks.json`，内容图片在 `data/covers/editorial/`。Git 发布核对覆盖这些正式路径。删除评论时，管理页可同时解除季度推介的显式引用。删除季度只删除期刊和推介，音乐库仍保留单曲与唱片。重新构建会清理过期的公开 JSON 和封面。
 
 现有导入验证基于脱敏测试资料。真实豆瓣授权导出、RYM 社群自动源与 GitHub 认证需要各自的配置。没有可用授权源时仍可离线导入。社群源失败时会保留正式数据，Pages 工作流继续使用最近的数据构建。
+
+## 來源與授權
+
+部分視覺元件源自 RYMVisualizer 的 CHROMA 圖譜。發行頁解析器保留原有的 RYMCrawler 來源註記。關係漫遊的建置產物保留第三方程式庫的授權註解。

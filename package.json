@@ -1,5 +1,5 @@
 {
-  "name": "personal-music-site",
+  "name": "music",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -11,11 +11,11 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "admin": "npm run start -w admin",
-    "dev": "npm run dev -w web --",
-    "build": "npm run build -w web --",
+    "admin": "npm run start -w music-admin",
+    "dev": "npm run dev -w music-web --",
+    "build": "npm run build -w music-web --",
     "start": "node tools/build/serve.mjs",
-    "lint": "npm run lint -w web && node tools/cli/check-syntax.mjs",
+    "lint": "npm run lint -w music-web && node tools/cli/check-syntax.mjs",
     "test": "node --test tests/*.test.mjs",
     "music": "node tools/cli/music.mjs",
     "import:douban": "node tools/cli/music.mjs import douban",

@@ -1,4 +1,6 @@
 import { headingLanguage } from "../../shared/utils/heading-language.mjs";
+import { preferenceKeys, readStoredObject } from "./browser-storage.js";
+import "./similarity-settings.js";
 
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -13,15 +15,8 @@ function imagesOf(album) {
   const images = Array.isArray(album.images) && album.images.length ? album.images : [{ image: album.image, crop: album.crop, hasTransparentPixels: album.hasTransparentPixels, detailBackground: album.detailBackground }];
   return images.filter((item) => item && typeof item.image === "string");
 }
-function safeStorageObject(key) {
-  try {
-    const value = JSON.parse(localStorage.getItem(key) || "{}");
-    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
-  } catch {
-    return {};
-  }
-}
-const savedAlbumCrops = safeStorageObject("visual-atlas-crops"), savedImageCrops = safeStorageObject("visual-atlas-image-crops");
+const savedAlbumCrops = readStoredObject(preferenceKeys.albumCrops);
+const savedImageCrops = readStoredObject(preferenceKeys.imageCrops);
 function effectiveCrop(album, record) {
   const live = state.liveCropByImage.get(record.image);
   if (live) return live;
@@ -46,7 +41,7 @@ function rankedNeighbors(album) {
   return state.albums.filter((candidate) => candidate.id !== album.id).map((candidate) => ({ album: candidate, distance: comparableDistance(album, candidate) })).sort((a, b) => a.distance - b.distance || a.album.id - b.album.id);
 }
 function relationReason(a, b) {
-  const labels = { brightness: "封面亮度", contrast: "封面對比度", saturation: "封面飽和度", detail: "細節密度", entropy: "視覺複雜度", warmth: "色温", colorfulness: "色彩豐富度", symmetry: "構圖對稱度", darkRatio: "暗色佔比", lightRatio: "亮色佔比", hue: "主色相", year: "發行年份", userRating: "個人評分", communityRating: "RYM 評分" };
+  const labels = { brightness: "封面亮度", contrast: "封面對比度", saturation: "封面飽和度", detail: "細節密度", entropy: "視覺複雜度", warmth: "色温", colorfulness: "色彩豐富度", symmetry: "構圖對稱度", darkRatio: "暗色佔比", lightRatio: "亮色佔比", hue: "主色相", year: "發行年份", userRating: "個人評分", communityRating: "社群評分" };
   const close = window.RelationSimilarity?.closest(a, b, 2) || [];
   return close.length ? close.map((item) => item.label || labels[item.key] || item.key).join("\u3001") : "同屬當前可探索專輯庫";
 }
@@ -430,7 +425,9 @@ function renderFocus() {
   $("#focusDescriptors").textContent = (album.descriptors || []).join(" · ");
   $("#focusTypes").innerHTML = (album.genres || []).map((genre) => `<span>${escapeHtml(genre)}</span>`).join("") || "<span>尚未分類</span>";
   renderRelationPath(album);
-  $("#galleryLink").href = album.url || "../music/pop/";
+  const galleryLink = $("#galleryLink");
+  galleryLink.href = album.url || "../music/pop/";
+  galleryLink.textContent = album.url && album.url !== "/" ? "查看來源" : "返回首頁";
   $("#viewModeLink").href = `explore.html?album=${center.id}`;
   $("#makeCenterButton").hidden = album.id === center.id;
   $("#trail").innerHTML = state.trail.map((id) => {

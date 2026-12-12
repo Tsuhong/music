@@ -1,5 +1,4 @@
 export const ambient = {
-  storageKey: 'chroma-ambient-motion',
   background: 8,
   strength: .32,
   detailStrength: .40,

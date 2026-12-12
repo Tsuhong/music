@@ -22,8 +22,5 @@ next-env.d.ts
 .env*
 !.env.example
 .venv/
-.rym-crawler-venv/
 __pycache__/
 *.py[cod]
-cache/rym-singlefile/*.html
-cache/rym-singlefile/*.htm

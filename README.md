@@ -1,6 +1,6 @@
-# 个人音乐主页
+# Music 個人音樂檔案
 
-这个项目在 RYMVisualizer 的 CHROMA 图谱上增加了现代音乐与古典音乐专区、本地音乐管理工具和 GitHub Pages 静态发布。正式曲库位于 `data/`，初始为空。原项目的专辑记录和封面已归档。
+Music 是個人音樂檔案，設有現代音樂與古典音樂專區、本機音樂庫管理工具，以及 GitHub Pages 靜態網站。正式曲庫位於 `data/`。
 
 ## 安装与启动
 
@@ -67,6 +67,8 @@ npm run build
 
 指定文件时可传多个路径。省略时扫描 `local/inbox/douban/` 或 `local/inbox/rym/`。用预览输出的 `token` 替换 `TOKEN`。决定文件是由预览行序号映射至专辑内部 ID、`"new"` 或 `"skip"` 的 JSON 对象。没有待匹配记录可省略决定文件。其他 CLI 命令见 `npm run music -- --help`。
 
+Windows 也可用 `import-rym-singlefile.cmd` 啟動同一個 RYM 匯入預覽命令。
+
 ### 社群来源
 
 `npm run update:community` 使用 `MUSIC_COMMUNITY_URL` 指向你有权访问的 HTTPS JSON 导出。可通过环境变量 `MUSIC_COMMUNITY_TOKEN` 提供 Bearer token。也可传入本地 JSON 或 SingleFile 发行页。JSON 接受数组或 `records` 数组，条目格式示例：
@@ -100,4 +102,4 @@ npm run build
 - [数据字典](docs/data.md)
 - [架构、迁移、备份和样式维护](docs/maintenance.md)
 
-沿用原仓库的 CHROMA 视觉组件与发行页解析器。发行页解析器保留了原有 RYMCrawler 来源注记。构建关系漫游时保留第三方 bundle 的许可注释。
+視覺元件與發行頁解析器的來源及授權說明見[維護文件](docs/maintenance.md#來源與授權)。

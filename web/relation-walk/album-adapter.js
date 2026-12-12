@@ -70,4 +70,3 @@
     return new Response(JSON.stringify({ albums }), { status: response.status, headers: { 'Content-Type': 'application/json' } });
   };
 })();
-document.write('<script src="similarity-settings.js"><\/script>');

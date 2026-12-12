@@ -25,7 +25,7 @@ const forRecord = ({ id, listenedOn, rating, publicComment, comment, fieldSource
 });
 const output = (dir, file, value) => atomicWrite(join(dir, 'data', file), JSON.stringify(value) + '\n');
 const copies = ['album-adapter.js', 'explore.html', 'explore.css', 'explore-shared.css',
-  'explore.js', 'explore-3d.html', 'explore-3d.css', 'similarity-settings.js', 'obsidian.css'];
+  'explore.js', 'explore-3d.html', 'explore-3d.css', 'similarity-settings.js', 'browser-storage.js', 'obsidian.css'];
 
 function removeStale(dir, keep) {
   if (!existsSync(dir)) return;
