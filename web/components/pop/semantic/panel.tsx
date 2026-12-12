@@ -2,7 +2,7 @@
 
 import { useMemo, type ReactNode, type RefObject } from 'react';
 import { headingLanguage } from '../../../../shared/utils/heading-language.mjs';
-import type { Album } from '../album-lab-v2';
+import type { Album } from '../album';
 import type { Copy } from './copy';
 import { otherEnd, type GraphIndex, type GraphStats } from './model';
 

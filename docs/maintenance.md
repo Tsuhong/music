@@ -28,6 +28,8 @@ git status --short
 
 全局基础样式与新页面布局在 `web/styles/`。現代音樂的 CSS 位於 `web/components/pop/`，关系漫游样式在 `web/relation-walk/`，古典列表目前共享 `web/styles/music.css`。修改视觉样式后分别查看移动和桌面宽度。管理界面的布局和样式位于 `admin/ui/`。数据来源和公共字段由 `tools/` 与共享模式管理，年度报告和古典浏览统计由网站模块处理。
 
+現代音樂入口 `music-collection.tsx` 處理資料載入、全域篩選及視圖切換。`album-grid.tsx` 提供各視圖的專輯排序與陳列，`collection-charts.tsx` 處理時長、評分及封面圖表，`theme-baskets.tsx` 管理主題籃子。專輯詳情及其樣式由收藏頁與年度報告共用。收藏頁依序載入基礎、控制項、視圖及主題樣式，維護時應保留此覆蓋順序。
+
 音乐评论和季度推介由 `tools/importers/editorial.mjs` 管理草稿与公开事务，由 `tools/build/editorial-data.mjs` 派生公开数据。草稿、草稿图片和备份都在 Git 忽略的 `local/` 下。正式内容位于 `data/editorial/` 和 `data/pop/tracks.json`，内容图片在 `data/covers/editorial/`。Git 发布核对覆盖这些正式路径。删除评论时，管理页可同时解除季度推介的显式引用。删除季度只删除期刊和推介，音乐库仍保留单曲与唱片。重新构建会清理过期的公开 JSON 和封面。
 
 现有导入验证基于脱敏测试资料。真实豆瓣授权导出、RYM 社群自动源与 GitHub 认证需要各自的配置。没有可用授权源时仍可离线导入。社群源失败时会保留正式数据，Pages 工作流继续使用最近的数据构建。

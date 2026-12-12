@@ -102,18 +102,16 @@
 .popArchive .grid .albumLine b { display: block; margin: 0; color: var(--text-primary); white-space: normal; font-family: var(--font-text); font-weight: 500; }
 .popArchive .grid .personalScore { color: var(--text-emphasis); font-size: 14px; margin-top: 0; }
 .popArchive .grid > button > span:not(.albumCover) { margin-top: 2px; color: var(--text-secondary); }
-.popArchive .grid > button > span:not(.albumCover),
-.yearReport :is(.podium, .discovery) button small { font-size: 12px; }
+.popArchive .grid > button > span:not(.albumCover) { font-size: 12px; }
 .popArchive .sortDateOptions { display: grid; gap: 5px; grid-column: 1 / -1; }
 .popArchive .sortDateOption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; }
 .popArchive .sorter .sortDateOption > button { transform: none; }
 .popArchive .sorter .sortDateOption > .sortDirection { width: 32px; padding-inline: 0; text-align: center; }
-.popArchive [data-archive-cover], .yearReport [data-archive-cover] {
+.popArchive [data-archive-cover] {
   object-fit: contain;
   border-radius: var(--radius-cover);
 }
-.popArchive .albumCover [data-archive-cover],
-.yearReport :is(.heroCovers, .podium, .colorCovers) [data-archive-cover] {
+.popArchive .albumCover [data-archive-cover] {
   display: block;
   width: 100%;
   aspect-ratio: 1;
@@ -121,12 +119,9 @@
   transition: transform var(--motion-cover) var(--ease-out);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .popArchive .grid > button:hover .albumCover img,
-  .yearReport .heroCovers button:hover img { transform: scale(1.025); }
+  .popArchive .grid > button:hover .albumCover img { transform: scale(1.025); }
 }
-.popArchive .choiceCloud { justify-content: start; gap: var(--space-2); }
-.popArchive .choiceCloud button { zoom: 1; }
-.popArchive .genreGrid.genreGrid article, .popArchive .basketPanel .baskets > article {
+.popArchive .basketPanel .baskets > article {
   background: transparent;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-control);
@@ -137,16 +132,11 @@
 }
 .popArchive .basketPanel .baskets > article header { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); }
 .popArchive .basketPanel .baskets > article header b { font-size: clamp(16px, 2vw, 22px); }
-.popArchive .genreGrid.genreGrid article.active, .popArchive .basketPanel .baskets > article.active {
+.popArchive .basketPanel .baskets > article.active {
   border-color: var(--border-active);
   background: var(--state-active);
 }
-.popArchive .genreGrid article button { border-radius: var(--radius-cover); }
 .popArchive :is(.basketPanel) { border-top-width: 1px; }
-.popArchive .bottomDock { background: var(--bg-elevated); border-color: var(--border-control); }
-.popArchive .matrixScroll { overflow: auto; }
-.popArchive .matrix { min-width: max-content; }
-.popArchive .matrix > div > i { background: color-mix(in srgb, var(--chart-blue) 42%, var(--bg-primary)); font-style: normal; color: var(--text-emphasis); }
 .popArchive .chartSection:not(:has(.evolutionPage)) { padding: var(--space-7) 0 var(--space-8) !important; }
 .popArchive .chartSection > .plot { height: clamp(340px, 60dvh, 610px); min-height: 0; margin: 64px 16px 50px 42px; }
 .popArchive .plot { border-color: var(--border-control); background-image: linear-gradient(var(--chart-grid) 1px, transparent 1px), linear-gradient(90deg, var(--chart-grid) 1px, transparent 1px); }
@@ -154,37 +144,9 @@
 .popArchive .plot > button:hover { z-index: 5; scale: 1.12; transform: translate(-50%,50%); }
 .popArchive .plot .axisY, .popArchive .plot .axisX { color: var(--text-secondary); }
 .popArchive .animatedPlot > button, .popArchive .covers > button { transition-duration: var(--motion-cover); }
-.popArchive .seriesSwatch { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-inline-end: 5px; }
 .popArchive :is(.sorter, .genreDirectory, .tagTools, .viewSwitch, .axes, .basketDirectory) {
   max-width: 100%;
 }
-.archiveDetail {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
-  gap: var(--space-6);
-  padding: var(--space-7) var(--space-6) var(--space-6);
-}
-.archiveDetail .detailClose { position: absolute; z-index: 1; top: 8px; right: 8px; width: 44px; min-height: 44px; padding: 0; font-size: 23px; }
-.archiveDetail .detailArt img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: var(--radius-cover); background: var(--bg-surface); }
-.archiveDetail .palette { display: flex; width: 100%; height: 6px; overflow: hidden; margin-top: var(--space-2); border-radius: 2px; }
-.archiveDetail .detailCopy { min-width: 0; overflow-wrap: anywhere; }
-.archiveDetail .detailCopy h1 { margin: var(--space-2) 0; }
-.archiveDetail .detailCopy h3 { margin: 0; }
-.archiveDetail .detailCopy :is(h3.musicName, small) { color: var(--text-secondary); font-size: 13px; }
-.archiveDetail .detailCopy h4 { margin: var(--space-5) 0 var(--space-2); }
-.archiveDetail .scores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-5); padding-block: var(--space-4); border-block: 1px solid var(--border-default); }
-.archiveDetail .scores span { color: var(--text-secondary); font-size: 12px; }
-.archiveDetail .scores b { display: block; font-size: 18px; color: var(--text-primary); font-weight: 500; }
-.archiveDetail .scores span:first-child b { font-size: 24px; color: var(--text-emphasis); }
-.archiveDetail .pills { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; }
-.archiveDetail .pills i { border: 1px solid var(--border-control); border-radius: var(--radius-control); padding: 2px 7px; color: var(--text-secondary); font: 400 12px/1.5 var(--font-text); }
-.archiveDetail .metricBars span { display: grid; grid-template-columns: 90px minmax(0, 1fr) 36px; gap: var(--space-2); align-items: center; color: var(--text-secondary); font-size: 12px; }
-.archiveDetail .metricBars i { display: block; background: var(--chart-grid); }
-.archiveDetail .metricBars b { display: block; height: 3px; background: var(--chart-green); }
-.archiveDetail .metricBars em { font-style: normal; text-align: right; }
-.archiveDetail .detailCopy a { display: inline-flex; min-height: 44px; align-items: center; margin-inline-end: var(--space-3); font-size: 13px; }
-.archiveDetail .detailCopy ul { margin: 0; padding-inline-start: var(--space-5); line-height: 1.75; }
 @media (min-width: 1181px) and (orientation: landscape) {
   .popArchive .pageSurface > section:has(.genreDirectory, .tagTools, .basketDirectory, .viewSwitch, .axes, .sorter):not(:has(.evolutionPage)) {
     padding-inline-start: 270px !important;
@@ -204,8 +166,6 @@
   .popArchive .topChrome > header { gap: var(--space-2); }
   .popArchive .archiveSearch button { font-size: 12px; padding-inline: var(--space-1); }
   .popArchive .chartSection > .plot { margin-left: 32px; margin-right: 12px; }
-  .archiveDetail { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: var(--space-7) var(--space-4) var(--space-5); }
-  .archiveDetail .scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 

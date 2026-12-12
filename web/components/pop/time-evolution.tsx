@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import CoverImage from '@/components/common/cover-image';
-import type { Album } from './album-lab-v2';
+import type { Album } from './album';
 import type { GenreTaxonomy } from '../../../shared/utils/genre-taxonomy.mjs';
 import { listeningDomain, formatDay, type DateRange } from '../../../shared/utils/listening-timeline.mjs';
 import { mergeStyleMoments, type StyleEdit, type StyleMoment } from '../../../shared/utils/style-moments.mjs';

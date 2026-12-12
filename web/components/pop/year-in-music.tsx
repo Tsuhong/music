@@ -6,7 +6,8 @@ import CoverImage from '@/components/common/cover-image';
 import { chartColor } from '@/lib/chart-theme';
 import { quarterUrl } from '@/lib/editorial-links';
 import type { IssueSummary } from '@/lib/editorial';
-import { BottomDock, Detail, type Album } from './album-lab-v2';
+import type { Album } from './album';
+import AlbumDetail from './album-detail';
 import './year-in-music.css';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -74,7 +75,7 @@ export default function YearInMusic({ issues = [] }: { issues?: IssueSummary[] }
   </main>;
   return <main className="yearReport" data-music-section="modern">
     <header className="yrTop"><nav aria-label="年度報告章節"><Link className="backAtlas" href="/music/pop/">← 返回主圖譜</Link><a href="#highlights">年度精選</a><a href="#genres">聲音版圖</a><a href="#calendar">聆聽節奏</a><a href="#colors">封面色譜</a></nav><span>{data.length} 張專輯</span></header>
-    <BottomDock className="yearControl" label="切換年度報告"><button disabled={!previous} onClick={()=>previous&&setYear(previous)} aria-label={previous?`切換到 ${previous} 年`:'沒有更早年份'}>←</button><label><span>年度報告</span><select value={year} onChange={e=>setYear(+e.target.value)} aria-label="選擇年份">{years.map(y=><option key={y}>{y}</option>)}</select></label><button disabled={!next} onClick={()=>next&&setYear(next)} aria-label={next?`切換到 ${next} 年`:'沒有更新年份'}>→</button></BottomDock>
+    <div className="bottomDock yearControl" role="group" aria-label="切換年度報告"><button disabled={!previous} onClick={()=>previous&&setYear(previous)} aria-label={previous?`切換到 ${previous} 年`:'沒有更早年份'}>←</button><label><span>年度報告</span><select value={year} onChange={e=>setYear(+e.target.value)} aria-label="選擇年份">{years.map(y=><option key={y}>{y}</option>)}</select></label><button disabled={!next} onClick={()=>next&&setYear(next)} aria-label={next?`切換到 ${next} 年`:'沒有更新年份'}>→</button></div>
     <section className="yrHero">
       <p className="yrKicker">THE YEAR IN ALBUMS · 年度唱片報告</p>
       <h1 data-heading="secondary"><span lang="en">{year}</span><em>聽見這一年</em></h1>
@@ -96,6 +97,6 @@ export default function YearInMusic({ issues = [] }: { issues?: IssueSummary[] }
     <section className="yrSection discovery"><div><h2 data-heading="section">被低估的<br/>隱藏寶石</h2><p>評分人數少於 500，卻在小範圍聽眾中獲得高分的唱片。</p></div><div>{hidden.map(a=><button key={a.id} onClick={()=>setFocus(a)}><CoverImage src={cover(a)} alt=""/><span><b>{a.title}</b><small>{a.artist}</small></span><em>{a.communityRating?.toFixed(2)}</em></button>)}</div><aside><b>語言切面</b>{languages.map(([l,n])=><p key={l}><span>{l}</span><i style={{width:`${Number(n)/data.length*100}%`}}/><em>{n}</em></p>)}</aside></section>
     {editorial}
     <footer><span>{year} 年度唱片報告 · 基於收藏數據生成</span><Link href="/music/pop/">← 返回音樂數據圖譜</Link></footer>
-    {focus&&<Detail a={{...focus,cover:cover(focus)}} close={()=>setFocus(null)}/>}
+    {focus&&<AlbumDetail a={{...focus,cover:cover(focus)}} close={()=>setFocus(null)}/>}
   </main>;
 }

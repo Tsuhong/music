@@ -2,7 +2,7 @@
 
 import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import CoverImage from '@/components/common/cover-image';
-import type { Album } from '../album-lab-v2';
+import type { Album } from '../album';
 import { connectCamera } from './camera';
 import { passage } from './config';
 import { albumHash, clamp, createScene, createView, projectCover, sceneWindow } from './scene';

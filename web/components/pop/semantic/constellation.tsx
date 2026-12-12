@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Album } from '../album-lab-v2';
+import type { Album } from '../album';
 import { language } from './copy';
 import { useSemanticEnglish } from './language';
 import { bounds, focusNeighborhood, indexGraph, matchingAlbums, measureGraph, type Camera, type Point, type SemanticGraph } from './model';

@@ -1,0 +1,246 @@
+.popArchive .filters fieldset>div{flex-wrap:wrap;overflow:visible;align-items:center}
+
+
+.popArchive .evolutionPage{padding-bottom:80px}
+.popArchive .plot.chartPlot{background-size:10% 10%}
+.popArchive .plot>button{border:0!important}
+.popArchive .ticks{position:absolute;inset:0;pointer-events:none;font-size:9px;color:var(--text-secondary)}.popArchive .ticks span{position:absolute}
+.popArchive .ticks-x span{bottom:-22px;transform:translateX(-50%)}.popArchive .ticks-y span{left:-28px;transform:translateY(50%)}
+.popArchive .chartNote{font:12px/1.6 var(--font-heading);color:var(--text-secondary);margin:-6px 0 18px}
+.popArchive .baskets div{grid-template-columns:repeat(8,1fr);gap:7px;margin-top:18px}.popArchive .baskets img{border:0}
+.popArchive .grid{grid-template-columns:repeat(7,1fr);gap:34px 12px}.popArchive .grid>button{isolation:isolate}.popArchive .grid img{display:block;border:0}.popArchive .grid b{position:relative;z-index:1;font-size:15px;margin-top:9px}.popArchive .grid span{position:relative;z-index:1;font-size:10px;margin-top:3px}.popArchive .grid span+span{color:var(--text-secondary)}
+
+.popArchive .filters,.popArchive .filters button,.popArchive .filters input{font-size:12px}.popArchive .filters legend{font-size:12px}.popArchive .filters legend b{font-size:24px}.popArchive .filters fieldset>div button{font-size:12px;padding:8px 11px}
+
+.popArchive .filters{background:var(--bg-elevated);color:var(--text-primary);border:0;scrollbar-width:none}.popArchive .filters::-webkit-scrollbar{display:none}.popArchive .filters fieldset{border-color:var(--border-default)}.popArchive .filters input{color:var(--text-primary);border-color:var(--border-control)}.popArchive .filters input::placeholder{color:var(--text-secondary)}.popArchive .filters button{border-color:var(--border-control);color:var(--text-primary)}.popArchive .filters button.active{background:var(--state-active);color:var(--text-primary)}
+
+.popArchive .baskets>article{position:relative;border:1px solid var(--border-default);border-radius:12px;padding:24px;text-align:left;cursor:pointer;background:var(--bg-surface);transition:transform .18s,box-shadow .18s,border-color .18s}
+.popArchive .baskets>article.active:after{content:"✓ 已选";position:absolute;right:18px;top:-12px;padding:5px 9px;border-radius:20px;background:var(--bg-surface);color:var(--text-primary);font-size:10px;font-weight:700;letter-spacing:.08em}
+.popArchive .baskets>article:focus-visible{outline:3px solid var(--border-default);outline-offset:3px}.popArchive .baskets>article header{display:grid;grid-template-columns:42px 1fr auto;align-items:end;border-bottom:1px solid var(--border-default);padding-bottom:12px}.popArchive .baskets>article header small{font:22px var(--font-heading);color:var(--text-secondary)}.popArchive .baskets>article header b{margin:0;font-size:29px}.popArchive .baskets>article header span{font:26px var(--font-heading);text-align:right}.popArchive .baskets>article header em{display:block;font:9px var(--font-text);font-style:normal;letter-spacing:.08em}.popArchive .baskets>article>div{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:18px}.popArchive .basketAlbum{border:0;padding:0;background:transparent;min-width:0}.popArchive .basketAlbum:hover{transform:scale(1.1);z-index:2}.popArchive .basketAlbum:focus-visible{outline:3px solid var(--border-default);outline-offset:2px}.popArchive .basketAlbum img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+
+@media(prefers-reduced-motion:reduce){.popArchive .baskets>article,.popArchive .basketAlbum{transition:none}}
+@media(max-width:900px){.popArchive .grid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:560px){.popArchive .grid{grid-template-columns:repeat(3,1fr)}.popArchive .baskets>article header{grid-template-columns:34px 1fr auto}.popArchive .baskets>article header b{font-size:23px}.popArchive .baskets>article>div{grid-template-columns:repeat(6,1fr)}}
+
+/* Opaque paper baskets, consistent semantic selection, and relation walk. */
+.popArchive .filters button.active,.popArchive .tagTools button.active,.popArchive .axes button.active,.popArchive .sorter button.active{background:var(--state-active)!important;color:var(--text-primary)!important;border-color:var(--border-active)!important}
+.popArchive .baskets{grid-template-columns:repeat(3,1fr);gap:18px}.popArchive .baskets>article{border:1px solid var(--border-default);border-radius:7px;padding:25px;background:var(--bg-surface)}.popArchive .baskets>article>div{grid-template-columns:repeat(4,1fr);gap:9px;margin-top:20px}
+@media(max-width:900px){.popArchive .baskets{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.popArchive .baskets{grid-template-columns:1fr}.popArchive .baskets>article>div{grid-template-columns:repeat(4,1fr)}}
+
+/* 2026 refinement: shared ambient field, colored paper choices, and restrained tactile depth. */
+.popArchive .viewSwitch{display:flex;justify-content:center;gap:6px;margin:-10px 0 44px}.popArchive .viewSwitch button{border:1px solid var(--border-control);background:var(--bg-elevated);padding:10px 18px}.popArchive .viewSwitch button.active{background:var(--state-active);color:var(--text-primary);border-color:var(--border-active)}
+
+.popArchive .filters fieldset>div button,.popArchive .sorter button:not(:last-child){border:0;background:transparent;color:var(--text-secondary);padding:7px 10px}
+.popArchive .filters fieldset>div button:hover,.popArchive .sorter button:not(:last-child):hover{background:var(--bg-elevated);color:var(--text-secondary)}
+.popArchive .filters fieldset>div button.active,.popArchive .sorter button.active{background:var(--bg-surface)!important;color:var(--text-secondary)!important;border:0!important}
+
+.popArchive .baskets{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.popArchive .baskets>article{border-radius:16px;padding:28px;background:var(--bg-surface)}
+.popArchive .baskets>article:hover{transform:translateY(-3px)}
+.popArchive .baskets>article.active{border:1px solid var(--border-active)}
+.popArchive .baskets>article>div{grid-template-columns:repeat(8,1fr);gap:8px}.popArchive .baskets>article header{border-bottom-color:var(--border-default)}.popArchive .baskets>article.active:after{border-radius:999px}
+@media(max-width:900px){.popArchive .baskets{grid-template-columns:repeat(2,minmax(0,1fr))}.popArchive .baskets>article>div{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:560px){.popArchive .baskets{grid-template-columns:1fr}.popArchive .baskets>article>div{grid-template-columns:repeat(4,1fr)}}
+
+/* One shared tactile surface for overview, genre, and theme baskets. */
+.popArchive .baskets>article{
+  border:0!important;
+  border-radius:14px;
+  background:var(--bg-surface)!important
+}
+.popArchive .baskets>article:hover{transform:translateY(-2px)}
+.popArchive .baskets>article.active{border:0!important}
+
+/* Interaction and density refinements. */
+.popArchive .filters fieldset>div button.active{background:var(--bg-surface)!important;color:var(--text-secondary)!important;filter:saturate(1.75) brightness(1.06)}
+.popArchive .chartSection{height:calc(100dvh - 96px);min-height:0;padding:48px 10px 42px 38px!important;overflow:hidden}.popArchive .chartSection>.chartNote{display:none}.popArchive .chartSection>.plot{height:100%;margin:0}.popArchive .chartSection .axisY{top:-36px;left:0}.popArchive .chartSection .axisX{bottom:-36px;right:0}.popArchive .chartSection .ticks-x span{bottom:-24px}.popArchive .chartSection .ticks-y span{left:-30px}.popArchive .chartSection .ticks-x span:first-child{transform:none}.popArchive .chartSection .ticks-x span:last-child{transform:translateX(-100%)}.popArchive .chartSection .ticks-y span:first-child{transform:translateY(0)}.popArchive .chartSection .ticks-y span:last-child{transform:translateY(100%)}
+.popArchive .animatedPlot>button,.popArchive .covers>button{transition:left .72s cubic-bezier(.22,.8,.22,1),bottom .72s cubic-bezier(.22,.8,.22,1),opacity .25s,transform .25s}.popArchive .animatedPlot>button.plotHidden{opacity:0;pointer-events:none;transform:translate(-50%,50%) scale(.35)}
+.popArchive .basketPanel{margin:50px 0 72px;padding-top:22px;border-top:4px solid var(--border-default)}.popArchive .basketPanel>header{display:grid;grid-template-columns:minmax(240px,.7fr) 1fr;gap:30px;align-items:end;margin-bottom:22px}.popArchive .basketPanel>header h2{margin:0}.popArchive .basketPanel>header p{margin:0;color:var(--text-secondary);font:12px/1.7 var(--font-heading)}.popArchive .basketTools{position:sticky;top:126px;z-index:9;padding:12px;background:var(--bg-surface)}.popArchive .basketTools span{margin-left:auto;font-size:10px}.popArchive .basketPanel .baskets{grid-template-columns:repeat(2,minmax(0,1fr))}.popArchive .basketPanel .baskets>article>div{grid-template-columns:repeat(8,1fr)}
+@media(orientation:portrait) and (max-width:900px){.popArchive .basketPanel .baskets{grid-template-columns:repeat(2,1fr)}}
+@media(orientation:portrait) and (max-width:560px){.popArchive .basketPanel>header{grid-template-columns:1fr}.popArchive .basketPanel .baskets{grid-template-columns:1fr}.popArchive .basketTools{top:112px}.popArchive .basketTools span{width:100%;margin:5px 0 0}}
+@media(prefers-reduced-motion:reduce){.popArchive .animatedPlot>button,.popArchive .covers>button{transition:none}}
+.popArchive .filters fieldset>div button{border:0!important;outline:0!important}.popArchive .filters fieldset>div button.active{border:0!important;outline:0!important}
+.popArchive .basketPage{position:relative}.popArchive .basketDirectory,.popArchive .basketTools{position:fixed;left:max(36px,3vw);z-index:18;width:150px;display:flex;flex-direction:column;gap:5px;margin:0;padding:9px}.popArchive .basketDirectory{top:150px;background:transparent}.popArchive .basketTools{top:346px;background:transparent}.popArchive .basketDirectory button,.popArchive .basketTools button{min-height:44px;border:0;background:transparent;color:var(--text-secondary);padding:9px 10px;text-align:left;font:16px var(--font-heading);transform:rotate(-1.2deg)}.popArchive .basketDirectory button:nth-child(even),.popArchive .basketTools button:nth-child(even){transform:rotate(1.2deg)}.popArchive .basketDirectory button.active,.popArchive .basketTools button.active{background:var(--choice-color,var(--state-active))!important;color:var(--text-secondary)!important;filter:saturate(1.35)}.popArchive .basketDirectory button:hover,.popArchive .basketTools button:hover{background:var(--bg-surface)}.popArchive .basketTools span{margin:8px 10px 0;font:14px/1.45 var(--font-heading)}
+@media(max-width:1180px){.popArchive .basketDirectory,.popArchive .basketTools{position:sticky;left:auto;top:max(106px, var(--pop-header-height));width:auto;flex-direction:row}.popArchive .basketDirectory{margin-bottom:6px}.popArchive .basketTools{top:152px}}
+
+/* Shared left-side paper controls for data views. */
+.popArchive .viewSwitch,.popArchive .axes,.popArchive .sorter{position:fixed;left:max(36px,3vw);top:150px;z-index:18;width:190px;margin:0;padding:9px;display:flex;flex-direction:column;align-items:stretch;gap:5px;background:transparent;border:0}
+.popArchive .viewSwitch button,.popArchive .axes button,.popArchive .sorter button{min-height:42px;border:0!important;background:transparent;color:var(--text-secondary);padding:8px 10px;text-align:left;font:15px var(--font-heading);transform:rotate(-1.2deg)}
+.popArchive .viewSwitch button:nth-child(even),.popArchive .axes button:nth-child(even),.popArchive .sorter button:nth-child(even){transform:rotate(1.2deg)}
+.popArchive .viewSwitch button:hover,.popArchive .axes button:hover,.popArchive .sorter button:hover{background:var(--bg-elevated)!important;color:var(--text-secondary)!important}
+.popArchive .tagTools button.active[style*="--choice-color"],.popArchive .viewSwitch button.active[style*="--choice-color"],.popArchive .axes button.active[style*="--choice-color"],.popArchive .sorter button.active[style*="--choice-color"]{background:var(--bg-surface)!important;color:var(--text-secondary)!important}
+.popArchive .viewSwitch button.active,.popArchive .axes button.active,.popArchive .sorter button.active{background:var(--choice-color,var(--state-active))!important;color:var(--text-secondary)!important;filter:saturate(1.35)}
+.popArchive .viewSwitch button:active,.popArchive .axes button:active,.popArchive .sorter button:active{background:var(--choice-color,var(--bg-elevated))!important}
+.popArchive .axes{width:266px;max-height:calc(100dvh - 180px);display:grid;grid-template-columns:1fr;overflow:auto;scrollbar-width:none}.popArchive .axes::-webkit-scrollbar{display:none}.popArchive .axes>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.popArchive .axes>div>b{grid-column:1/-1;margin:4px 8px;font:17px var(--font-heading)}.popArchive .axes>button{order:2;text-align:center;font-size:22px}.popArchive .axes>div:last-child{order:3}.popArchive .axes>div button{min-height:34px;font-size:12px;padding:6px 7px}
+.popArchive .axes>div:last-child{padding-bottom:14px}
+.popArchive .sorter{max-height:calc(100dvh - 180px);overflow-y:auto;scrollbar-width:none;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important}.popArchive .sorter::-webkit-scrollbar{display:none}.popArchive .sorterToggle{display:flex!important;align-items:center;justify-content:space-between;transform:none!important;width:100%}.popArchive .sorterToggle b{margin:0;font:17px var(--font-heading)}.popArchive .sorterToggle span{font:20px/1 var(--font-text)}.popArchive .sorterOptions{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch;width:100%;gap:5px}.popArchive .sorter.collapsed{overflow:hidden}.popArchive .sorter.collapsed .sorterOptions{display:none!important}.popArchive .sorter .sortClear{margin-top:6px}.popArchive .sorter .sortClear,.popArchive .sorter .sortClear:hover,.popArchive .sorter .sortClear:active,.popArchive .axes>button,.popArchive .axes>button:hover,.popArchive .axes>button:active{background:transparent!important;filter:none!important}.popArchive .sorterOptions>button:not(.active):hover,.popArchive .sorterOptions>button:not(.active):active{background:transparent!important;filter:none!important}.popArchive .basketPage .basketTools{top:362px}.popArchive .basketPage .sorter{top:582px;max-height:max(64px,calc(100dvh - 600px))}
+@media(max-width:700px){.popArchive .viewSwitch,.popArchive .axes,.popArchive .sorter{position:sticky;left:auto;top:max(106px, var(--pop-header-height));width:auto;max-height:none;flex-direction:row;flex-wrap:wrap;margin-bottom:18px;background:var(--bg-elevated)}.popArchive .axes{display:flex;overflow:visible}.popArchive .axes>div{display:flex;flex-wrap:wrap}.popArchive .axes>div>b{width:100%}}
+@media(max-width:700px){.popArchive .basketPage .sorter{top:max(106px, var(--pop-header-height));max-height:none}}
+
+/* Fluid color field inspired by the referenced water surface. */
+
+/* Every theme basket is translucent frosted glass over the moving field. */
+.popArchive .baskets>article{
+  background:var(--bg-surface)!important;
+  border:1px solid var(--border-default)!important;
+}
+.popArchive .baskets>article.active{border:1px solid var(--border-active)!important}
+
+/* Portrait layout only. Landscape keeps the desktop composition above unchanged. */
+@media(orientation:portrait){
+
+  .popArchive .filters.open{max-height:calc(100dvh - 96px)}
+  .popArchive .filters>div{gap:8px}
+  .popArchive .filters input{width:min(270px,65vw);min-width:0}
+  .popArchive .filters legend{flex-wrap:wrap}
+  .popArchive .filters legend i{margin-left:0}
+
+  .popArchive .chartSection{
+    height:auto;
+    min-height:calc(100dvh - 96px);
+    padding:34px 5px 72px 32px!important;
+    overflow:visible;
+  }
+  .popArchive .chartSection>.chartNote{display:block}
+  .popArchive .chartSection>.plot{height:62dvh;min-height:460px;margin:46px 0}
+  .popArchive .plot>button,.popArchive .covers>button{width:30px;height:30px}
+
+  .popArchive .viewSwitch,.popArchive .axes,.popArchive .sorter,.popArchive .basketDirectory,.popArchive .basketTools{
+    position:sticky;
+    left:auto;
+    top:max(96px, var(--pop-header-height));
+    z-index:18;
+    width:auto;
+    max-height:none;
+    display:flex;
+    flex-flow:row nowrap!important;
+    gap:5px;
+    margin-bottom:16px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    background:var(--bg-elevated);
+    scrollbar-width:none;
+  }
+  .popArchive .viewSwitch::-webkit-scrollbar,.popArchive .axes::-webkit-scrollbar,.popArchive .sorter::-webkit-scrollbar,.popArchive .basketDirectory::-webkit-scrollbar,.popArchive .basketTools::-webkit-scrollbar{display:none}
+  .popArchive .viewSwitch button,.popArchive .axes button,.popArchive .sorter button,.popArchive .basketDirectory button,.popArchive .basketTools button{flex:0 0 auto;white-space:nowrap;transform:none}
+  .popArchive .axes>div,.popArchive .sorterOptions{display:flex!important;flex-flow:row nowrap!important;width:auto}
+  .popArchive .axes>div>b{grid-column:auto;width:auto;white-space:nowrap;align-self:center}
+  .popArchive .sorterToggle{width:auto}
+  .popArchive .sorter.collapsed .sorterOptions{display:none!important}
+  .popArchive .basketPage .basketTools,.popArchive .basketPage .sorter{top:max(96px, var(--pop-header-height));max-height:none}
+  .popArchive .basketTools{align-items:center}
+  .popArchive .basketTools span{flex:0 0 auto;width:auto!important;margin:0 4px;white-space:nowrap}
+  .popArchive .basketPanel>header{grid-template-columns:1fr;gap:12px}
+  .popArchive .basketPanel .baskets{grid-template-columns:1fr}
+}
+@media(orientation:portrait) and (max-width:560px){
+  .popArchive .grid{gap:24px 8px}
+}
+
+@media(orientation:portrait){
+
+  .popArchive .viewSwitch,.popArchive .axes,.popArchive .sorter,.popArchive .basketDirectory,.popArchive .basketTools{
+    padding:10px;
+    border:1px solid var(--border-default);
+    border-radius:12px;
+    background:var(--bg-elevated)
+  }
+  .popArchive .basketDirectory{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    overflow:visible
+  }
+  .popArchive .basketDirectory button{
+    min-width:0;
+    width:100%;
+    padding:9px 5px;
+    text-align:center;
+    white-space:normal;
+    font-size:13px
+  }
+  .popArchive .viewSwitch{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    overflow:visible
+  }
+  .popArchive .viewSwitch{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .popArchive .viewSwitch button{
+    min-width:0;
+    width:100%;
+    text-align:center;
+    white-space:normal
+  }
+  .popArchive .basketTools{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    overflow:visible
+  }
+  .popArchive .basketTools button{min-width:0;width:100%;text-align:center;white-space:normal;font-size:13px}
+  .popArchive .basketTools span{grid-column:1/-1;text-align:center}
+
+  .popArchive .sorter{
+    display:grid!important;
+    grid-template-columns:1fr;
+    overflow:hidden
+  }
+  .popArchive .sorterToggle{width:100%;min-height:38px;justify-content:space-between}
+  .popArchive .sorterOptions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-height:30dvh;overflow-y:auto;scrollbar-width:none}
+  .popArchive .sorterOptions::-webkit-scrollbar{display:none}
+  .popArchive .sorterOptions button{min-width:0;width:100%;white-space:normal;text-align:center}
+
+  .popArchive .axes{
+    display:grid!important;
+    grid-template-columns:1fr;
+    max-height:42dvh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    overscroll-behavior:contain
+  }
+  .popArchive .axes>.axesToggle{display:flex!important;order:-2;align-items:center;justify-content:space-between;width:100%;transform:none!important}
+  .popArchive .axesToggle b{font:17px var(--font-heading)}
+  .popArchive .axesToggle span{font:22px var(--font-text)}
+  .popArchive .axes>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%}
+  .popArchive .axes>div>b{grid-column:1/-1;width:auto;margin:8px 4px 3px}
+  .popArchive .axes>div button{min-width:0;width:100%;white-space:normal;text-align:center}
+  .popArchive .axes>.axesSwap{width:100%;order:2;transform:none!important}
+  .popArchive .axes>div:last-child{order:3}
+  .popArchive .axes.collapsed{overflow:hidden}
+  .popArchive .axes.collapsed>div,.popArchive .axes.collapsed>.axesSwap{display:none!important}
+}
+
+/* Final portrait cascade: replace the former card-and-scroller treatment. */
+@media(orientation:portrait){
+
+  .popArchive .filters.open{max-height:none;overflow:visible}
+  .popArchive .chartSection{min-height:0;padding-top:24px!important}
+
+  .popArchive .chartSection>.plot{height:78dvh;min-height:560px;margin:34px 0 20px}
+}
+
+.popArchive nextjs-portal{display:none!important}
+.popArchive .pageSurface{opacity:1;visibility:visible;transition:filter .42s ease,opacity .18s ease}
+.popArchive .pageSurface.loading{opacity:0;visibility:hidden}
+.popArchive .pageSurface.ready{opacity:1;visibility:visible}
+.popArchive .pageSurface>section{width:min(1480px,94vw);margin:auto;padding:65px 0 120px;min-height:80vh}
+@media(orientation:portrait){
+  .popArchive .pageSurface>section{width:92vw;padding:24px 0 72px}
+}
+@media(orientation:portrait) and (max-width:560px){.popArchive .pageSurface>section{width:calc(100vw - 24px)}}
+@media (orientation:landscape) and (min-width:701px) and (max-width:1180px){
+  .popArchive .viewSwitch,.popArchive .axes,.popArchive .sorter{position:sticky;left:auto;top:max(106px, var(--pop-header-height));width:auto;max-height:none;flex-direction:row;flex-wrap:wrap;margin-bottom:18px;background:var(--bg-elevated)}
+  .popArchive .axes{display:flex;overflow:visible}
+  .popArchive .axes>div{display:flex;flex-wrap:wrap}
+  .popArchive .axes>div>b{width:100%}
+  .popArchive .basketPage .sorter{top:max(106px, var(--pop-header-height));max-height:none}
+}
+
+
+.popArchive .pageSurface>section.chartSection:has(.evolutionPage){width:calc(100vw - clamp(32px,6vw,96px));max-width:none;height:auto;min-height:100dvh;overflow:visible;padding-left:0!important;padding-right:0!important}
+.popArchive .evolutionPage{width:100%;padding-bottom:110px}
+/* The left reveal is intentionally tighter; the right side keeps the longer
+   look-ahead fade that hints at more albums off canvas. */
+
+@media(max-width:700px){
+  .popArchive .pageSurface>section.chartSection:has(.evolutionPage){width:calc(100vw - 32px);padding-inline:0!important}
+}

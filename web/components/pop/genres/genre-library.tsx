@@ -5,7 +5,7 @@ import { buildGenreCollection, combineGenreAlbums, genreFrequencies, genreStats,
     type Entry, type FamilyEntry } from '../../../../shared/utils/genre-collection.mjs';
 import { headingLanguage } from '../../../../shared/utils/heading-language.mjs';
 import type { GenreTaxonomy } from '../../../../shared/utils/genre-taxonomy.mjs';
-import type { Album } from '../album-lab-v2';
+import type { Album } from '../album';
 import GenreIndex, { selectionKey, type IndexSort, type Selection } from './genre-index';
 import './genre-library.css';
 
