@@ -1,38 +1,11 @@
-import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { extname, join } from 'node:path';
-import { root } from '../config.mjs';
+import { extname } from 'node:path';
+import '../config.mjs';
 import { rating, webUrl } from '../../shared/schemas/music.mjs';
 import { clean, doubanRecord, numberValue } from './douban/records.mjs';
+import { doubanCsv, doubanHtml } from './douban/exports.mjs';
+import { parseSingleFile } from './rym/singlefile.mjs';
 
 export const inputLimit = 40 * 1024 * 1024;
-const pythonDir = join(root, 'local', 'python');
-const envPython = process.platform === 'win32' ? '.venv/Scripts/python.exe' : '.venv/bin/python';
-
-function parsePython(source, ext, content) {
-  const python = process.env.MUSIC_PYTHON || (existsSync(join(root, envPython)) ? join(root, envPython) : 'python');
-  mkdirSync(join(root, 'local', 'cache'), { recursive: true });
-  const dir = mkdtempSync(join(root, 'local', 'cache', 'parse-'));
-  try {
-    const file = join(dir, 'source' + ext);
-    writeFileSync(file, content);
-    const result = spawnSync(python, [join(root, 'tools', 'importers', 'parse_source.py'), source, file], {
-      cwd: root, env: {
-        ...process.env,
-        PYTHONPATH: [pythonDir, process.env.PYTHONPATH].filter(Boolean).join(process.platform === 'win32' ? ';' : ':'),
-        PYTHONUTF8: '1'
-      },
-      encoding: 'utf8', maxBuffer: inputLimit, timeout: 30000, windowsHide: true
-    });
-    if (result.error || /No module named/.test(result.stderr)) {
-      throw new Error('解析需要 Python 3.11+ 和 requirements.txt 中的依赖。参见 README 的 Python 安装步骤。');
-    }
-    if (result.status !== 0) throw new Error(result.stderr.trim() || 'Python 解析失败');
-    return JSON.parse(result.stdout);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-}
 
 export function communityFields(raw, source) {
   const original = numberValue(raw.communityRating ?? raw.rating);
@@ -90,8 +63,10 @@ export function parseInputs(source, files, personal = false) {
       if (source === 'douban' && ext === '.json') {
         const body = JSON.parse(content.replace(/^\uFEFF/, ''));
         rows = Array.isArray(body) ? body : body.records;
-      } else if (['.html', '.htm'].includes(ext) || source === 'douban' && ext === '.csv') {
-        rows = parsePython(source, ext, content);
+      } else if (source === 'douban' && ext === '.csv') {
+        rows = doubanCsv(content);
+      } else if (ext === '.html' || ext === '.htm') {
+        rows = source === 'douban' ? doubanHtml(content) : [parseSingleFile(content)];
       }
       if (!Array.isArray(rows) || !rows.length) throw new Error('没有找到可导入条目，检查文件格式及导出页面');
       for (const [index, row] of rows.entries()) {

@@ -26,9 +26,11 @@
     "publish": "node tools/cli/music.mjs publish"
   },
   "dependencies": {
+    "csv-parse": "7.0.3",
     "js-yaml": "^4.3.3",
     "markdown-it": "^14.3.3",
     "markdown-it-footnote": "^4.0.0",
-    "opencc-js": "1.4.2"
+    "opencc-js": "1.4.2",
+    "parse5": "8.1.1"
   }
 }

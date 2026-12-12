@@ -21,6 +21,6 @@ next-env.d.ts
 /web/public/generated/
 .env*
 !.env.example
-.venv/
-__pycache__/
-*.py[cod]
+# Protect local artifacts left by the retired importer.
+/.venv/
+/tools/importers/**/__pycache__/

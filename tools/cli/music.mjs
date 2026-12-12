@@ -59,12 +59,8 @@ async function run() {
   switch (command) {
     case 'doctor': {
       const { spawnSync } = await import('node:child_process');
-      const versions = Object.fromEntries(['git', 'python'].map(tool => {
-        const command = tool === 'python' && process.env.MUSIC_PYTHON ? process.env.MUSIC_PYTHON : tool;
-        const check = spawnSync(command, ['--version'], { encoding: 'utf8', windowsHide: true });
-        return [tool, check.stdout?.trim() || '未找到'];
-      }));
-      return { node: process.version, ...versions, minimumNode: '22.13.0', pythonUse: 'HTML、CSV 与 RYM SingleFile' };
+      const check = spawnSync('git', ['--version'], { encoding: 'utf8', windowsHide: true });
+      return { node: process.version, git: check.stdout?.trim() || '未找到', minimumNode: '22.13.0' };
     }
     case 'validate': {
       const db = storage.read();

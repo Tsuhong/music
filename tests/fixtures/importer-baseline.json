@@ -1,0 +1,1032 @@
+{
+  "douban-html": {
+    "items": [
+      {
+        "source": "douban",
+        "identity": null,
+        "album": {
+          "title": "Synthetic Release",
+          "artist": "Mock Artist",
+          "douban": {
+            "id": "123456789",
+            "url": "https://music.douban.com/subject/123456789/"
+          }
+        },
+        "listening": {
+          "listenedOn": "2024-02-29",
+          "rating": {
+            "value": 8.5,
+            "original": 8.5,
+            "scale": 10,
+            "source": "douban"
+          },
+          "needsReview": [],
+          "alternateRating": {
+            "value": 8,
+            "original": 4,
+            "scale": 5,
+            "source": "douban"
+          }
+        },
+        "rawReview": "2024.02.29\n8.5"
+      }
+    ],
+    "errors": []
+  },
+  "douban-html-bom-entities": {
+    "items": [
+      {
+        "source": "douban",
+        "identity": null,
+        "album": {
+          "title": "專輯 & ★",
+          "artist": "藝人  & 客席",
+          "douban": {
+            "id": "123456789",
+            "url": "https://music.douban.com/subject/123456789/"
+          }
+        },
+        "listening": {
+          "listenedOn": "2024-02-29",
+          "rating": {
+            "value": 8.5,
+            "original": 8.5,
+            "scale": 10,
+            "source": "douban"
+          },
+          "needsReview": [],
+          "alternateRating": {
+            "value": 8,
+            "original": 4,
+            "scale": 5,
+            "source": "douban"
+          }
+        },
+        "rawReview": "2024.02.29\n８.５\n甲 < 乙\n換行"
+      }
+    ],
+    "errors": []
+  },
+  "douban-html-comment-fallback": {
+    "items": [
+      {
+        "source": "douban",
+        "identity": null,
+        "album": {
+          "title": "封面標題",
+          "artist": "示例藝人",
+          "douban": {
+            "id": "1234",
+            "url": "https://music.douban.com/subject/1234/"
+          }
+        },
+        "listening": {
+          "listenedOn": "2024-02-29",
+          "rating": {
+            "value": 7.5,
+            "original": 7.5,
+            "scale": 10,
+            "source": "douban"
+          },
+          "needsReview": [],
+          "alternateRating": null
+        },
+        "rawReview": "2024/02/29\n7.5\n備註"
+      }
+    ],
+    "errors": []
+  },
+  "douban-html-empty": {
+    "items": [],
+    "errors": [
+      {
+        "file": "empty.html",
+        "message": "没有找到可导入条目，检查文件格式及导出页面"
+      }
+    ]
+  },
+  "douban-html-record-error": {
+    "items": [],
+    "errors": [
+      {
+        "file": "bad.html #1",
+        "message": "需要豆瓣音乐条目链接"
+      }
+    ]
+  },
+  "douban-csv-bom-multiline": {
+    "items": [
+      {
+        "source": "douban",
+        "identity": "entry-a",
+        "album": {
+          "title": "唱片, \"甲\"",
+          "artist": "藝人",
+          "douban": {
+            "id": "1234",
+            "url": "https://music.douban.com/subject/1234/"
+          }
+        },
+        "listening": {
+          "listenedOn": "2024-02-29",
+          "rating": {
+            "value": 8.5,
+            "original": 8.5,
+            "scale": 10,
+            "source": "douban"
+          },
+          "needsReview": [],
+          "alternateRating": {
+            "value": 8,
+            "original": 4,
+            "scale": 5,
+            "source": "douban"
+          }
+        },
+        "rawReview": "2024.02.29\r\n8.5\r\n私有備註"
+      },
+      {
+        "source": "douban",
+        "identity": null,
+        "album": {
+          "title": "Second",
+          "artist": null,
+          "douban": {
+            "id": "1235",
+            "url": "https://music.douban.com/subject/1235/"
+          }
+        },
+        "listening": {
+          "listenedOn": null,
+          "rating": {
+            "value": 9.5,
+            "original": 9.5,
+            "scale": 10,
+            "source": "douban"
+          },
+          "needsReview": [
+            "listenedOn"
+          ],
+          "alternateRating": {
+            "value": 6,
+            "original": 3,
+            "scale": 5,
+            "source": "douban"
+          }
+        },
+        "rawReview": "9.5"
+      },
+      {
+        "source": "douban",
+        "identity": null,
+        "album": {
+          "title": "Third",
+          "artist": null,
+          "douban": {
+            "id": "1236",
+            "url": "https://music.douban.com/subject/1236/"
+          }
+        },
+        "listening": {
+          "listenedOn": null,
+          "rating": null,
+          "needsReview": [
+            "listenedOn",
+            "rating"
+          ],
+          "alternateRating": null
+        },
+        "rawReview": null
+      },
+      {
+        "source": "douban",
+        "identity": "entry-d",
+        "album": {
+          "title": "Fourth",
+          "artist": null,
+          "douban": {
+            "id": "1237",
+            "url": "https://music.douban.com/subject/1237/"
+          }
+        },
+        "listening": {
+          "listenedOn": null,
+          "rating": {
+            "value": 9,
+            "original": 9,
+            "scale": 10,
+            "source": "douban"
+          },
+          "needsReview": [
+            "listenedOn"
+          ],
+          "alternateRating": {
+            "value": 10,
+            "original": 5,
+            "scale": 5,
+            "source": "douban"
+          }
+        },
+        "rawReview": "2026.02.30\r\n9"
+      }
+    ],
+    "errors": []
+  },
+  "douban-csv-record-error": {
+    "items": [
+      {
+        "source": "douban",
+        "identity": null,
+        "album": {
+          "title": "Valid",
+          "artist": null,
+          "douban": {
+            "id": "1234",
+            "url": "https://music.douban.com/subject/1234/"
+          }
+        },
+        "listening": {
+          "listenedOn": null,
+          "rating": {
+            "value": 0,
+            "original": 0,
+            "scale": 10,
+            "source": "douban"
+          },
+          "needsReview": [
+            "listenedOn"
+          ],
+          "alternateRating": null
+        },
+        "rawReview": "0"
+      }
+    ],
+    "errors": [
+      {
+        "file": "bad.csv #1",
+        "message": "豆瓣 ID 格式无效"
+      },
+      {
+        "file": "bad.csv #3",
+        "message": "缺少豆瓣条目 ID 或标题"
+      }
+    ]
+  },
+  "douban-csv-unclosed-quote": {
+    "items": [
+      {
+        "source": "douban",
+        "identity": null,
+        "album": {
+          "title": "Album",
+          "artist": null,
+          "douban": {
+            "id": "1234",
+            "url": "https://music.douban.com/subject/1234/"
+          }
+        },
+        "listening": {
+          "listenedOn": "2024-02-29",
+          "rating": {
+            "value": 7.5,
+            "original": 7.5,
+            "scale": 10,
+            "source": "douban"
+          },
+          "needsReview": [],
+          "alternateRating": null
+        },
+        "rawReview": "2024.02.29\r\n7.5"
+      }
+    ],
+    "errors": []
+  },
+  "douban-csv-text-after-quote": {
+    "items": [
+      {
+        "source": "douban",
+        "identity": null,
+        "album": {
+          "title": "ab",
+          "artist": null,
+          "douban": {
+            "id": "1234",
+            "url": "https://music.douban.com/subject/1234/"
+          }
+        },
+        "listening": {
+          "listenedOn": null,
+          "rating": {
+            "value": 8.5,
+            "original": 8.5,
+            "scale": 10,
+            "source": "douban"
+          },
+          "needsReview": [
+            "listenedOn"
+          ],
+          "alternateRating": null
+        },
+        "rawReview": "8.5"
+      },
+      {
+        "source": "douban",
+        "identity": null,
+        "album": {
+          "title": "\"a\"b",
+          "artist": null,
+          "douban": {
+            "id": "1235",
+            "url": "https://music.douban.com/subject/1235/"
+          }
+        },
+        "listening": {
+          "listenedOn": null,
+          "rating": {
+            "value": 7,
+            "original": 7,
+            "scale": 10,
+            "source": "douban"
+          },
+          "needsReview": [
+            "listenedOn"
+          ],
+          "alternateRating": null
+        },
+        "rawReview": "7"
+      }
+    ],
+    "errors": []
+  },
+  "douban-csv-field-limit": {
+    "items": [],
+    "errors": [
+      {
+        "file": "long.csv",
+        "message": "field larger than field limit (131072)"
+      }
+    ]
+  },
+  "douban-json-bom": {
+    "items": [
+      {
+        "source": "douban",
+        "identity": "entry-a",
+        "album": {
+          "title": "Synthetic Release",
+          "artist": "Mock Artist",
+          "douban": {
+            "id": "123456789",
+            "url": "https://music.douban.com/subject/123456789/"
+          }
+        },
+        "listening": {
+          "listenedOn": "2024-02-29",
+          "rating": {
+            "value": 8.5,
+            "original": 8.5,
+            "scale": 10,
+            "source": "douban"
+          },
+          "needsReview": [],
+          "alternateRating": {
+            "value": 8,
+            "original": 4,
+            "scale": 5,
+            "source": "douban"
+          }
+        },
+        "rawReview": "2024.02.29\r\n 8.5"
+      },
+      {
+        "source": "douban",
+        "identity": "entry-b",
+        "album": {
+          "title": "Synthetic Release",
+          "artist": "Mock Artist",
+          "douban": {
+            "id": "123456789",
+            "url": "https://music.douban.com/subject/123456789/"
+          }
+        },
+        "listening": {
+          "listenedOn": "2025-03-02",
+          "rating": {
+            "value": 7.5,
+            "original": 7.5,
+            "scale": 10,
+            "source": "douban"
+          },
+          "needsReview": [],
+          "alternateRating": null
+        },
+        "rawReview": "2025-03-02\n7.5"
+      },
+      {
+        "source": "douban",
+        "identity": null,
+        "album": {
+          "title": "Another Release",
+          "artist": null,
+          "douban": {
+            "id": "123456788",
+            "url": "https://music.douban.com/subject/123456788/"
+          }
+        },
+        "listening": {
+          "listenedOn": null,
+          "rating": {
+            "value": 9,
+            "original": 9,
+            "scale": 10,
+            "source": "douban"
+          },
+          "needsReview": [
+            "listenedOn"
+          ],
+          "alternateRating": null
+        },
+        "rawReview": "2026.02.30\n9"
+      }
+    ],
+    "errors": []
+  },
+  "rym-no-rating": {
+    "items": [
+      {
+        "source": "rym",
+        "identity": null,
+        "album": {
+          "title": "Synthetic Release",
+          "artist": "Mock Artist",
+          "year": 2020,
+          "releaseDate": "10 May 2020",
+          "releaseType": "Album",
+          "language": null,
+          "rym": {
+            "id": "987654321",
+            "url": "https://rateyourmusic.com/release/album/mock-artist/synthetic-release/"
+          },
+          "durationSeconds": 190,
+          "avgTrackSeconds": 190,
+          "trackCount": 1,
+          "tracks": [
+            {
+              "title": "Track A",
+              "durationSeconds": 190
+            }
+          ]
+        },
+        "community": {
+          "rating": {
+            "value": 7.5,
+            "original": 3.75,
+            "scale": 5,
+            "source": "rym"
+          },
+          "ratingCount": 120,
+          "ranks": null,
+          "genres": null,
+          "descriptors": null
+        },
+        "coverBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lS8AAAAASUVORK5CYII=",
+        "listening": null
+      }
+    ],
+    "errors": []
+  },
+  "rym-rich-personal-opt-in": {
+    "items": [
+      {
+        "source": "rym",
+        "identity": null,
+        "album": {
+          "title": "Head title & details",
+          "artist": "藝人 & Co",
+          "year": 1999,
+          "releaseDate": "May 1999",
+          "releaseType": "Album",
+          "language": "English & 中文",
+          "rym": {
+            "id": "456123",
+            "url": "https://rateyourmusic.com/release/album/fixture-artist/fixture-release/"
+          },
+          "durationSeconds": 100,
+          "avgTrackSeconds": 50,
+          "trackCount": 2,
+          "tracks": [
+            {
+              "title": "Opening & Theme",
+              "durationSeconds": 100
+            },
+            {
+              "title": "Finale",
+              "durationSeconds": 101
+            }
+          ]
+        },
+        "community": {
+          "rating": {
+            "value": 8.25,
+            "original": 4.125,
+            "scale": 5,
+            "source": "rym"
+          },
+          "ratingCount": 1234,
+          "ranks": [
+            {
+              "position": 4,
+              "scope": "year",
+              "year": 1999
+            },
+            {
+              "position": 1234,
+              "scope": "overall",
+              "year": null
+            }
+          ],
+          "genres": [
+            "Art & Rock",
+            "Electronic"
+          ],
+          "descriptors": [
+            "nocturnal",
+            "atmospheric"
+          ]
+        },
+        "coverBase64": null,
+        "listening": {
+          "listenedOn": null,
+          "rating": {
+            "value": 9,
+            "original": 4.5,
+            "scale": 5,
+            "source": "rym"
+          },
+          "needsReview": [
+            "listenedOn"
+          ]
+        }
+      }
+    ],
+    "errors": []
+  },
+  "rym-rich-personal-opt-out": {
+    "items": [
+      {
+        "source": "rym",
+        "identity": null,
+        "album": {
+          "title": "Head title & details",
+          "artist": "藝人 & Co",
+          "year": 1999,
+          "releaseDate": "May 1999",
+          "releaseType": "Album",
+          "language": "English & 中文",
+          "rym": {
+            "id": "456123",
+            "url": "https://rateyourmusic.com/release/album/fixture-artist/fixture-release/"
+          },
+          "durationSeconds": 100,
+          "avgTrackSeconds": 50,
+          "trackCount": 2,
+          "tracks": [
+            {
+              "title": "Opening & Theme",
+              "durationSeconds": 100
+            },
+            {
+              "title": "Finale",
+              "durationSeconds": 101
+            }
+          ]
+        },
+        "community": {
+          "rating": {
+            "value": 8.25,
+            "original": 4.125,
+            "scale": 5,
+            "source": "rym"
+          },
+          "ratingCount": 1234,
+          "ranks": [
+            {
+              "position": 4,
+              "scope": "year",
+              "year": 1999
+            },
+            {
+              "position": 1234,
+              "scope": "overall",
+              "year": null
+            }
+          ],
+          "genres": [
+            "Art & Rock",
+            "Electronic"
+          ],
+          "descriptors": [
+            "nocturnal",
+            "atmospheric"
+          ]
+        },
+        "coverBase64": null,
+        "listening": null
+      }
+    ],
+    "errors": []
+  },
+  "rym-utf8-bom": {
+    "items": [
+      {
+        "source": "rym",
+        "identity": null,
+        "album": {
+          "title": "Synthetic Release",
+          "artist": "Mock Artist",
+          "year": 2020,
+          "releaseDate": "10 May 2020",
+          "releaseType": "Album",
+          "language": null,
+          "rym": {
+            "id": "987654321",
+            "url": "https://rateyourmusic.com/release/album/mock-artist/synthetic-release/"
+          },
+          "durationSeconds": 190,
+          "avgTrackSeconds": 190,
+          "trackCount": 1,
+          "tracks": [
+            {
+              "title": "Track A",
+              "durationSeconds": 190
+            }
+          ]
+        },
+        "community": {
+          "rating": {
+            "value": 7.5,
+            "original": 3.75,
+            "scale": 5,
+            "source": "rym"
+          },
+          "ratingCount": 120,
+          "ranks": null,
+          "genres": null,
+          "descriptors": null
+        },
+        "coverBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lS8AAAAASUVORK5CYII=",
+        "listening": null
+      }
+    ],
+    "errors": []
+  },
+  "rym-bom-before-head-metadata": {
+    "items": [],
+    "errors": [
+      {
+        "file": "rich-bom.html #1",
+        "message": "缺少 RYM 发行 ID 或标题"
+      }
+    ]
+  },
+  "rym-half-star-class": {
+    "items": [
+      {
+        "source": "rym",
+        "identity": null,
+        "album": {
+          "title": "Head title & details",
+          "artist": "藝人 & Co",
+          "year": 1999,
+          "releaseDate": "May 1999",
+          "releaseType": "Album",
+          "language": "English & 中文",
+          "rym": {
+            "id": "456123",
+            "url": "https://rateyourmusic.com/release/album/fixture-artist/fixture-release/"
+          },
+          "durationSeconds": 100,
+          "avgTrackSeconds": 50,
+          "trackCount": 2,
+          "tracks": [
+            {
+              "title": "Opening & Theme",
+              "durationSeconds": 100
+            },
+            {
+              "title": "Finale",
+              "durationSeconds": 101
+            }
+          ]
+        },
+        "community": {
+          "rating": {
+            "value": 8.25,
+            "original": 4.125,
+            "scale": 5,
+            "source": "rym"
+          },
+          "ratingCount": 1234,
+          "ranks": [
+            {
+              "position": 4,
+              "scope": "year",
+              "year": 1999
+            },
+            {
+              "position": 1234,
+              "scope": "overall",
+              "year": null
+            }
+          ],
+          "genres": [
+            "Art & Rock",
+            "Electronic"
+          ],
+          "descriptors": [
+            "nocturnal",
+            "atmospheric"
+          ]
+        },
+        "coverBase64": null,
+        "listening": {
+          "listenedOn": null,
+          "rating": {
+            "value": 7,
+            "original": 3.5,
+            "scale": 5,
+            "source": "rym"
+          },
+          "needsReview": [
+            "listenedOn"
+          ]
+        }
+      }
+    ],
+    "errors": []
+  },
+  "rym-pct-cover": {
+    "items": [
+      {
+        "source": "rym",
+        "identity": null,
+        "album": {
+          "title": "Synthetic Release",
+          "artist": "Mock Artist",
+          "year": 2020,
+          "releaseDate": "10 May 2020",
+          "releaseType": "Album",
+          "language": null,
+          "rym": {
+            "id": "987654321",
+            "url": "https://rateyourmusic.com/release/album/mock-artist/synthetic-release/"
+          },
+          "durationSeconds": 190,
+          "avgTrackSeconds": 190,
+          "trackCount": 1,
+          "tracks": [
+            {
+              "title": "Track A",
+              "durationSeconds": 190
+            }
+          ]
+        },
+        "community": {
+          "rating": {
+            "value": 7.5,
+            "original": 3.75,
+            "scale": 5,
+            "source": "rym"
+          },
+          "ratingCount": 120,
+          "ranks": null,
+          "genres": null,
+          "descriptors": null
+        },
+        "coverBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lS8AAAAASUVORK5CYII=",
+        "listening": null
+      }
+    ],
+    "errors": []
+  },
+  "rym-bad-cover": {
+    "items": [
+      {
+        "source": "rym",
+        "identity": null,
+        "album": {
+          "title": "Synthetic Release",
+          "artist": "Mock Artist",
+          "year": 2020,
+          "releaseDate": "10 May 2020",
+          "releaseType": "Album",
+          "language": null,
+          "rym": {
+            "id": "987654321",
+            "url": "https://rateyourmusic.com/release/album/mock-artist/synthetic-release/"
+          },
+          "durationSeconds": 190,
+          "avgTrackSeconds": 190,
+          "trackCount": 1,
+          "tracks": [
+            {
+              "title": "Track A",
+              "durationSeconds": 190
+            }
+          ]
+        },
+        "community": {
+          "rating": {
+            "value": 7.5,
+            "original": 3.75,
+            "scale": 5,
+            "source": "rym"
+          },
+          "ratingCount": 120,
+          "ranks": null,
+          "genres": null,
+          "descriptors": null
+        },
+        "coverBase64": null,
+        "listening": null
+      }
+    ],
+    "errors": []
+  },
+  "rym-invalid-cover-padding": {
+    "items": [
+      {
+        "source": "rym",
+        "identity": null,
+        "album": {
+          "title": "Synthetic Release",
+          "artist": "Mock Artist",
+          "year": 2020,
+          "releaseDate": "10 May 2020",
+          "releaseType": "Album",
+          "language": null,
+          "rym": {
+            "id": "987654321",
+            "url": "https://rateyourmusic.com/release/album/mock-artist/synthetic-release/"
+          },
+          "durationSeconds": 190,
+          "avgTrackSeconds": 190,
+          "trackCount": 1,
+          "tracks": [
+            {
+              "title": "Track A",
+              "durationSeconds": 190
+            }
+          ]
+        },
+        "community": {
+          "rating": {
+            "value": 7.5,
+            "original": 3.75,
+            "scale": 5,
+            "source": "rym"
+          },
+          "ratingCount": 120,
+          "ranks": null,
+          "genres": null,
+          "descriptors": null
+        },
+        "coverBase64": null,
+        "listening": null
+      }
+    ],
+    "errors": []
+  },
+  "rym-remote-cover": {
+    "items": [
+      {
+        "source": "rym",
+        "identity": null,
+        "album": {
+          "title": "Synthetic Release",
+          "artist": "Mock Artist",
+          "year": 2020,
+          "releaseDate": "10 May 2020",
+          "releaseType": "Album",
+          "language": null,
+          "rym": {
+            "id": "987654321",
+            "url": "https://rateyourmusic.com/release/album/mock-artist/synthetic-release/"
+          },
+          "durationSeconds": 190,
+          "avgTrackSeconds": 190,
+          "trackCount": 1,
+          "tracks": [
+            {
+              "title": "Track A",
+              "durationSeconds": 190
+            }
+          ]
+        },
+        "community": {
+          "rating": {
+            "value": 7.5,
+            "original": 3.75,
+            "scale": 5,
+            "source": "rym"
+          },
+          "ratingCount": 120,
+          "ranks": null,
+          "genres": null,
+          "descriptors": null
+        },
+        "coverBase64": null,
+        "listening": null
+      }
+    ],
+    "errors": []
+  },
+  "rym-not-found": {
+    "items": [],
+    "errors": [
+      {
+        "file": "missing.html",
+        "message": "not_found: page not found"
+      }
+    ]
+  },
+  "rym-challenge": {
+    "items": [],
+    "errors": [
+      {
+        "file": "challenge.html",
+        "message": "blocked: challenge page"
+      }
+    ]
+  },
+  "rym-missing-container": {
+    "items": [],
+    "errors": [
+      {
+        "file": "broken.html",
+        "message": "schema: missing release container"
+      }
+    ]
+  },
+  "rym-missing-id": {
+    "items": [],
+    "errors": [
+      {
+        "file": "no-id.html",
+        "message": "找不到 RYM release/album ID；请确认保存的是专辑发行页，而非榜单页"
+      }
+    ]
+  },
+  "rym-invalid-score": {
+    "items": [],
+    "errors": [
+      {
+        "file": "bad-score.html #1",
+        "message": "社群评分或尺度无效"
+      }
+    ]
+  },
+  "rym-wrong-canonical": {
+    "items": [],
+    "errors": [
+      {
+        "file": "bad-canonical.html",
+        "message": "Unsupported RYM release URL: https://example.test/release/album/a/b/"
+      }
+    ]
+  },
+  "rym-missing-optional-fields": {
+    "items": [
+      {
+        "source": "rym",
+        "identity": null,
+        "album": {
+          "title": "Only title",
+          "artist": null,
+          "year": null,
+          "releaseDate": null,
+          "releaseType": null,
+          "language": null,
+          "rym": {
+            "id": "1234",
+            "url": null
+          },
+          "durationSeconds": null,
+          "avgTrackSeconds": null,
+          "trackCount": null,
+          "tracks": []
+        },
+        "community": {
+          "rating": null,
+          "ratingCount": null,
+          "ranks": null,
+          "genres": null,
+          "descriptors": null
+        },
+        "coverBase64": null,
+        "listening": null
+      }
+    ],
+    "errors": []
+  }
+}

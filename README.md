@@ -15,14 +15,7 @@ npm run admin
 
 浏览器访问 <http://localhost:3000/> 打开管理页面。另开一个终端运行 `npm run dev`，访问 <http://localhost:3001/>。当前配置的部署前缀为 `/music`，开发入口会跳转到 <http://localhost:3001/music/music/>。管理页面也可以启动网页预览。Windows 可双击 `start-admin.cmd` 或 `start-web.cmd`。使用 `npm run build` 产生 `web/out/`，再运行 `npm run start` 可预览静态产物。
 
-HTML、CSV 和 RYM SingleFile 导入需要 Python 3.11+ 与仓库锁定的依赖。豆瓣 JSON 导入、网页和管理员浏览无需 Python。
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-macOS、Linux 使用 `.venv/bin/python -m pip install -r requirements.txt`。工具优先使用 `.venv`，也可在 `.env` 中配置 `MUSIC_PYTHON` 指向所需的解释器。Windows PowerShell 若禁止 `npm.ps1`，可使用 `npm.cmd`。
+豆瓣 HTML／CSV／JSON 和 RYM SingleFile 匯入與網站、管理端共用 Node.js 環境。Windows PowerShell 若禁止 `npm.ps1`，可使用 `npm.cmd`。舊環境的整理方式見[維護文件](docs/maintenance.md#匯入執行環境)。
 
 ## 日常使用
 
