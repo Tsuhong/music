@@ -5,6 +5,7 @@ import { root } from '../config.mjs';
 import { emptyEditorialPath } from '../../shared/utils/editorial.mjs';
 import { semanticSnapshot, snapshotPath } from './semantic-graph.mjs';
 import { atomicWrite } from '../storage/database.mjs';
+import { normalizeExportSegments } from './export-segments.mjs';
 
 if (process.argv.includes('--finish-export')) {
   const output = realpathSync(join(root, 'web', 'out'));
@@ -17,6 +18,7 @@ if (process.argv.includes('--finish-export')) {
     if (target !== placeholder || !target.startsWith(output + sep)) throw new Error('静态输出路径无效');
     rmSync(target, { recursive: true, force: true });
   }
+  normalizeExportSegments(output);
 } else {
   console.log('公开数据已生成', await generatePublic());
   if (process.argv.includes('--save-semantic-layout')) {
