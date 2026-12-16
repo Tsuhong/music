@@ -72,6 +72,10 @@ export function createGit(workspace = root, settings = config, database = storag
     return rev('FETCH_HEAD');
   }
 
+  function pendingCommits(head, upstream, remoteStatus) {
+    return remoteStatus?.ahead ? git(['log', '--oneline', upstream + '..' + head]).trim().split(/\r?\n/) : [];
+  }
+
   return {
     status() {
       const current = state();
@@ -79,26 +83,44 @@ export function createGit(workspace = root, settings = config, database = storag
         const { name, repository } = remote();
         const upstream = rev('refs/remotes/' + name + '/main');
         const remoteStatus = compare(current.head, upstream);
-        const pendingCommits = remoteStatus?.ahead ? git(['log', '--oneline', upstream + '..HEAD']).trim().split(/\r?\n/) : [];
-        return { ...current, repository, remote: remoteStatus, pendingCommits };
+        return { ...current, repository, remote: remoteStatus, pendingCommits: pendingCommits(current.head, upstream, remoteStatus) };
       } catch (error) {
         return { ...current, configuration: error.message };
       }
     },
-    sync() {
+    diff() {
+      const { candidate } = state();
+      const paths = candidate.map(entry => entry.path);
+      const changes = paths.length ? git(['diff', '--no-ext-diff', '--no-textconv', '--no-color', 'HEAD', '--', ...paths]) : '';
+      const added = candidate.filter(({ status, path }) => status === '??' && dataPaths.has(path))
+        .map(({ path }) => ({ path, content: readFileSync(join(workspace, path), 'utf8') }));
+      return { candidate, changes, added };
+    },
+    publicationPreview() {
       const current = state();
       requireMain(current);
-      const { name } = remote();
+      const { name, repository } = remote();
       const upstream = fetchMain(name);
       const difference = compare(current.head, upstream);
-      if (!difference) throw new Error('远程 main 不存在');
-      if (!difference.behind) return { ...difference, message: difference.ahead ? '本地有待推送提交' : '已同步' };
-      if (difference.ahead) throw new Error('本地和远程已有不同提交，双方内容已保留');
-      if (current.entries.length) throw new Error('远程有新提交，本地存在未保存到 Git 的修改。已保留本地修改。');
-      git(['merge', '--ff-only', upstream]);
-      return { ahead: 0, behind: 0, message: '已快进同步' };
+      if (!difference || difference.behind) throw new Error('遠端 main 有新提交或尚未初始化，請先同步');
+      return { ...current, repository, upstream, remote: difference, pendingCommits: pendingCommits(current.head, upstream, difference) };
     },
-    publish(revision) {
+    sync() {
+      return database.withSnapshot(() => {
+        const current = state();
+        requireMain(current);
+        const { name } = remote();
+        const upstream = fetchMain(name);
+        const difference = compare(current.head, upstream);
+        if (!difference) throw new Error('远程 main 不存在');
+        if (!difference.behind) return { ...difference, message: difference.ahead ? '本地有待推送提交' : '已同步' };
+        if (difference.ahead) throw new Error('本地和远程已有不同提交，双方内容已保留');
+        if (current.entries.length) throw new Error('远程有新提交，本地存在未保存到 Git 的修改。已保留本地修改。');
+        git(['merge', '--ff-only', upstream]);
+        return { ahead: 0, behind: 0, message: '已快进同步' };
+      });
+    },
+    publish(revision, reviewedUpstream) {
       return database.withSnapshot(snapshot => {
         const current = state();
         requireMain(current);
@@ -108,6 +130,7 @@ export function createGit(workspace = root, settings = config, database = storag
         }
         const { name, repository } = remote();
         const upstream = fetchMain(name);
+        if (reviewedUpstream !== undefined && upstream !== reviewedUpstream) throw new Error('遠端 main 已變更，請重新核對發布內容');
         const difference = compare(current.head, upstream);
         if (!difference || difference.behind) throw new Error('远程 main 有新提交或尚未初始化，发布已停止');
         for (const commit of names(['log', '-z', '--format=%H', upstream + '..HEAD'])) {

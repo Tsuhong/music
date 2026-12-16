@@ -1,4 +1,4 @@
-import { ancestor, attribute, classes, elements, firstElement, hasClass, htmlDocument, labelText } from '../html.mjs';
+import { ancestor, attribute, classes, elements, firstElement, hasClass, htmlDocument, labelText, savedPageUrl } from '../html.mjs';
 import { embeddedCover } from './embedded-cover.mjs';
 
 const rymOrigin = 'https://rateyourmusic.com';
@@ -73,13 +73,13 @@ function releaseId(release, html) {
     /(?:rate|catalog|release)[^\n]{0,120}?data-id=["'](\d+)/i.exec(html)?.[1] ?? null;
 }
 
-function canonicalUrl(page, property) {
+function canonicalUrl(page, property, savedUrl) {
   // Preserve the saved page URL when the release has no separate album-level URL.
   const declared = firstElement(page, node => node.tagName === 'link' &&
     attribute(node, 'href') && attribute(node, 'rel')?.toLowerCase().includes('canonical'));
   const social = Array.from(elements(page, node => node.tagName === 'meta' && attribute(node, 'content') &&
     (attribute(node, 'property') || attribute(node, 'name'))?.toLowerCase() === 'og:url')).at(-1);
-  const saved = attribute(declared, 'href') || attribute(social, 'content') || rymOrigin + '/';
+  const saved = attribute(declared, 'href') || attribute(social, 'content') || savedUrl || rymOrigin + '/';
   const canonicalLink = firstElement(page, node => node.tagName === 'link' &&
     attribute(node, 'rel')?.split(/\s+/).includes('canonical'));
   const socialLink = firstElement(page, node => node.tagName === 'meta' && attribute(node, 'property') === 'og:url');
@@ -125,15 +125,6 @@ function pageNumber(raw, integer = false) {
   return Number.isFinite(parsed) && parsed >= 0 && (!integer || Number.isInteger(parsed)) ? parsed : null;
 }
 
-function halfStars(page, id) {
-  const byId = value => firstElement(page, node => attribute(node, 'id')?.toLowerCase() === value);
-  const numeric = /^([0-5](?:\.5)?)$/.exec(labelText(byId(`rating_num_l_${id}`)));
-  if (numeric) return Number(numeric[1]) * 2;
-  const star = /\bstar-(\d{1,2})m?\b/i.exec(attribute(byId(`rating_stars_l_${id}`), 'class') ?? '');
-  const count = Number(star?.[1]);
-  return count >= 1 && count <= 10 ? count : null;
-}
-
 function averageDuration(seconds, count) {
   if (!seconds || !count) return null;
   const average = seconds / count;
@@ -142,7 +133,7 @@ function averageDuration(seconds, count) {
   return average - whole === 0.5 ? whole + whole % 2 : Math.round(average);
 }
 
-export function parseSingleFile(content) {
+export function parseSingleFile(content, diagnostic) {
   const page = htmlDocument(content);
   const head = firstElement(page, node => node.tagName === 'head');
   if (challengeTitle.test(labelText(firstElement(page, node => node.tagName === 'title'))) ||
@@ -156,7 +147,7 @@ export function parseSingleFile(content) {
     throw new Error('schema: missing release container');
   }
   const property = name => albumProperty(head, release, name);
-  const url = canonicalUrl(page, property);
+  const url = canonicalUrl(page, property, savedPageUrl(content));
   const id = releaseId(release, content);
   if (!id) throw new Error('找不到 RYM release/album ID；请确认保存的是专辑发行页，而非榜单页');
   const rows = releaseRows(page);
@@ -187,6 +178,6 @@ export function parseSingleFile(content) {
     descriptors: labelText(firstElement(page, node => hasClass(node, 'release_pri_descriptors')))
       .split(',').map(tag => tag.trim()).filter(Boolean),
     ranks, durationSeconds: seconds, avgTrackSeconds: averageDuration(seconds, count), trackCount: count,
-    tracks: tracks.filter(track => track.title), userRating: halfStars(page, id), coverBase64: embeddedCover(page)
+    tracks: tracks.filter(track => track.title), coverBase64: embeddedCover(page, diagnostic)
   };
 }

@@ -152,7 +152,7 @@ test('风格分析覆盖并列、探索、窗口变化、持续转向与统计�
 test('人工标注、自动覆盖和隐藏随重算保留，旧库可读取', () => {
   const events = listeningEvents([records('album', ['Test'], ['2024-03-01'])]);
   const [discovery] = analyzeStyleMoments(events);
-  const row = { ...defaults('pop/style-moments'), id: 'edit', targetId: discovery.id, hidden: true, locks: [], fieldSources: {} };
+  const row = { ...defaults('pop/style-moments'), id: 'edit', targetId: discovery.id, hidden: true };
   const db = Object.fromEntries(Object.keys(catalog).filter(kind => kind !== 'pop/style-moments').map(kind => [kind, []]));
   assert.deepEqual(validateDatabase(db), []);
   db['pop/style-moments'] = [row];

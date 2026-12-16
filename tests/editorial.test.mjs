@@ -10,9 +10,72 @@ import { root } from '../tools/config.mjs';
 import { createStorage, digest, kinds, uid } from '../tools/storage/database.mjs';
 import { createEditorial } from '../tools/importers/editorial.mjs';
 import { generatePublic } from '../tools/build/public-data.mjs';
+import { cliWorkspace } from './fixtures/cli-workspace.mjs';
+
+test('從終端建立古典引用、隱藏風格標註，以及編輯與公開評論和季度推介', async t => {
+  const { workspace, put, run, node, database } = await cliWorkspace(t);
+  const save = (table, fields) => {
+    const path = put('local/record.json', JSON.stringify(fields));
+    const result = node('tools/cli/music.mjs', 'save', table, path);
+    assert.equal(result.status, 0, result.stderr);
+    return JSON.parse(result.stdout).result.id;
+  };
+  const composer = save('classical/composers', { name: '示範 作曲家' });
+  const work = save('classical/works', { title: '示範 作品', composerId: composer });
+  const recording = save('classical/recordings', { title: '示範 錄音', workIds: [work] });
+  const release = save('classical/releases', { title: '示範 唱片', recordingIds: [recording] });
+  const listened = save('classical/listening', { target: { kind: 'releases', id: release }, listenedOn: '2026-01-02' });
+  assert.equal((await run(['find', '示範 作品', '--table', 'classical/works'])).objects[0][0].id, work);
+  save('classical/listening', { id: listened, rating: { value: 8, original: 8, scale: 10, source: 'manual' } });
+  assert.equal(database.read()['classical/listening'][0].rating.value, 8);
+
+  const moment = save('pop/style-moments', { targetId: 'dominant-synthetic-target', hidden: true, note: '本機註記' });
+  assert.equal(database.read()['pop/style-moments'][0].id, moment);
+
+  const markdown = put('local/評論 範例.md', '---\ntitle: 音樂評論\nslug: cli-essay\n---\n# 聆聽\n\n![題圖](image.png)\n');
+  await run(['editorial', 'import', markdown]);
+  const review = (await run(['editorial', 'list'])).objects[0].drafts[0].key;
+  const png = await sharp({ create: { width: 2, height: 2, channels: 3, background: '#c8aabb' } }).png().toBuffer();
+  const image = put('local/題圖 檔.png', png);
+  await run(['editorial', 'image', review, image, '--source', 'image.png']);
+  await run(['editorial', 'image', review, image, '--cover']);
+  const related = await run(['editorial', 'relate', review, 'classical/works', work, '--role', 'primary']);
+  const editFile = related.output[0].split('｜').at(-1);
+  const body = JSON.parse(readFileSync(editFile, 'utf8'));
+  body.row.subtitle = '本機草稿';
+  writeFileSync(editFile, JSON.stringify(body));
+  await run(['editorial', 'save', editFile]);
+  await assert.rejects(run(['editorial', 'save', editFile]), /草稿已变更/);
+  const preview = await run(['editorial', 'preview', review]);
+  const html = readFileSync(preview.output[0].slice('在瀏覽器開啟本機預覽 '.length), 'utf8');
+  assert.match(html, /本機草稿/);
+  assert.match(html, /\.\/covers\/editorial\//);
+  assert.equal(database.read()['editorial/reviews'].length, 0);
+  const published = (await run(['editorial', 'publish', review, '--confirm'])).objects[0].id;
+
+  await run(['editorial', 'open', 'quarter']);
+  const quarter = (await run(['editorial', 'list'])).objects[0].drafts.find(row => row.type === 'quarter').key;
+  await run(['editorial', 'select', quarter, 'albums', 'classical/releases', release]);
+  const track = await run(['editorial', 'track', quarter, '示範 單曲', '示範 藝人']);
+  const quarterFile = track.output[0].split('｜').at(-1);
+  const quarterDraft = JSON.parse(readFileSync(quarterFile, 'utf8'));
+  quarterDraft.selections.forEach(row => { row.recommendationMarkdown = '試聽心得'; });
+  quarterDraft.selections[0].reviewId = published;
+  writeFileSync(quarterFile, JSON.stringify(quarterDraft));
+  await run(['editorial', 'save', quarterFile]);
+  await run(['editorial', 'publish', quarter, '--confirm']);
+  const db = database.read();
+  assert.equal(db['editorial/selections'].length, 2);
+  assert.equal(db['pop/tracks'].length, 1);
+  assert.equal(db['editorial/reviews'][0].relatedMusic[0].id, work);
+  assert.ok(existsSync(join(workspace, 'data', db['editorial/reviews'][0].cover)));
+  await assert.rejects(run(['editorial', 'delete', 'review', published, '--confirm']), /解除关联/);
+  await run(['editorial', 'delete', 'review', published, '--confirm', '--detach']);
+  assert.equal(database.read()['editorial/reviews'].length, 0);
+});
 
 const base64 = value => Buffer.from(value).toString('base64');
-const row = (kind, id, fields) => ({ ...defaults(kind), id, ...fields, locks: [], fieldSources: {} });
+const row = (kind, id, fields) => ({ ...defaults(kind), id, ...fields });
 
 test('自定义季节边界按上海日期计算，跨年和闰日按起始年归档', () => {
   const edges = {

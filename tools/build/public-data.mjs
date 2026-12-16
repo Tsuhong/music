@@ -20,7 +20,7 @@ const noVisual = {
   colorfulness: 0, symmetry: 0, darkRatio: 0, lightRatio: 0, chromaticHue: 49, hueDiversity: 0
 };
 const forRecord = ({ id, listenedOn, rating, publicComment, comment, fieldSources }) => ({
-  id, listenedOn, rating: rating?.value ?? null, manualRating: fieldSources.rating === 'manual',
+  id, listenedOn, rating: rating?.value ?? null, manualRating: rating?.source === 'manual' || fieldSources?.rating === 'manual',
   comment: publicComment ? traditionalChinese(comment) : null
 });
 const output = (dir, file, value) => atomicWrite(join(dir, 'data', file), JSON.stringify(value) + '\n');

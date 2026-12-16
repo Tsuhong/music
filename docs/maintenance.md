@@ -1,45 +1,86 @@
-# 维护和故障恢复
+# 維護與故障復原
 
-## 架构与迁移
+`tools/cli/shortcut.mjs` 分派短命令。日常流程與 `npm run music -- …` 共用 `tools/` 的儲存、匯入、校驗及 Git 邏輯。`web/` 是靜態 Next.js 網站。GitHub Pages 於 main 推送或手動觸發後構建並部署 `web/out/`。
 
-`music` 是根套件。`web/`（`music-web`）是靜態 Next.js 網站，`admin/`（`music-admin`）是綁定 127.0.0.1 的本機應用程式。GUI 和 CLI 使用同一个 `tools/` 存储、匹配和更新入口。`shared/schemas/music.mjs` 校验类型、唯一标识及引用。CI 执行校验、检查、测试和构建。定时任务在同一工作流更新后直接从指定提交构建，Pages 从 `web/out/` 部署。
+## 預覽與驗收
 
-原始 `data/enriched.json`、`web/public/data/albums.json` 和两处封面的字节备份位于 `local/archive/original-871df1a/`，含原路径与 SHA-256 的 `manifest.json`。相同字节仅保存一份。已有 Git 历史也包含原始文件。原 `web/public/relation-walk/` 的可编辑文件已移至 `web/relation-walk/`，3D bundle 由 esbuild 重建。
-
-首次提交迁移前，需让 Git 取消跟踪旧的生成目录。构建会在原公开路径重建部分文件，所以仅修改 `.gitignore` 无法取消这些已跟踪文件。审查初始工作区后，可在仓库根目录用下列命令将这些目录从索引移除并保留本地生成文件：
+在 PowerShell 啟動公開網站，在第二個終端重新產生公開資料。完成後重新整理瀏覽器。
 
 ```powershell
-git rm -r --cached --ignore-unmatch -- web/public/data web/public/covers web/public/relation-walk
-git status --short
+.\m.cmd d
+# 在另一個 PowerShell
+.\m.cmd refresh
 ```
 
-然后审核迁移和旧资产删除并提交。保留归档在 `local/` 或个人备份设备，不要添加到公开仓库。有权使用的图片可以在管理页按新 ID 单独上传。
+在 Git Bash、Linux 或 macOS 可用下列命令預覽靜態版本。
 
-## 备份和恢复
+```bash
+./m b
+npm run start
+```
 
-- 数据读写用单进程锁协调。写入先校验所有表，备份旧快照，再通过同目录临时文件替换 JSON。中途退出留下的事务记录可回滚到写入前。覆盖或移除封面也会备份单文件。
-- 查看 `local/backups/`，用 `npm run music -- restore 备份文件名.json --confirm` 重载快照。先停止其他写入；恢复的 JSON 仍需校验，若同时手工备份了封面，应按内部 ID 恢复相应文件并验证。
-- 老数据、事务日志和备份缺少新表时，以空表处理。编辑资产随确认公开进入正式封面目录。失去引用的生成 WebP 归入 `local/backups/editorial-assets/`，旧快照恢复时可按哈希重新取回。把该目录和 JSON 备份一起保留。
-- 如果异常退出留下锁，关闭相关进程后运行 `npm run music -- recover`。工具会检查登记的进程是否仍存活。若进程号已重用或空锁文件来自初始化中断，先确认所有管理、CLI 与构建进程都已停止，再手动移除 `local/database.lock` 并运行恢复。保留事务和备份文件。
-- Git 仅快进同步。远程和本地已分叉时，先保留本地变更和备份，在独立分支解决冲突并校验数据，之后再恢复发布。推送失败时通常会留下已创建的本地数据提交，可核对状态后重新发布。
-- 管理服务关闭会尝试停止由它启动的网页预览。若端口已占用，检查已有服务。通过根目录 `npm run dev` 手动运行时，保存数据后可从管理页重新生成静态 JSON。
+`m refresh` 使用構建中的 `node tools/build/build.mjs`，產生 `web/public/data/`、封面及關係漫遊資源。CI 使用既有 npm 腳本。
 
-## 样式和功能
+```bash
+npm ci
+npm run validate
+npm run lint
+npm test
+npm run build
+```
 
-全局基础样式与新页面布局在 `web/styles/`。現代音樂的 CSS 位於 `web/components/pop/`，关系漫游样式在 `web/relation-walk/`，古典列表目前共享 `web/styles/music.css`。修改视觉样式后分别查看移动和桌面宽度。管理界面的布局和样式位于 `admin/ui/`。数据来源和公共字段由 `tools/` 与共享模式管理，年度报告和古典浏览统计由网站模块处理。
+支援 Node.js 22.13 以上版本。豆瓣 HTML 和 RYM SingleFile 使用 `parse5`，豆瓣 CSV 使用 `csv-parse`。`sharp` 驗證與轉換封面和評論圖片。Markdown 使用 `markdown-it`、腳注外掛和 `js-yaml` 處理 YAML front matter。回歸測試使用合成資料和本機 Git 遠端。
 
-現代音樂入口 `music-collection.tsx` 處理資料載入、全域篩選及視圖切換。`album-grid.tsx` 提供各視圖的專輯排序與陳列，`collection-charts.tsx` 處理時長、評分及封面圖表，`theme-baskets.tsx` 管理主題籃子。專輯詳情及其樣式由收藏頁與年度報告共用。收藏頁依序載入基礎、控制項、視圖及主題樣式，維護時應保留此覆蓋順序。
+## 評論與季度推介
 
-音乐评论和季度推介由 `tools/importers/editorial.mjs` 管理草稿与公开事务，由 `tools/build/editorial-data.mjs` 派生公开数据。草稿、草稿图片和备份都在 Git 忽略的 `local/` 下。正式内容位于 `data/editorial/` 和 `data/pop/tracks.json`，内容图片在 `data/covers/editorial/`。Git 发布核对覆盖这些正式路径。删除评论时，管理页可同时解除季度推介的显式引用。删除季度只删除期刊和推介，音乐库仍保留单曲与唱片。重新构建会清理过期的公开 JSON 和封面。
+在 PowerShell 匯入評論後，用清單尋找草稿 ID。將下列 `DRAFT_ID`、`ALBUM_ID` 換成實際值。
 
-现有导入验证基于脱敏测试资料。真实豆瓣授权导出、RYM 社群自动源与 GitHub 认证需要各自的配置。没有可用授权源时仍可离线导入。社群源失败时会保留正式数据，Pages 工作流继续使用最近的数据构建。
+```powershell
+.\m.cmd editorial import "local/音樂 評論.md"
+.\m.cmd editorial list
+.\m.cmd f "專輯 名稱"
+.\m.cmd editorial relate DRAFT_ID pop/albums ALBUM_ID --role primary
+.\m.cmd editorial image DRAFT_ID "local/題圖.png" --cover
+.\m.cmd editorial image DRAFT_ID "local/內文 圖.png" --source "images/cover.png"
+.\m.cmd editorial preview DRAFT_ID
+.\m.cmd editorial publish DRAFT_ID
+```
 
-## 匯入執行環境
+`--source` 須符合 Markdown 內解析出的圖片路徑，例如 `![唱片](images/cover.png)`。單獨執行 `editorial image` 會儲存圖片並回傳 `/covers/editorial/<sha256>.webp`，可以填入題圖 `cover` 或 Markdown 圖片連結。題圖圖注寫在 `coverCaption`。`editorial preview` 產生本機 HTML，核對終端顯示的遺漏圖片及瀏覽器中的正文後確認公開。
 
-在 Node.js 22.13 或更新版本執行 `npm ci`。豆瓣 HTML 和 RYM SingleFile 由 HTML5 解析器 `parse5` 讀取，豆瓣 CSV 由 `csv-parse` 讀取，豆瓣 JSON 由 Node.js 直接讀取。CLI、管理端和社群更新共用同一套輸入驗證及正規化，匯入仍須預覽、核對匹配及確認寫入。RYM 內嵌封面在預覽時檢查格式，正式保存時由既有封面處理程序驗證尺寸、轉為 WebP 並保留備份。
+季度推介的 Git Bash 範例
 
-從舊版本升級時，可移除本機 `.env` 裡的 `MUSIC_PYTHON` 設定。舊 `.venv` 和解析快取已退出執行路徑。確認相關程序已停止，且目錄只含可重建的環境或快取後，可自行移除。
+```bash
+./m editorial open quarter
+./m editorial select DRAFT_ID albums pop/albums ALBUM_ID
+./m editorial select DRAFT_ID tracks pop/tracks EXISTING_TRACK_ID
+./m editorial track DRAFT_ID "新單曲 標題" "藝人 名稱" --album ALBUM_ID
+./m editorial export DRAFT_ID
+# 編輯輸出路徑中的 JSON，補上推薦文字及排列順序
+./m editorial save "local/drafts/editorial/輸出的草稿檔.edit.json"
+./m editorial preview DRAFT_ID
+./m editorial publish DRAFT_ID
+```
 
-## 來源與授權
+- 依 `selections` 陣列順序排列各區塊。每條填寫 `recommendationMarkdown`，可用 `reviewId` 關聯公開評論。`editorial track` 會同時建立一筆草稿單曲和推介，單曲的時長、年份及連結可在 `tracks` 內補齊。已存在的古典唱片以 `classical/releases` 加入專輯區塊。
+- 季度題圖可設定在選條或草稿單曲上。使用 `editorial image DRAFT_ID FILE --selection SELECTION_ID --cover` 或 `--track TRACK_ID --cover`。可用 `--selection SELECTION_ID --source 路徑` 替換推薦正文的圖片。
+- 使用 `editorial open-key DRAFT_ID` 重開本機草稿，或以 `editorial open review PUBLIC_ID`／`editorial open quarter YYYY-season` 編輯公開版本。`editorial save` 會檢查版本，草稿已變更時，重新匯出再合併手上的修改。
+- 用 `editorial delete-draft DRAFT_ID` 刪除本機草稿。用 `editorial delete review PUBLIC_ID` 或 `editorial delete quarter YYYY-season` 確認刪除正式內容。如季度推介仍引用評論，可加 `--detach` 同時解除引用。刪除季度會移除該期選條，已入庫的單曲及唱片仍可用於其他季度。
 
-部分視覺元件源自 RYMVisualizer 的 CHROMA 圖譜。原 RYM 發行頁解析器源自 RYMCrawler（`f8d6412`），遷移以其輸入與輸出契約和合成樣本為基準。關係漫遊的建置產物保留第三方程式庫的授權註解。
+評論和季度推介由 `tools/importers/editorial.mjs` 管理草稿、圖片、版本檢查和公開事務。正式資料在 `data/editorial/` 和 `data/pop/tracks.json`，圖片在 `data/covers/editorial/`。`tools/build/editorial-data.mjs` 產生公開資料及關聯索引。編輯檔、預覽和草稿圖在 Git 忽略的 `local/drafts/editorial/`。
+
+## 備份與復原
+
+- 原始 `data/enriched.json`、`web/public/data/albums.json` 及兩處封面的字節備份位於 `local/archive/original-871df1a/`。其中的 `manifest.json` 記錄原路徑與 SHA-256。
+- `local/backups/` 保存寫入前的 JSON 快照。使用 `npm run music -- restore 備份檔名.json --confirm` 還原，並以 `m check` 檢查。封面覆寫和移除有各自的 `local/backups/covers/` 備份。失去引用的評論圖片由 `local/backups/editorial-assets/` 保存，可按哈希取回。
+- 資料更新先校驗各表，寫入舊快照與事務日誌，再更換正式 JSON。發生中斷時，工具可依日誌回到寫入前。異常退出後先關閉相關程序，再執行 `npm run music -- recover`。若鎖內的 PID 已重用或鎖檔是空的，確認所有寫入及構建程序都已停止，才手動移除 `local/database.lock` 並執行復原。
+- 匯入已寫入資料但封面失敗時，該頁面仍待處理。修正後重跑 `m i r` 即可補圖，或加 `--no-cover` 略過。完整處理的頁面以內容雜湊記在 `local/singlefile-imported/`。備份、原檔及短評皆保存在 `local/`。
+- Git 同步僅快進。分支分叉時先在獨立分支解決衝突，校驗後再發布。推送失敗可能已建立本機資料提交，以 `m st` 核對後重跑 `m p`。
+
+若舊遷移仍把生成資源留在 Git 索引，先檢視 Git 狀態，再透過 `git rm -r --cached --ignore-unmatch -- web/public/data web/public/covers web/public/relation-walk` 取消追蹤並保留本機生成檔。審查後提交移除項目。
+
+## 樣式與來源授權
+
+全站樣式在 `web/styles/`。現代音樂頁由 `music-collection.tsx` 處理載入及視圖切換，並依次載入基礎、控制項、視圖和主題樣式。現代音樂 CSS 在 `web/components/pop/`，古典列表共享 `web/styles/music.css`，關係漫遊樣式和可編輯檔案在 `web/relation-walk/`。3D bundle 由 esbuild 重建。樣式調整後分別檢查流動裝置和桌面寬度。
+
+部分視覺元件源自 RYMVisualizer 的 CHROMA 圖譜。原 RYM 發行頁解析器源自 RYMCrawler（`f8d6412`），保留原解析契約及合成樣本。關係漫遊的構建產物保留第三方程式庫的授權註解。

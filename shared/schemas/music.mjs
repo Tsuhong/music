@@ -63,7 +63,7 @@ const externalLink = value => {
 };
 export const legacyOptionalTables = ['pop/style-moments', ...editorialTables];
 const listening = {
-  listenedOn: nullable(isoDate), rating: nullable(score), alternateRating: nullable(score),
+  listenedOn: nullable(isoDate), rating: nullable(score),
   comment: nullable(text), publicComment: value => typeof value === 'boolean', source: some(...sources),
   sourceKey: nullable(id), needsReview: list(text)
 };
@@ -80,7 +80,7 @@ export const catalog = {
     key, [check, ({ publicComment: false, source: 'manual', needsReview: [] })[key] ?? null]
   ])), { albumId: [id, ''] }),
   'pop/community': {
-    albumId: [id, ''], source: [some(...sources), 'manual'], rating: [nullable(score), null],
+    albumId: [id, ''], source: [some('rym'), 'rym'], rating: [nullable(score), null],
     ratingCount: [nullable(integer), null], ranks: [list(rank), []], genres: [list(text), []],
     descriptors: [list(text), []], updatedAt: [nullable(timestamp), null]
   },
@@ -148,9 +148,10 @@ export function validateDatabase(db) {
       tables[kind] = new Map();
       continue;
     }
-    const fieldName = key => Object.hasOwn(fields, key);
     const check = shape({ id: editorialTables.includes(kind) && kind !== 'editorial/quarters' ? uuid : id,
-      locks: list(fieldName), fieldSources: dictionary(fieldName, some(...sources)),
+      ...(kind.endsWith('/listening') ? {
+        fieldSources: value => value === undefined || dictionary(some('listenedOn', 'rating'), some('manual'))(value)
+      } : {}),
       ...Object.fromEntries(Object.entries(fields).map(([key, [checkField]]) => [key, checkField])) });
     const valid = records.filter((row, index) => {
       if (!check(row)) {
@@ -158,14 +159,15 @@ export function validateDatabase(db) {
         errors.push(kind + ' [' + (row?.id ?? index) + '] 字段无效' + (bad.length ? ' (' + bad.join(', ') + ')' : ''));
         return false;
       }
-      unique(row.locks, kind + ' ' + row.id + ' 重复锁定字段');
-      if (row.locks.some(key => row.fieldSources[key] !== 'manual')) errors.push(kind + ' ' + row.id + ' 锁定字段缺少人工来源');
       return true;
     });
     tables[kind] = new Map(valid.map(row => [row.id, row]));
     unique(valid.map(row => row.id), kind + ' 存在重复内部 ID');
   }
   const rows = kind => [...tables[kind].values()];
+  const localComments = db['local/listening-comments'] ?? [];
+  if (!list(shape({ id, comment: text }))(localComments)) errors.push('本機聆聽短評格式無效');
+  else unique(localComments.map(row => row.id), '本機聆聽短評存在重複 ID');
   const ref = (kind, key, owner) => {
     if (!tables[kind]?.has(key)) errors.push(owner + ' 引用不存在的 ' + kind + ' ' + key);
   };
@@ -199,7 +201,7 @@ export function validateDatabase(db) {
   for (const row of rows('pop/listening')) ref('pop/albums', row.albumId, row.id);
   for (const row of rows('pop/community')) {
     ref('pop/albums', row.albumId, row.id);
-    if (row.rating && row.rating.source !== row.source && row.rating.source !== 'manual') errors.push(row.id + ' 社群评分来源与记录不一致');
+    if (row.rating && row.rating.source !== row.source) errors.push(row.id + ' 社群评分来源与记录不一致');
   }
   unique(rows('pop/community').map(row => row.albumId + ':' + row.source), '存在重复专辑社群来源');
   const moments = rows('pop/style-moments');

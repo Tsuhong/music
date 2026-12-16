@@ -44,15 +44,14 @@ export function doubanRecord(raw) {
   if (!title || !doubanId) throw new Error('缺少豆瓣条目 ID 或标题');
   const review = clean(raw.review ?? raw.comment)?.slice(0, 8000) ?? null;
   const parsed = parseShortReview(review);
-  const stars = numberValue(raw.stars);
   return {
     source: 'douban',
     identity: clean(String(raw.reviewId ?? '')) ?? null,
     album: {
-      title, artist: clean(raw.artist),
+      title, artist: clean(raw.artist), ...(raw.year ? { year: raw.year } : {}),
+      ...(raw.tracks?.length ? { tracks: raw.tracks } : {}),
       douban: { id: doubanId, url: 'https://music.douban.com/subject/' + doubanId + '/' }
     },
-    listening: { ...parsed, alternateRating: stars && Number.isInteger(stars) ? rating(stars, 5, 'douban') : null },
-    rawReview: review
+    listening: parsed
   };
 }

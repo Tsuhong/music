@@ -1,5 +1,5 @@
 import { parse } from 'csv-parse/sync';
-import { ancestor, attribute, elements, firstElement, hasClass, htmlDocument, labelText, reviewText } from '../html.mjs';
+import { ancestor, attribute, elements, firstElement, hasClass, htmlDocument, labelText, reviewText, savedPageUrl } from '../html.mjs';
 
 const itemElement = node => hasClass(node, 'subject-item') || hasClass(node, 'comment-item') ||
   hasClass(node, 'item') && ancestor(node, parent => hasClass(parent, 'grid-view') || hasClass(parent, 'list-view'));
@@ -18,6 +18,8 @@ function commentElement(item) {
 
 export function doubanHtml(content) {
   const page = htmlDocument(content.replace(/^\uFEFF/, ''));
+  const detail = doubanDetail(page, savedPageUrl(content));
+  if (detail) return [detail];
   const rows = [];
   for (const item of elements(page, itemElement)) {
     const link = firstElement(item, node => node.tagName === 'a' && attribute(node, 'href')?.includes('/subject/'));
@@ -25,21 +27,41 @@ export function doubanHtml(content) {
     const href = attribute(link, 'href');
     const comment = commentElement(item);
     const artist = firstElement(item, node => hasClass(node, 'artist') || attribute(node, 'data-artist') !== undefined);
-    const star = firstElement(item, node => {
-      const value = attribute(node, 'class') ?? '';
-      return value.includes('rating') && value.includes('-t');
-    });
-    const starClass = attribute(star, 'class') ?? '';
-    const stars = /\brating([1-5])-t\b/.exec(starClass);
     rows.push({
       url: href.startsWith('/subject/') ? 'https://music.douban.com' + href : href,
       title: attribute(link, 'title') || labelText(link) || attribute(firstElement(link, node => node.tagName === 'img'), 'alt') || null,
       artist: attribute(artist, 'data-artist') || (artist ? labelText(artist) : null),
-      review: comment ? reviewText(comment) : null,
-      stars: stars ? Number(stars[1]) : null
+      review: comment ? reviewText(comment) : null
     });
   }
   return rows;
+}
+
+function doubanDetail(page, savedUrl) {
+  const canonical = firstElement(page, node => node.tagName === 'link' &&
+    attribute(node, 'rel')?.split(/\s+/).includes('canonical'));
+  const meta = key => attribute(firstElement(page, node => node.tagName === 'meta' &&
+    attribute(node, 'property') === key), 'content');
+  const url = [savedUrl, attribute(canonical, 'href'), meta('og:url')].find(value =>
+    /^https:\/\/music\.douban\.com\/subject\/\d+\/?(?:[?#].*)?$/.test(value ?? ''));
+  if (!url) return null;
+  const info = firstElement(page, node => attribute(node, 'id') === 'info');
+  const interest = firstElement(page, node => ['interest_sectl', 'interest_sect_level'].includes(attribute(node, 'id')));
+  const ownComment = firstElement(interest, node => (node.tagName === 'textarea' && attribute(node, 'name') === 'comment') ||
+    ['comment', 'short-comment', 'usercomment'].includes(attribute(node, 'id')) || hasClass(node, 'short-comment'));
+  const artist = firstElement(info, node => attribute(node, 'rel') === 'v:starring');
+  const released = firstElement(info, node => attribute(node, 'property') === 'v:initialReleaseDate');
+  const year = /\b\d{4}\b/.exec(attribute(released, 'content') || labelText(released))?.[0];
+  const trackList = firstElement(page, node => attribute(node, 'id') === 'tracklist' || hasClass(node, 'track-list'));
+  const trackItems = Array.from(elements(trackList, node => node.tagName === 'li'), node => labelText(node));
+  const titles = trackItems.length ? trackItems : reviewText(trackList).split(/\r?\n/);
+  return {
+    url, title: labelText(firstElement(page, node => node.tagName === 'h1')) || meta('og:title'),
+    artist: labelText(artist), year: year ? Number(year) : null,
+    tracks: titles.map(line => line.trim()).filter(Boolean)
+      .map(title => ({ title, durationSeconds: null })),
+    review: ownComment ? reviewText(ownComment) : null
+  };
 }
 
 const fieldLimit = 131072;

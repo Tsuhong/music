@@ -117,16 +117,8 @@ export function createEditorial(workspace = root) {
     return writeDraft({ ...draft, saved: true });
   }
 
-  function manualRecord(kind, id, input, previous) {
-    const fields = formFields(kind, input);
-    const locks = new Set(previous?.locks), fieldSources = { ...previous?.fieldSources };
-    for (const [key, value] of Object.entries(fields)) {
-      if (!previous || json(previous[key]) !== json(value)) {
-        locks.add(key);
-        fieldSources[key] = 'manual';
-      }
-    }
-    return { id, ...fields, locks: [...locks].sort(), fieldSources };
+  function editorialRecord(kind, id, input) {
+    return { id, ...formFields(kind, input) };
   }
 
   function publishEditorial({ key, revision, confirmed }) {
@@ -149,23 +141,21 @@ export function createEditorial(workspace = root) {
         id = season.id;
         if (publishedId && publishedId !== id) throw new Error('已公开季节的 ID 固定，请为其他季节新建一期');
         if (!publishedId && db[kind].some(row => row.id === id)) throw new Error(id + ' 已有公开版本，请从列表编辑');
-        const priorSelections = new Map(previous.selections.map(row => [row.id, row]));
         const next = sections.flatMap(section => draft.selections.filter(row => row.section === section)
-          .map((row, index) => manualRecord('editorial/selections', row.id, { ...row, section, quarterId: id, order: index + 1 },
-            priorSelections.get(row.id))));
+          .map((row, index) => editorialRecord('editorial/selections', row.id, { ...row, section, quarterId: id, order: index + 1 })));
         if (next.length !== draft.selections.length) throw new Error('推介区块无效');
         const trackIds = new Set(next.filter(row => row.target?.kind === 'pop/tracks').map(row => row.target.id));
         for (const track of draft.tracks.filter(row => trackIds.has(row.id))) {
           if (db['pop/tracks'].some(row => row.id === track.id)) throw new Error('单曲 ID 已存在，请从音乐库重新选择');
-          db['pop/tracks'].push(manualRecord('pop/tracks', track.id, track));
+          db['pop/tracks'].push(editorialRecord('pop/tracks', track.id, track));
         }
         db['editorial/selections'] = db['editorial/selections'].filter(row => row.quarterId !== id).concat(next);
       } else {
         draft.row.slug = previous.row?.slug ?? (draft.row.slug || 'review-' + id);
       }
-      const row = manualRecord(kind, id, {
+      const row = editorialRecord(kind, id, {
         ...draft.row, publishedOn: previous.row?.publishedOn ?? shanghaiDate(now), updatedAt: now.toISOString()
-      }, previous.row);
+      });
       db[kind] = db[kind].filter(record => record.id !== id).concat(row);
       assertValid(db);
       return row;
@@ -191,7 +181,7 @@ export function createEditorial(workspace = root) {
       if (type === 'quarter') db['editorial/selections'] = db['editorial/selections'].filter(row => row.quarterId !== id);
       else if (detach === true) {
         db['editorial/selections'] = db['editorial/selections'].map(row => row.reviewId === id
-          ? manualRecord('editorial/selections', row.id, { ...row, reviewId: null }, row) : row);
+          ? editorialRecord('editorial/selections', row.id, { ...row, reviewId: null }) : row);
       }
       return {};
     }, revision);
@@ -242,13 +232,13 @@ export function createEditorial(workspace = root) {
     return { ref };
   }
 
-  function editorialPreview({ key, markdown, title }) {
+  function editorialPreview({ key, markdown, title, assetPrefix = '/editorial-preview/' + key, namespace = 'preview' }) {
     readDraft(key);
     if (typeof markdown !== 'string') throw new Error('Markdown 格式无效');
     const warnings = markdownImages(markdown).filter(src =>
       !managedImage(src) || !readEditorialImage(draftAssets(key), src) && !readEditorialImage(editorialCoverDir(workspace), src));
     return {
-      ...renderMarkdown(markdown, { assetPrefix: '/editorial-preview/' + key, linkPrefix: '', namespace: 'preview' }),
+      ...renderMarkdown(markdown, { assetPrefix, linkPrefix: '', namespace }),
       warnings, title: typeof title === 'string' ? traditionalChinese(title) : null
     };
   }

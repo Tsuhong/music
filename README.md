@@ -1,98 +1,87 @@
 # Music 個人音樂檔案
 
-Music 是個人音樂檔案，設有現代音樂與古典音樂專區、本機音樂庫管理工具，以及 GitHub Pages 靜態網站。正式曲庫位於 `data/`。
+Music 是設有現代音樂、古典音樂、評論和季度推介的個人收藏網站。本機維護使用命令列，正式曲庫位於 `data/`，GitHub Pages 從 `web/out/` 部署。
 
-## 安装与启动
+## 安裝與啟動
 
-安装 Node.js 22.13+ 和 Git。在仓库根目录运行：
+安裝 Node.js 22.13+ 和 Git，在倉庫根目錄執行 `npm ci`。PowerShell 若禁止執行 `npm.ps1`，可改用 `npm.cmd ci`。
 
-```powershell
-npm ci
-npm run music -- doctor
-npm run validate
-npm run admin
-```
+| 完整命令 | 簡寫 | 操作 |
+| --- | --- | --- |
+| `m help` | `m h` | 查閱旗標及範例 |
+| `m import` | `m i` | 匯入 `local/cache/` 的豆瓣與 RYM SingleFile |
+| `m import douban [檔案...]` | `m i d` | 預覽、核對與匯入豆瓣 |
+| `m import rym [檔案...]` | `m i r` | 匯入 RYM 並補缺失的內嵌封面 |
+| `m find 關鍵字或ID` | `m f` | 查找專輯及聆聽摘要 |
+| `m edit 關鍵字或ID` | `m e` | 編輯個人評分、聆聽日期及短評 |
+| `m check` | `m c` | 校驗資料、引用和封面 |
+| `m delete 關鍵字或ID` | `m rm` | 確認刪除專輯 |
+| `m dev`、`m build` | `m d`、`m b` | 啟動開發預覽或構建靜態網站 |
+| `m status`、`m diff` | `m st`、`m dt` | 查看工作區、發布範圍及資料差異 |
+| `m sync`、`m publish` | `m s`、`m p` | 快進同步，或核對當次變更後發布 |
+| `m refresh` |  | 重新產生公開資料 |
+| `m style-moments` |  | 列出自動風格時刻與人工標註 |
+| `m editorial help` |  | 查閱評論、季度推介、草稿和圖片指令 |
 
-浏览器访问 <http://localhost:3000/> 打开管理页面。另开一个终端运行 `npm run dev`，访问 <http://localhost:3001/>。当前配置的部署前缀为 `/music`，开发入口会跳转到 <http://localhost:3001/music/music/>。管理页面也可以启动网页预览。Windows 可双击 `start-admin.cmd` 或 `start-web.cmd`。使用 `npm run build` 产生 `web/out/`，再运行 `npm run start` 可预览静态产物。
-
-豆瓣 HTML／CSV／JSON 和 RYM SingleFile 匯入與網站、管理端共用 Node.js 環境。Windows PowerShell 若禁止 `npm.ps1`，可使用 `npm.cmd`。舊環境的整理方式見[維護文件](docs/maintenance.md#匯入執行環境)。
-
-## 日常使用
-
-- 在管理页「资料与聆听」中选择数据表。先录入专辑，或按作曲家、作品、录音、唱片的顺序建立古典条目。个人聆听可以直接关联作品、录音或唱片。可以编辑字段、解除人工锁定或筛选待补录。涉及引用的删除会给出错误，可先调整关联。
-- 在「导入与更新」中选择文件，查看差异并处理待匹配记录。确认写入后可继续补录。RYM SingleFile 导入预览默认勾选随导入保存内嵌封面，也可取消勾选，导入后再逐张保存。
-- 在「同步与发布」中校验并查看本地网页。核对 Git 变更并确认可公开后，才提交并推送当前音乐数据。页面提供通往 Pages 工作流的链接。网页刷新预览前重新生成导出。
-
-### 音乐评论与季度推介
-
-1. 打开管理页的「内容管理」。在「音乐评论」手写、粘贴或读取 UTF-8 的 `.md` 文件。可用 `---` 包围 YAML front matter，支持 `title`、`subtitle`、`date`（写作日期，YYYY-MM-DD）、`category`、`tags`（列表）、`excerpt` 和 `slug`。`id` 可辅助提示已有文章；导入后可编辑字段。分类值为 `modern`、`classical`、`mixed` 或 `essay`。
-2. 在 Markdown 预览中为列出的本地图片补齐文件，或上传新图直接插入。可另选题图及图注，并在音乐库中按名称、作者或内部 ID 搜索关联对象。
-3. 在「季度推介」选起始年份和季节，填写编者按，并分别添加、排列专辑与单曲。可以复用已有单曲、从专辑曲目建立单曲或手动录入。春为 3–5 月、夏为 6–8 月、秋为 9–11 月、冬为 12 月至次年 2 月末。「2026 冬」从 2026-12-01 到 2027-02-28，归入 2026 年报告。
-4. 「保存草稿」只更新本机 `local/drafts/editorial/`。确认预览后点「确认公开」或「确认更新公开版本」，将内容和用到的图片写入正式数据。随后在「同步与发布」重建预览、核对 Git 变更并选择是否推送。已公开内容的后续草稿与公开版本独立。
-
-### 豆瓣和 RYM
-
-从本人授权的豆瓣记录导出 HTML、JSON 或 CSV。手动保存的页面应包含完整条目，分页需分别保存。JSON 支持数组或 `{"records":[...]}`，CSV 表头使用相同字段：
-
-```csv
-doubanId,title,artist,reviewId,review,stars
-123456789,Synthetic Release,Mock Artist,entry-a,"2024.02.29
-8.5",4
-```
-
-可用 `url` 代替 `doubanId`。有独立的聆听或评论标识时填 `reviewId`。短评第一行是实际聆听日期，第二行是 10 分制评分。整星评分单独保存为参考。原始短评保存在私有草稿中。需要发布的评论可在管理页明确确认公开。豆瓣授权导出地址可配置为 HTTPS，并可使用可选的 Bearer token。没有可用导出时使用本地文件。
-
-RYM 使用 SingleFile 保存发行页。可以直接导入社群属性、曲目和封面。只有主动选择导入个人评分时，才读取已保存页面上明确显示的个人分数，聆听日期仍待补录。平台 ID 或规范条目链接用于匹配。相似标题作为人工匹配提示。
+PowerShell 範例
 
 ```powershell
-npm run import:douban -- "local/inbox/douban/export.csv"
-npm run import:douban -- --remote
-npm run import:rym -- "local/inbox/rym/release.html"
-npm run music -- review TOKEN --decisions decisions.json
-npm run music -- apply TOKEN --confirm --decisions decisions.json
-npm run music -- import-cover TOKEN 0 --confirm
-npm run update:community -- "local/inbox/rym/release.html"
-npm run validate
-npm run lint
-npm test
-npm run build
+.\m.cmd h
+.\m.cmd i d --dry-run --detail
+.\m.cmd i
+.\m.cmd f "專輯 標題"
+.\m.cmd e "專輯 標題"
+.\m.cmd c
+.\m.cmd d
 ```
 
-指定文件时可传多个路径。省略时扫描 `local/inbox/douban/` 或 `local/inbox/rym/`。用预览输出的 `token` 替换 `TOKEN`。决定文件是由预览行序号映射至专辑内部 ID、`"new"` 或 `"skip"` 的 JSON 对象。没有待匹配记录可省略决定文件。其他 CLI 命令见 `npm run music -- --help`。
+Git Bash、Linux 或 macOS 範例
 
-Windows 也可用 `import-rym-singlefile.cmd` 啟動同一個 RYM 匯入預覽命令。
-
-### 社群来源
-
-`npm run update:community` 使用 `MUSIC_COMMUNITY_URL` 指向你有权访问的 HTTPS JSON 导出。可通过环境变量 `MUSIC_COMMUNITY_TOKEN` 提供 Bearer token。也可传入本地 JSON 或 SingleFile 发行页。JSON 接受数组或 `records` 数组，条目格式示例：
-
-```json
-{
-  "records": [{
-    "source": "rym", "platformId": "987654321",
-    "rating": 3.75, "scale": 5, "ratingCount": 120,
-    "genres": ["Example Genre"], "descriptors": ["example"],
-    "ranks": [{"position": 9, "scope": "year", "year": 2024}]
-  }]
-}
+```bash
+./m i r "local/cache/發行 頁面.html"
+./m f "藝人 名稱"
+./m e ALBUM_ID --listening LISTENING_ID
+./m st
+./m diff
+./m s
+./m p
 ```
 
-只更新已经绑定的平台 ID。缺失属性保留旧值，JSON 中的空列表可清空属性。社群获取失败保留上次成功值，在本地日志和工作流中报告状态。每周工作流使用同一更新命令。需要自行提供实际可访问且获授权的数据源。
+開發入口為 [公開網站預覽](http://localhost:3001/music/music/)，實際路徑取決於 `config/music.json` 的 `basePath`。開發伺服器已開啟時，在另一個終端執行 `m refresh`，完成後重新整理瀏覽器。Windows 可雙擊 `start-web.cmd`。構建完成後可用 `npm run start` 預覽靜態產物。
 
-## GitHub Pages 初始化
+## 匯入豆瓣與 RYM
 
-1. 核对本次迁移的文件、删除项、现有提交历史和许可。公开仓库的历史可能包含旧示例数据和封面。确有需要时先准备经审查的历史，再公开仓库。
-2. 在 `config/music.json` 填写你的 `githubUser`，个人站点的 `basePath` 留空。项目站点构建可填 `/仓库名` 或设置 `MUSIC_BASE_PATH`。
-3. 由你创建或选定 `<GitHub用户名>.github.io` 仓库，配置 SSH 密钥或 Git Credential Manager，然后把选定远程设为 `config/music.json` 中的远程名称。工具接受 GitHub SSH / HTTPS 地址。启用 `main`，审核后完成首次源代码和迁移提交及推送。首次提交应明确移除已跟踪的旧生成文件，见维护文档。
-4. GitHub 仓库 Settings → Pages → Source 选择 **GitHub Actions**。需要每周远程更新时，在仓库的 Actions Secrets 中配置 `MUSIC_COMMUNITY_URL` 和可选的 `MUSIC_COMMUNITY_TOKEN`。分支规则需允许工作流提交社群更新。常规推送或手动触发会构建当前 `main`。
+把豆瓣音樂和 RYM 發行頁的 SingleFile HTML／HTM 放進 `local/cache/`，執行 `m i`。Windows 也可執行 `import-singlefile.cmd`。可指定個別檔案，單檔上限為 40 MiB。`--dry-run` 預覽，`--detail` 顯示逐欄差異。
 
-日常 CLI 可用 `npm run sync`，`npm run publish` 查看待发布范围，再用 `npm run publish -- --confirm --revision REVISION` 发布。自动同步仅快进。出现本地未提交修改、远程变化或冲突时按明确的状态提示操作。个人站点 Pages 只接收 `web/out/`。
+豆瓣匯入須在互動終端執行。每個解析成功的條目都可選擇更新既有專輯、新建或跳過，古典唱片可選擇跳過。更新時，已綁定的豆瓣 ID 會指向原專輯，其他條目可用專輯名、藝人或 ID 搜尋可綁定的專輯。選完後核對整批摘要，再確認一次寫入。輸入 `q` 可在選擇途中取消整批匯入。
 
-[GitHub Pages 部署设置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+RYM 匯入會依已綁定的平台 ID 更新既有專輯。首次遇到另一平台時，符合相同藝人、年份與曲序的唯一候選可自動合併。有疑義時選擇合併、新建或跳過。非互動執行會留下待匹配項目，並繼續處理其餘 RYM 頁面。
 
-## 维护文档
+豆瓣只從自己的短評讀取聆聽日期與 10 分制個人評分。缺少日期或評分時會列為待填。平均評分、評分人數、榜單、曲風、描述詞及內嵌封面從 RYM 發行頁匯入。重新保存有變動的 RYM 頁面即可更新社群資料。
 
-- [数据字典](docs/data.md)
-- [架构、迁移、备份和样式维护](docs/maintenance.md)
+原檔留在原位。已處理的相同內容會自動跳過。解析或封面處理失敗，以及使用者跳過的頁面，可修正後重跑。預設補上缺失封面，`--no-cover` 可略過封面。
 
-視覺元件與發行頁解析器的來源及授權說明見[維護文件](docs/maintenance.md#來源與授權)。
+## 編輯和刪除
+
+`m e ALBUM_ID` 開啟只含個人評分、聆聽日期及短評的草稿。評分為 0 至 10，日期為 `YYYY-MM-DD`，清空欄位可填 `null`。可輸入聆聽記錄 ID 直接修改，或用 `--listening new` 新增一筆。文字編輯器透過 `MUSIC_EDITOR` 和 `MUSIC_EDITOR_ARGS` 設定，也可用 `--draft` 建立草稿，再以 `m e --apply 草稿路徑` 套用。新編輯的短評只存於 `local/listening-comments.json`。
+
+`m rm ALBUM_ID` 顯示受影響的聆聽記錄、社群資料和封面，確認後一併刪除。若專輯仍被文章、推介、單曲或風格標註引用，先處理列出的引用。
+
+## 評論與季度推介
+
+`m editorial import "評論 草稿.md"` 可讀取 UTF-8 Markdown 與 YAML front matter。匯入時若找到相似內容，請用 `--key` 選現有草稿、`--target` 選公開評論或用 `--new` 新建。支援 `title`、`subtitle`、`date`、`category`、`tags`、`excerpt`、`slug` 和 `id`，分類為 `modern`、`classical`、`mixed` 或 `essay`。
+
+`m editorial open quarter` 建立季度草稿。草稿 JSON 可選擇展出的專輯與單曲、排列順序、補推薦文字及關聯評論。匯入圖片、設定題圖、預覽與確認公開的完整指令見[維護文件](docs/maintenance.md#評論與季度推介)。公開內容先寫入正式資料，隨下一次 Git 發布上線。
+
+## GitHub Pages 設定與發布
+
+1. 核對目前檔案、提交歷史和授權。公開倉庫的歷史可能包含以前的資料與封面。
+2. 在 `config/music.json` 設定 `githubUser` 和遠端名稱。個人站點的 `basePath` 留空，專案站點可填 `/倉庫名`，或用 `MUSIC_BASE_PATH` 設定。
+3. 設定 GitHub 的 SSH 或 HTTPS 遠端及驗證方式，啟用 `main`，審查後推送首次程式碼提交。
+4. 在 GitHub 倉庫的 Pages 設定選 **GitHub Actions**。 [GitHub Pages 設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+日常以 `m status` 檢視狀態，`m diff` 核對正式資料差異，`m sync` 快進同步。`m publish` 會列出候選資料檔、封面及待推送提交，輸入 `y` 後發布。推送成功後依終端提供的 Actions 連結查看部署進度。原有 `npm run sync` 和 `npm run publish` 進階入口也可使用。
+
+- [資料字典](docs/data.md)
+- [維護和故障復原](docs/maintenance.md)
+- [流派分類維護](docs/genre-taxonomy.md)

@@ -27,20 +27,24 @@ function recognizedImage(bytes) {
     bytes.toString('latin1', 0, 4) === 'RIFF' && bytes.toString('latin1', 8, 12) === 'WEBP';
 }
 
-export function embeddedCover(page) {
+export function embeddedCover(page, diagnostic) {
   const image = firstElement(page, node => node.tagName === 'img' && (
     attribute(node, 'itemprop') === 'image' || attribute(node, 'alt')?.startsWith('Cover art for') ||
     ancestor(node, parent => attribute(parent, 'class')?.startsWith('coverart_'))
   ));
   const src = attribute(image, 'src');
-  if (!src?.startsWith('data:image/')) return null;
+  const invalid = () => {
+    if (diagnostic) diagnostic.cover = 'invalid';
+    return null;
+  };
+  if (!src?.startsWith('data:image/')) return /^data:/i.test(src ?? '') ? invalid() : null;
   const comma = src.indexOf(',');
-  if (comma < 0 || src.length - comma - 1 > encodedLimit) return null;
+  if (comma < 0 || src.length - comma - 1 > encodedLimit) return invalid();
   let bytes = dataBytes(src.slice(comma + 1));
   if (src.slice(0, comma).toLowerCase().includes(';base64')) {
     const encoded = bytes.toString('latin1');
-    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(encoded) || encoded.length % 4 !== 0) return null;
+    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(encoded) || encoded.length % 4 !== 0) return invalid();
     bytes = Buffer.from(encoded, 'base64');
   }
-  return recognizedImage(bytes) ? bytes.toString('base64') : null;
+  return recognizedImage(bytes) ? bytes.toString('base64') : invalid();
 }

@@ -4,6 +4,11 @@ export function htmlDocument(content) {
   return parse(content, { scriptingEnabled: false });
 }
 
+export function savedPageUrl(content) {
+  const header = /<!--\s*Page saved with SingleFile\b([\s\S]*?)-->/i.exec(content.slice(0, 8192))?.[1];
+  return /^[ \t]*url:[ \t]*(https?:\/\/\S+)/im.exec(header ?? '')?.[1];
+}
+
 function* descendants(root, skip) {
   const pending = [];
   const addChildren = node => {

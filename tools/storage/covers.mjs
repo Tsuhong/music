@@ -43,15 +43,34 @@ export function coverFile(kind, id, workspace = root) {
 }
 
 export async function changeCover(kind, id, input) {
-  const path = coverFile(kind, id);
   const image = input ? await encodeCover(input) : null;
+  return writeCover(kind, id, image);
+}
+
+export function currentCover(kind, id) {
+  const path = coverFile(kind, id);
+  try {
+    if (!lstatSync(path).isFile()) throw new Error('封面必須是一般檔案');
+    return readFileSync(path);
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+}
+
+export function writeCover(kind, id, image, { expected, matches } = {}) {
+  const path = coverFile(kind, id);
   return storage.withSnapshot(db => {
-    if (!db[tables[kind]].some(row => row.id === id)) throw new Error('关联记录不存在');
-    const exists = existsSync(path);
-    if (exists && !lstatSync(path).isFile()) throw new Error('封面必须是常规文件');
-    if (exists) atomicWrite(join(root, 'local', 'backups', 'covers', kind, id + '-' + uid() + '.webp'), readFileSync(path));
+    const row = db[tables[kind]].find(row => row.id === id);
+    if (!row || matches && !matches(row)) throw new Error('封面的關聯記錄已變更');
+    const before = currentCover(kind, id);
+    if (image?.equals(before ?? Buffer.alloc(0))) return { changed: false };
+    if (expected !== undefined && !(expected === null ? before === null : before && expected.equals(before))) {
+      throw new Error('封面已變更，請重新預覽');
+    }
+    if (before) atomicWrite(join(root, 'local', 'backups', 'covers', kind, id + '-' + uid() + '.webp'), before);
     if (image) atomicWrite(path, image);
-    else if (exists) unlinkSync(path);
-    return { changed: Boolean(image) || exists };
+    else if (before) unlinkSync(path);
+    return { changed: Boolean(image || before) };
   });
 }

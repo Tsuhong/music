@@ -1,57 +1,37 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { readFileSync, statSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { root } from '../config.mjs';
 import { defaults } from '../../shared/schemas/music.mjs';
 import { digest, manualDelete, manualSave, storage } from '../storage/database.mjs';
 import { validateCovers, changeCover } from '../storage/covers.mjs';
 import { logs, log } from '../storage/log.mjs';
-import { authorizedExport, inputLimit } from '../importers/input.mjs';
+import { authorizedExport } from '../importers/input.mjs';
 import { applyImport, applyImportedCover, preview, review } from '../importers/drafts.mjs';
-import { updateCommunity } from '../updaters/community.mjs';
 import { git } from '../sync/git.mjs';
+import { inputFile as file, jsonFile, scan } from './files.mjs';
 
 const usage = `npm run music -- <命令>
   doctor | validate | list TABLE | logs | status | sync
-  save TABLE RECORD.json [--decisions UNLOCK.json]
+  save TABLE RECORD.json
   delete TABLE ID --confirm
   cover pop|classical ID IMAGE --confirm
   cover pop|classical ID --remove --confirm
-  import douban|rym [FILE ...] [--remote] [--personal]
+  import douban|rym [FILE ...] [--remote]
   review TOKEN [--decisions FILE]
   apply TOKEN --confirm [--decisions FILE]
   import-cover TOKEN INDEX --confirm
-  community [FILE ...]
   publish [--confirm --revision REVISION]
   restore BACKUP.json --confirm | recover
 没有指定导入文件时，从 local/inbox/douban 或 local/inbox/rym 读取。
-豆瓣 --remote 使用配置的授权导出；RYM --personal 读取保存页面上明确显示的个人评分。
+豆瓣 --remote 使用配置的授权导出。
 匹配决定文件格式示例 {"0":"new","2":"skip","4":"现有专辑的内部ID"}。`;
 
 const options = {
-  confirm: { type: 'boolean' }, remote: { type: 'boolean' }, personal: { type: 'boolean' }, remove: { type: 'boolean' },
+  confirm: { type: 'boolean' }, remote: { type: 'boolean' }, remove: { type: 'boolean' },
   decisions: { type: 'string' }, revision: { type: 'string' }, help: { type: 'boolean', short: 'h' }
 };
-const jsonFile = path => JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
-function file(path) {
-  if (statSync(path).size > inputLimit) throw new Error('导入文件超过 40 MiB: ' + basename(path));
-  return { name: basename(path), content: readFileSync(path, 'utf8') };
-}
-
-function scan(source) {
-  const directory = join(root, 'local', 'inbox', source);
-  try {
-    return readdirSync(directory, { withFileTypes: true })
-      .filter(entry => entry.isFile() && (source === 'rym' ? /\.html?$/i : /\.(html?|json|csv)$/i).test(entry.name))
-      .map(entry => join(directory, entry.name)).sort();
-  } catch (error) {
-    if (error.code === 'ENOENT') return [];
-    throw error;
-  }
-}
-
-async function run() {
-  const { values, positionals } = parseArgs({ options, allowPositionals: true });
+export async function runMusic(args) {
+  const { values, positionals } = parseArgs({ args, options, allowPositionals: true });
   const [command, first, second, third] = positionals;
   const confirm = () => { if (!values.confirm) throw new Error('核对后使用 --confirm 确认操作'); };
   const decisions = () => values.decisions ? jsonFile(values.decisions) : undefined;
@@ -68,7 +48,10 @@ async function run() {
       return { valid: true, rows: Object.fromEntries(Object.entries(db).map(([key, rows]) => [key, rows.length])) };
     }
     case 'list': defaults(first); return storage.read()[first];
-    case 'save': return manualSave(first, jsonFile(second), decisions(), values.revision);
+    case 'save': {
+      if (values.decisions) throw new Error('欄位解鎖已移除');
+      return manualSave(first, jsonFile(second), values.revision);
+    }
     case 'delete': confirm(); return manualDelete(first, second, values.revision);
     case 'cover':
       confirm();
@@ -77,7 +60,7 @@ async function run() {
     case 'import': {
       if (!['douban', 'rym'].includes(first)) throw new Error('导入来源必须为 douban 或 rym');
       const paths = positionals.slice(2);
-      let files = (paths.length ? paths : values.remote ? [] : scan(first)).map(file);
+      let files = (paths.length ? paths : values.remote ? [] : scan(first)).map(path => file(path));
       if (values.remote) {
         if (first !== 'douban') throw new Error('只有豆瓣支持可配置的个人导出地址');
         const remote = await authorizedExport('DOUBAN');
@@ -85,12 +68,11 @@ async function run() {
         files = [...files, remote];
       }
       if (!files.length) throw new Error('请指定导入文件或将文件放入 local/inbox/' + first);
-      return preview(first, files, values.personal);
+      return preview(first, files);
     }
     case 'review': return review(first, decisions());
     case 'apply': confirm(); return applyImport(first, decisions());
     case 'import-cover': confirm(); return applyImportedCover(first, Number(second));
-    case 'community': return updateCommunity(positionals.slice(1).map(file));
     case 'logs': return logs();
     case 'status': return git.status();
     case 'sync': return git.sync();
@@ -106,8 +88,8 @@ async function run() {
   }
 }
 
-try {
-  const result = await run();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) try {
+  const result = await runMusic(process.argv.slice(2));
   if (typeof result === 'string') console.log(result);
   else console.log(JSON.stringify(result, null, 2));
   if (['apply', 'save', 'delete', 'restore', 'cover', 'sync', 'publish'].includes(process.argv[2])) {

@@ -19,19 +19,31 @@ function calculate(draft, database, decisions) {
 function summary(token, draft, plan) {
   return {
     token, errors: draft.errors, changes: plan.changes,
-    detail: draft.items.map(({ album, listening, rawReview, source, coverBase64 }) => ({
-      source, album, listening, rawReview: rawReview ?? null, hasCover: Boolean(coverBase64)
+    detail: draft.items.map(({ album, listening, source, coverBase64 }) => ({
+      source, album, listening, hasCover: Boolean(coverBase64)
     }))
   };
 }
 
-export function preview(source, files, personal) {
-  const database = storage.read();
-  const token = uid();
-  const draft = { ...parseInputs(source, files, personal), revision: digest(database), createdAt: new Date().toISOString() };
-  const plan = calculate(draft, database, {});
+export function prepareImport(source, files, database, diagnostics) {
+  return { ...parseInputs(source, files, diagnostics), revision: digest(database), createdAt: new Date().toISOString() };
+}
+
+export function storeImport(draft, token = uid()) {
   atomicWrite(file(token), json(draft));
+  return token;
+}
+
+export function preview(source, files) {
+  const database = storage.read();
+  const draft = prepareImport(source, files, database);
+  const plan = calculate(draft, database, {});
+  const token = storeImport(draft);
   return summary(token, draft, plan);
+}
+
+export function planImport(draft, database, decisions) {
+  return calculate(draft, database, decisions).changes;
 }
 
 export function review(token, decisions = {}) {
@@ -41,6 +53,10 @@ export function review(token, decisions = {}) {
 
 export function applyImport(token, decisions = {}) {
   const draft = JSON.parse(readFileSync(file(token), 'utf8'));
+  return applyPreparedImport(draft, decisions);
+}
+
+export function applyPreparedImport(draft, decisions = {}) {
   return storage.update(database => {
     const plan = calculate(draft, database, decisions);
     if (plan.changes.some(change => change.action === 'match')) throw new Error('请先处理所有待匹配专辑');

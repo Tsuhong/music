@@ -3,7 +3,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { root } from '../config.mjs';
 
-const dirs = ['tools', 'shared', 'admin/server', 'admin/ui', 'web/relation-walk', 'tests'];
+const dirs = ['tools', 'shared', 'web/relation-walk', 'tests'];
 function check(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);

@@ -20,15 +20,9 @@
             "scale": 10,
             "source": "douban"
           },
-          "needsReview": [],
-          "alternateRating": {
-            "value": 8,
-            "original": 4,
-            "scale": 5,
-            "source": "douban"
-          }
+          "needsReview": []
         },
-        "rawReview": "2024.02.29\n8.5"
+        "snapshot": true
       }
     ],
     "errors": []
@@ -54,15 +48,9 @@
             "scale": 10,
             "source": "douban"
           },
-          "needsReview": [],
-          "alternateRating": {
-            "value": 8,
-            "original": 4,
-            "scale": 5,
-            "source": "douban"
-          }
+          "needsReview": []
         },
-        "rawReview": "2024.02.29\n８.５\n甲 < 乙\n換行"
+        "snapshot": true
       }
     ],
     "errors": []
@@ -88,10 +76,9 @@
             "scale": 10,
             "source": "douban"
           },
-          "needsReview": [],
-          "alternateRating": null
+          "needsReview": []
         },
-        "rawReview": "2024/02/29\n7.5\n備註"
+        "snapshot": true
       }
     ],
     "errors": []
@@ -135,15 +122,8 @@
             "scale": 10,
             "source": "douban"
           },
-          "needsReview": [],
-          "alternateRating": {
-            "value": 8,
-            "original": 4,
-            "scale": 5,
-            "source": "douban"
-          }
-        },
-        "rawReview": "2024.02.29\r\n8.5\r\n私有備註"
+          "needsReview": []
+        }
       },
       {
         "source": "douban",
@@ -166,15 +146,8 @@
           },
           "needsReview": [
             "listenedOn"
-          ],
-          "alternateRating": {
-            "value": 6,
-            "original": 3,
-            "scale": 5,
-            "source": "douban"
-          }
-        },
-        "rawReview": "9.5"
+          ]
+        }
       },
       {
         "source": "douban",
@@ -193,10 +166,8 @@
           "needsReview": [
             "listenedOn",
             "rating"
-          ],
-          "alternateRating": null
-        },
-        "rawReview": null
+          ]
+        }
       },
       {
         "source": "douban",
@@ -219,15 +190,8 @@
           },
           "needsReview": [
             "listenedOn"
-          ],
-          "alternateRating": {
-            "value": 10,
-            "original": 5,
-            "scale": 5,
-            "source": "douban"
-          }
-        },
-        "rawReview": "2026.02.30\r\n9"
+          ]
+        }
       }
     ],
     "errors": []
@@ -255,10 +219,8 @@
           },
           "needsReview": [
             "listenedOn"
-          ],
-          "alternateRating": null
-        },
-        "rawReview": "0"
+          ]
+        }
       }
     ],
     "errors": [
@@ -293,10 +255,8 @@
             "scale": 10,
             "source": "douban"
           },
-          "needsReview": [],
-          "alternateRating": null
-        },
-        "rawReview": "2024.02.29\r\n7.5"
+          "needsReview": []
+        }
       }
     ],
     "errors": []
@@ -324,10 +284,8 @@
           },
           "needsReview": [
             "listenedOn"
-          ],
-          "alternateRating": null
-        },
-        "rawReview": "8.5"
+          ]
+        }
       },
       {
         "source": "douban",
@@ -350,10 +308,8 @@
           },
           "needsReview": [
             "listenedOn"
-          ],
-          "alternateRating": null
-        },
-        "rawReview": "7"
+          ]
+        }
       }
     ],
     "errors": []
@@ -388,15 +344,8 @@
             "scale": 10,
             "source": "douban"
           },
-          "needsReview": [],
-          "alternateRating": {
-            "value": 8,
-            "original": 4,
-            "scale": 5,
-            "source": "douban"
-          }
-        },
-        "rawReview": "2024.02.29\r\n 8.5"
+          "needsReview": []
+        }
       },
       {
         "source": "douban",
@@ -417,10 +366,8 @@
             "scale": 10,
             "source": "douban"
           },
-          "needsReview": [],
-          "alternateRating": null
-        },
-        "rawReview": "2025-03-02\n7.5"
+          "needsReview": []
+        }
       },
       {
         "source": "douban",
@@ -443,10 +390,8 @@
           },
           "needsReview": [
             "listenedOn"
-          ],
-          "alternateRating": null
-        },
-        "rawReview": "2026.02.30\n9"
+          ]
+        }
       }
     ],
     "errors": []
@@ -555,18 +500,7 @@
           ]
         },
         "coverBase64": null,
-        "listening": {
-          "listenedOn": null,
-          "rating": {
-            "value": 9,
-            "original": 4.5,
-            "scale": 5,
-            "source": "rym"
-          },
-          "needsReview": [
-            "listenedOn"
-          ]
-        }
+        "listening": null
       }
     ],
     "errors": []
@@ -749,18 +683,7 @@
           ]
         },
         "coverBase64": null,
-        "listening": {
-          "listenedOn": null,
-          "rating": {
-            "value": 7,
-            "original": 3.5,
-            "scale": 5,
-            "source": "rym"
-          },
-          "needsReview": [
-            "listenedOn"
-          ]
-        }
+        "listening": null
       }
     ],
     "errors": []
