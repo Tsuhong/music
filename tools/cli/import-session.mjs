@@ -8,7 +8,7 @@ import { applyPreparedImport, planImport, prepareImport } from '../importers/dra
 import { singleFileSource } from '../importers/input.mjs';
 import { importPlan, matchesAlbum } from '../processors/import-plan.mjs';
 import { traditionalChinese } from '../../shared/utils/traditional-chinese.mjs';
-import { inputFile } from './files.mjs';
+import { inbox, inputFile } from './files.mjs';
 import { lookup } from './library.mjs';
 
 const actions = { create: '新增', update: '更新', unchanged: '無變更', match: '待匹配', skip: '略過' };
@@ -16,14 +16,14 @@ const coverLabels = {
   absent: '無內嵌封面', add: '新增封面', replace: '替換封面', protected: '保留現有封面',
   same: '相同封面', disabled: '停用封面', failed: '封面失敗', pending: '匹配後檢查封面'
 };
-const cache = join(root, 'local', 'cache');
 const receipt = hash => join(root, 'local', 'singlefile-imported', hash);
 const isHtml = name => /\.html?$/i.test(name);
 
-function cacheFiles() {
+function inboxFiles() {
+  const directory = inbox();
   try {
-    return readdirSync(cache, { withFileTypes: true }).filter(entry => entry.isFile() && isHtml(entry.name))
-      .map(entry => join(cache, entry.name));
+    return readdirSync(directory, { withFileTypes: true }).filter(entry => entry.isFile() && isHtml(entry.name))
+      .map(entry => join(directory, entry.name));
   } catch (error) {
     if (error.code === 'ENOENT') return [];
     throw error;
@@ -252,13 +252,13 @@ async function importSource(source, files, options, io, previewDatabase) {
 
 export async function importSession(sources, paths, options, io) {
   const seen = new Set();
-  const files = [...new Set((paths.length ? paths : cacheFiles()).map(path => resolve(path)))]
+  const files = [...new Set((paths.length ? paths : inboxFiles()).map(path => resolve(path)))]
     .map(path => readSource(path, sources, seen));
   const skipped = files.filter(file => file.duplicate).length;
   if (skipped) io.print('跳過已處理或重複檔案 ' + skipped);
   const failed = files.filter(file => file.readError);
   for (const file of failed) io.print('未匯入｜' + file.name + '｜' + traditionalChinese(file.readError));
-  if (!files.length) io.print('local/cache 無 SingleFile 頁面');
+  if (!files.length) io.print('local/inbox 無 SingleFile 頁面');
   let success = !failed.length;
   const previewDatabase = options['dry-run'] && files.some(file => file.source) ? storage.inspect() : undefined;
   for (const source of sources) {

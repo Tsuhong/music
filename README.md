@@ -9,7 +9,7 @@ Music 是設有現代音樂、古典音樂、評論和季度推介的個人收�
 | 完整命令 | 簡寫 | 操作 |
 | --- | --- | --- |
 | `m help` | `m h` | 查閱旗標及範例 |
-| `m import` | `m i` | 匯入 `local/cache/` 的豆瓣與 RYM SingleFile |
+| `m import` | `m i` | 匯入 `local/inbox/` 的豆瓣與 RYM SingleFile |
 | `m import douban [檔案...]` | `m i d` | 預覽、核對與匯入豆瓣 |
 | `m import rym [檔案...]` | `m i r` | 匯入 RYM 並補缺失的內嵌封面 |
 | `m find 關鍵字或ID` | `m f` | 查找專輯及聆聽摘要 |
@@ -38,7 +38,7 @@ PowerShell 範例
 Git Bash、Linux 或 macOS 範例
 
 ```bash
-./m i r "local/cache/發行 頁面.html"
+./m i r "local/inbox/發行 頁面.html"
 ./m f "藝人 名稱"
 ./m e ALBUM_ID --listening LISTENING_ID
 ./m st
@@ -51,7 +51,7 @@ Git Bash、Linux 或 macOS 範例
 
 ## 匯入豆瓣與 RYM
 
-把豆瓣音樂和 RYM 發行頁的 SingleFile HTML／HTM 放進 `local/cache/`，執行 `m i`。Windows 也可執行 `import-singlefile.cmd`。可指定個別檔案，單檔上限為 40 MiB。`--dry-run` 預覽，`--detail` 顯示逐欄差異。
+把豆瓣音樂和 RYM 發行頁的 SingleFile HTML／HTM 放進 `local/inbox/`，執行 `m i`。Windows 也可執行 `import-singlefile.cmd`。可指定個別檔案，單檔上限為 40 MiB。`--dry-run` 預覽，`--detail` 顯示逐欄差異。
 
 豆瓣匯入須在互動終端執行。每個解析成功的條目都可選擇更新既有專輯、新建或跳過，古典唱片可選擇跳過。更新時，已綁定的豆瓣 ID 會指向原專輯，其他條目可用專輯名、藝人或 ID 搜尋可綁定的專輯。選完後核對整批摘要，再確認一次寫入。輸入 `q` 可在選擇途中取消整批匯入。
 

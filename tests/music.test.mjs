@@ -25,7 +25,7 @@ const tmp = t => {
   return path;
 };
 
-const cacheFile = name => 'local/cache/' + name;
+const inboxFile = name => 'local/inbox/' + name;
 const rymHtml = fixture('rym-no-rating.html').content;
 
 function doubanPage({ comment = '', tracks = '' } = {}) {
@@ -45,8 +45,9 @@ const confirmImport = (...answers) => ({ interactive: true, answers, confirm: as
 
 test('混合 SingleFile 匯入、人工三欄、社群重匯及刪除的完整流程', async t => {
   const { workspace, put, run, database } = await cliWorkspace(t);
-  const savedDouban = put(cacheFile('豆瓣 頁面.html'), doubanPage());
-  const savedRym = put(cacheFile('RYM.html'), rymHtml);
+  const savedDouban = put(inboxFile('豆瓣 頁面.html'), doubanPage());
+  const savedRym = put(inboxFile('RYM.html'), rymHtml);
+  put('local/cache/舊位置.html', '<h1>Unrelated page</h1>');
   await run(['i', '--dry-run']);
   assert.equal(database.inspect()['pop/albums'].length, 0);
   assert.equal(existsSync(join(workspace, 'local', 'singlefile-imported')), false);
@@ -72,11 +73,11 @@ test('混合 SingleFile 匯入、人工三欄、社群重匯及刪除的完整�
   await run(['e', '--apply', path, '--confirm']);
   assert.doesNotMatch(readFileSync(join(workspace, 'data/pop/listening.json'), 'utf8'), /本機短評|alternateRating|"locks"/);
 
-  put(cacheFile('複製.html'), rymHtml);
+  put(inboxFile('複製.html'), rymHtml);
   const nextRym = rymHtml.replace('3.75', '4.1').replace('content="120"', 'content="156"');
-  put(cacheFile('RYM.html'), nextRym);
+  put(inboxFile('RYM.html'), nextRym);
   assert.match((await run(['i'])).output.join('\n'), /跳過已處理或重複檔案 2/);
-  put(cacheFile('豆瓣新版.html'), doubanPage({ comment: '2024-02-29\n8.5' }));
+  put(inboxFile('豆瓣新版.html'), doubanPage({ comment: '2024-02-29\n8.5' }));
   await run(['i'], confirmImport('1'));
   const next = database.inspect();
   assert.equal(next['pop/albums'].length, 1);
@@ -117,7 +118,7 @@ test('豆瓣批次逐項更新、新建或跳過，核對整批後才寫入', as
     ['1003', 'New release', '8.3'],
     ['1004', 'Classical release', '8.4']
   ];
-  const input = put(cacheFile('豆瓣清單.html'), rows.map(([id, title, score]) =>
+  const input = put(inboxFile('豆瓣清單.html'), rows.map(([id, title, score]) =>
     '<div class="subject-item"><a href="https://music.douban.com/subject/' + id + '/">' + title +
     '</a><span class="comment">2026-01-01<br>' + score + '</span></div>').join('\n'));
   const before = database.inspect();
@@ -162,11 +163,11 @@ test('豆瓣批次逐項更新、新建或跳過，核對整批後才寫入', as
 
 test('相同的藝人、年份及曲序可自動配對，略過的來源可重試', async t => {
   const { put, run, database } = await cliWorkspace(t);
-  put(cacheFile('douban.html'), doubanPage({ tracks: 'Track A' }));
-  put(cacheFile('rym.html'), rymHtml);
+  put(inboxFile('douban.html'), doubanPage({ tracks: 'Track A' }));
+  put(inboxFile('rym.html'), rymHtml);
   assert.equal((await run(['i'], confirmImport('2'))).code, 0);
   assert.equal(database.inspect()['pop/albums'].length, 1);
-  put(cacheFile('rym-edition.html'), rymHtml.replace('987654321', '987654322')
+  put(inboxFile('rym-edition.html'), rymHtml.replace('987654321', '987654322')
     .replace('/synthetic-release/', '/synthetic-release-deluxe/'));
   assert.equal((await run(['i'])).code, 1);
   await run(['i'], { interactive: true, answers: ['3'] });
@@ -178,8 +179,8 @@ test('相同的藝人、年份及曲序可自動配對，略過的來源可重�
 test('封面處理失敗的內容可以重試，有效頁面照常匯入', async t => {
   const { workspace, put, run, database } = await cliWorkspace(t);
   const original = rymHtml.match(/base64,([^"]+)/)[1];
-  put(cacheFile('無效封面.html'), rymHtml.replace(original, 'aW52YWxpZA=='));
-  put(cacheFile('豆瓣.html'), doubanPage());
+  put(inboxFile('無效封面.html'), rymHtml.replace(original, 'aW52YWxpZA=='));
+  put(inboxFile('豆瓣.html'), doubanPage());
   await run(['i'], confirmImport('2', '1'));
   const album = database.inspect()['pop/albums'][0];
   assert.equal(album.rym.id, '987654321');
@@ -191,7 +192,7 @@ test('封面處理失敗的內容可以重試，有效頁面照常匯入', async
 
 test('編輯草稿限制為三欄、驗證日期及版本，新增聆聽可獨立儲存', async t => {
   const { put, run, database } = await cliWorkspace(t);
-  put(cacheFile('豆瓣.html'), doubanPage({ comment: '2024-02-29\n8.5' }));
+  put(inboxFile('豆瓣.html'), doubanPage({ comment: '2024-02-29\n8.5' }));
   await run(['i'], confirmImport('2'));
   const album = database.inspect()['pop/albums'][0];
   const path = editPath(await run(['e', album.id, '--listening', 'new', '--draft']));

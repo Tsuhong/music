@@ -4,7 +4,7 @@ import { root } from '../config.mjs';
 import { inputLimit } from '../importers/input.mjs';
 
 export const jsonFile = path => JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
-export const inbox = source => join(root, 'local', 'inbox', source);
+export const inbox = (source = '') => join(root, 'local', 'inbox', source);
 
 export function inputFile(path, encoding = 'utf8') {
   if (statSync(path).size > inputLimit) throw new Error('导入文件超过 40 MiB: ' + basename(path));

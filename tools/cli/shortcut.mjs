@@ -15,7 +15,7 @@ const aliases = { h: 'help', i: 'import', f: 'find', e: 'edit', rm: 'delete', c:
 const usage = [
   '在 PowerShell 使用 .\\m.cmd，在 Git Bash、Linux 或 macOS 使用 ./m。',
   '  m help / h                                  顯示用法',
-  '  m import / i [檔案...]                       匯入 local/cache 的豆瓣和 RYM SingleFile',
+  '  m import / i [檔案...]                       匯入 local/inbox 的豆瓣和 RYM SingleFile',
   '    i d / i r 限定來源   --dry-run 預覽   --detail 顯示變更',
   '    豆瓣逐項選擇更新、新建或跳過，最後確認寫入',
   '    --no-cover 停用封面   --replace-cover 允許替換封面',
