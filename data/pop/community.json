@@ -1,1 +1,296 @@
-[]
+[
+  {
+    "albumId": "album-c7dc42dd3918d91eef44b6698524afe3",
+    "descriptors": [
+      "Wall of Sound",
+      "spiritual",
+      "uplifting",
+      "existential",
+      "introspective",
+      "religious",
+      "passionate",
+      "melodic",
+      "male vocalist",
+      "autumn",
+      "mellow",
+      "optimistic",
+      "bittersweet",
+      "pastoral",
+      "Hindu",
+      "psychedelic",
+      "sentimental",
+      "love",
+      "warm",
+      "longing",
+      "poetic",
+      "lush",
+      "nature",
+      "ethereal",
+      "death",
+      "eclectic",
+      "spring",
+      "dense",
+      "altruistic",
+      "pacifism",
+      "cozy",
+      "peaceful",
+      "compassionate",
+      "atmospheric",
+      "maximalist",
+      "daytime",
+      "jamming",
+      "conscious",
+      "morning",
+      "courage",
+      "friendship",
+      "reincarnation"
+    ],
+    "genres": [
+      "Pop Rock",
+      "Singer-Songwriter",
+      "Folk Rock",
+      "Jam Band",
+      "Psychedelic Pop",
+      "Cosmic Country"
+    ],
+    "id": "community-3fdd95bbb937c6467ba0fb88bc002ccc",
+    "ranks": [
+      {
+        "position": 4,
+        "scope": "year",
+        "year": 1970
+      },
+      {
+        "position": 111,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.13,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.26
+    },
+    "ratingCount": 27101,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:29:32.056Z"
+  },
+  {
+    "albumId": "album-5a84af64417f904cd4e8c39e11d174b7",
+    "descriptors": [
+      "energetic",
+      "dense",
+      "improvisation",
+      "warm",
+      "melodic",
+      "atmospheric",
+      "instrumental"
+    ],
+    "genres": [
+      "Progressive Big Band",
+      "Post-Bop",
+      "Third Stream"
+    ],
+    "id": "community-6036c96ce296fa795e38ad4ca84f6e44",
+    "ranks": [
+      {
+        "position": 855,
+        "scope": "year",
+        "year": 1974
+      }
+    ],
+    "rating": {
+      "original": 3.77,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.54
+    },
+    "ratingCount": 95,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:29:32.056Z"
+  },
+  {
+    "albumId": "album-3d01392e5cb183b5d40acfe5e846fec1",
+    "descriptors": [
+      "pastoral",
+      "warm",
+      "spring",
+      "melodic",
+      "progressive",
+      "concept album",
+      "lush",
+      "seasonal",
+      "male vocalist",
+      "uplifting",
+      "acoustic",
+      "romantic",
+      "playful",
+      "soft",
+      "peaceful",
+      "nature",
+      "mellow",
+      "folklore",
+      "surreal",
+      "ethereal",
+      "autumn",
+      "fantasy",
+      "soothing",
+      "calm",
+      "plants"
+    ],
+    "genres": [
+      "Progressive Folk",
+      "Symphonic Prog",
+      "French-Canadian Folk Music",
+      "Chanson québécoise"
+    ],
+    "id": "community-659cc4fb10a060652e89615ec4db3feb",
+    "ranks": [
+      {
+        "position": 1519,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.24,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.48
+    },
+    "ratingCount": 83,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:29:32.056Z"
+  },
+  {
+    "albumId": "album-833f4bc47c70c38fbfcc3b3b495d3a54",
+    "descriptors": [
+      "lush",
+      "acoustic",
+      "male vocalist",
+      "progressive",
+      "melodic",
+      "uplifting",
+      "rhythmic",
+      "warm",
+      "ethereal",
+      "peaceful",
+      "pastoral",
+      "spring",
+      "poetic",
+      "breakup",
+      "summer",
+      "passionate",
+      "soothing",
+      "optimistic",
+      "surreal",
+      "soft",
+      "melancholic",
+      "fantasy"
+    ],
+    "genres": [
+      "Progressive Folk",
+      "Folk Rock",
+      "Chanson québécoise"
+    ],
+    "id": "community-95a98f629ae5521c8bfcbb310b7ae6d7",
+    "ranks": [
+      {
+        "position": 119,
+        "scope": "year",
+        "year": 1974
+      },
+      {
+        "position": 5559,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.73,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.46
+    },
+    "ratingCount": 1587,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:29:32.056Z"
+  },
+  {
+    "albumId": "album-88fe3b1cece3e79d4d680afd4de9eefd",
+    "descriptors": [
+      "instrumental",
+      "mellow",
+      "romantic",
+      "soothing",
+      "nocturnal",
+      "improvisation",
+      "calm",
+      "urban",
+      "technical",
+      "bittersweet",
+      "atmospheric",
+      "peaceful",
+      "soft",
+      "warm",
+      "introspective",
+      "melancholic",
+      "smooth",
+      "melodic",
+      "acoustic",
+      "rain"
+    ],
+    "genres": [
+      "Cool Jazz",
+      "Modal Jazz"
+    ],
+    "id": "community-c613fcd5fbebf75f8481d1f39164f616",
+    "ranks": [
+      {
+        "position": 930,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.05,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.1
+    },
+    "ratingCount": 7577,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:29:32.056Z"
+  },
+  {
+    "albumId": "album-fae2ee6e2cdd4737ca02ada9a5fef05d",
+    "descriptors": [
+      "instrumental",
+      "acoustic",
+      "improvisation",
+      "repetitive"
+    ],
+    "genres": [
+      "Cool Jazz",
+      "Third Stream"
+    ],
+    "id": "community-e598a2718ed3a6bf1bfa31e816b01192",
+    "ranks": [
+      {
+        "position": 100,
+        "scope": "year",
+        "year": 1960
+      }
+    ],
+    "rating": {
+      "original": 3.53,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.06
+    },
+    "ratingCount": 464,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:29:32.056Z"
+  }
+]

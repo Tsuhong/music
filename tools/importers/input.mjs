@@ -97,7 +97,8 @@ export function parseInputs(source, files, diagnostics) {
           if (source === 'douban' && /\.html?$/.test(ext)) item.snapshot = true;
           items.push(item);
           diagnostics?.rows.push({ ...diagnostic, line: index + 1, index: items.length - 1,
-            cover: row.coverBase64 ? 'available' : diagnostic.cover });
+            cover: row.coverBase64 ? 'available' : diagnostic.cover,
+            ...(item.snapshot && !clean(row.review) ? { missingShortReview: true } : {}) });
         } catch (error) {
           append(name + ' #' + (index + 1), error);
         }

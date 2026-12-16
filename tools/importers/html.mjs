@@ -9,7 +9,10 @@ export function savedPageUrl(content) {
   return /^[ \t]*url:[ \t]*(https?:\/\/\S+)/im.exec(header ?? '')?.[1];
 }
 
-function* descendants(root, skip) {
+const isTextBlock = node => node.tagName === 'div' || node.tagName === 'p';
+const lineBreak = { nodeName: '#text', value: '\n' };
+
+function* descendants(root, skip, preserveLines = false) {
   const pending = [];
   const addChildren = node => {
     for (let i = (node?.childNodes?.length ?? 0) - 1; i >= 0; i--) pending.push(node.childNodes[i]);
@@ -18,6 +21,7 @@ function* descendants(root, skip) {
   while (pending.length) {
     const node = pending.pop();
     if (skip?.(node)) continue;
+    if (preserveLines && isTextBlock(node)) pending.push(lineBreak);
     yield node;
     addChildren(node);
   }
@@ -42,9 +46,9 @@ export function ancestor(node, match) {
 
 function textParts(node, lineBreaks, skip) {
   const parts = [];
-  for (const child of descendants(node, skip)) {
+  for (const child of descendants(node, skip, lineBreaks)) {
     if (child.nodeName === '#text') parts.push(child.value);
-    else if (lineBreaks && child.tagName === 'br') parts.push('\n');
+    else if (lineBreaks && (child.tagName === 'br' || isTextBlock(child))) parts.push('\n');
   }
   return parts;
 }

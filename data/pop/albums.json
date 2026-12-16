@@ -1,1 +1,328 @@
-[]
+[
+  {
+    "artist": "Harmonium",
+    "avgTrackSeconds": 498,
+    "douban": null,
+    "durationSeconds": 2489,
+    "id": "album-3d01392e5cb183b5d40acfe5e846fec1",
+    "language": null,
+    "releaseDate": "30 September 1991",
+    "releaseType": "Album",
+    "rym": {
+      "id": "650610",
+      "url": "https://rateyourmusic.com/release/album/harmonium/si-on-avait-besoin-dune-cinquieme-saison-2/"
+    },
+    "title": "Si on avait besoin d'une cinquième saison",
+    "trackCount": 5,
+    "tracks": [
+      {
+        "durationSeconds": 335,
+        "title": "Vert"
+      },
+      {
+        "durationSeconds": 206,
+        "title": "Dixie"
+      },
+      {
+        "durationSeconds": 627,
+        "title": "Depuis l'automne"
+      },
+      {
+        "durationSeconds": 290,
+        "title": "En pleine face"
+      },
+      {
+        "durationSeconds": 1031,
+        "title": "Histoires sans paroles"
+      }
+    ],
+    "year": 1991
+  },
+  {
+    "artist": "Toshiko Akiyoshi - Lew Tabackin Big Band",
+    "avgTrackSeconds": 495,
+    "douban": null,
+    "durationSeconds": 2476,
+    "id": "album-5a84af64417f904cd4e8c39e11d174b7",
+    "language": null,
+    "releaseDate": "August 1974",
+    "releaseType": "Album",
+    "rym": {
+      "id": "183679",
+      "url": "https://rateyourmusic.com/release/album/toshiko-akiyoshi-lew-tabackin-big-band/kogun/"
+    },
+    "title": "Kogun By",
+    "trackCount": 5,
+    "tracks": [
+      {
+        "durationSeconds": 550,
+        "title": "Elegy"
+      },
+      {
+        "durationSeconds": 623,
+        "title": "Memory"
+      },
+      {
+        "durationSeconds": 406,
+        "title": "Kogun"
+      },
+      {
+        "durationSeconds": 346,
+        "title": "American Ballad"
+      },
+      {
+        "durationSeconds": 551,
+        "title": "Henpecked Old Man"
+      }
+    ],
+    "year": 1974
+  },
+  {
+    "artist": "Harmonium",
+    "avgTrackSeconds": 325,
+    "douban": null,
+    "durationSeconds": 2601,
+    "id": "album-833f4bc47c70c38fbfcc3b3b495d3a54",
+    "language": "French",
+    "releaseDate": "April 1974",
+    "releaseType": "Album",
+    "rym": {
+      "id": "33919",
+      "url": "https://rateyourmusic.com/release/album/harmonium/harmonium/"
+    },
+    "title": "Harmonium By",
+    "trackCount": 8,
+    "tracks": [
+      {
+        "durationSeconds": 396,
+        "title": "Harmonium"
+      },
+      {
+        "durationSeconds": 265,
+        "title": "Si doucement"
+      },
+      {
+        "durationSeconds": 344,
+        "title": "Aujourd'hui, je dis bonjour à la vie"
+      },
+      {
+        "durationSeconds": 347,
+        "title": "Vieilles courroies"
+      },
+      {
+        "durationSeconds": 280,
+        "title": "Attends-moi"
+      },
+      {
+        "durationSeconds": 201,
+        "title": "Pour un instant"
+      },
+      {
+        "durationSeconds": 343,
+        "title": "De la chambre au salon"
+      },
+      {
+        "durationSeconds": 425,
+        "title": "Un musicien parmi tant d'autres"
+      }
+    ],
+    "year": 1974
+  },
+  {
+    "artist": "Bill Evans Trio",
+    "avgTrackSeconds": 382,
+    "douban": null,
+    "durationSeconds": 2295,
+    "id": "album-88fe3b1cece3e79d4d680afd4de9eefd",
+    "language": null,
+    "releaseDate": "1962",
+    "releaseType": "Album",
+    "rym": {
+      "id": "11215",
+      "url": "https://rateyourmusic.com/release/album/bill-evans-trio/waltz-for-debby/"
+    },
+    "title": "Waltz for Debby By",
+    "trackCount": 6,
+    "tracks": [
+      {
+        "durationSeconds": 296,
+        "title": "My Foolish Heart"
+      },
+      {
+        "durationSeconds": 414,
+        "title": "Waltz for Debby"
+      },
+      {
+        "durationSeconds": 455,
+        "title": "Detour Ahead"
+      },
+      {
+        "durationSeconds": 431,
+        "title": "My Romance"
+      },
+      {
+        "durationSeconds": 302,
+        "title": "Some Other Time"
+      },
+      {
+        "durationSeconds": 397,
+        "title": "Milestones"
+      }
+    ],
+    "year": 1962
+  },
+  {
+    "artist": "George Harrison",
+    "avgTrackSeconds": 270,
+    "douban": null,
+    "durationSeconds": 6213,
+    "id": "album-c7dc42dd3918d91eef44b6698524afe3",
+    "language": "English",
+    "releaseDate": "30 November 1970",
+    "releaseType": "Album",
+    "rym": {
+      "id": "2264",
+      "url": "https://rateyourmusic.com/release/album/george-harrison/all-things-must-pass/"
+    },
+    "title": "All Things Must Pass By",
+    "trackCount": 23,
+    "tracks": [
+      {
+        "durationSeconds": 170,
+        "title": "I'd Have You Anytime"
+      },
+      {
+        "durationSeconds": 279,
+        "title": "My Sweet Lord"
+      },
+      {
+        "durationSeconds": 335,
+        "title": "Wah-Wah"
+      },
+      {
+        "durationSeconds": 430,
+        "title": "Isn't It a Pity (Version One)"
+      },
+      {
+        "durationSeconds": 258,
+        "title": "What Is Life"
+      },
+      {
+        "durationSeconds": 267,
+        "title": "If Not for You"
+      },
+      {
+        "durationSeconds": 183,
+        "title": "Behind That Locked Door"
+      },
+      {
+        "durationSeconds": 295,
+        "title": "Let It Down"
+      },
+      {
+        "durationSeconds": 172,
+        "title": "Run of the Mill"
+      },
+      {
+        "durationSeconds": 227,
+        "title": "Beware of Darkness"
+      },
+      {
+        "durationSeconds": 183,
+        "title": "Apple Scruffs"
+      },
+      {
+        "durationSeconds": 227,
+        "title": "Ballad of Sir Frankie Crisp (Let It Roll)"
+      },
+      {
+        "durationSeconds": 164,
+        "title": "Awaiting on You All"
+      },
+      {
+        "durationSeconds": 226,
+        "title": "All Things Must Pass"
+      },
+      {
+        "durationSeconds": 294,
+        "title": "I Dig Love"
+      },
+      {
+        "durationSeconds": 215,
+        "title": "Art of Dying"
+      },
+      {
+        "durationSeconds": 286,
+        "title": "Isn't It a Pity (Version Two)"
+      },
+      {
+        "durationSeconds": 346,
+        "title": "Hear Me Lord"
+      },
+      {
+        "durationSeconds": 667,
+        "title": "Out of the Blue"
+      },
+      {
+        "durationSeconds": 49,
+        "title": "It's Johnny's Birthday"
+      },
+      {
+        "durationSeconds": 195,
+        "title": "Plug Me In"
+      },
+      {
+        "durationSeconds": 419,
+        "title": "I Remember Jeep"
+      },
+      {
+        "durationSeconds": 326,
+        "title": "Thanks for the Pepperoni"
+      }
+    ],
+    "year": 1970
+  },
+  {
+    "artist": "The Modern Jazz Quartet",
+    "avgTrackSeconds": 366,
+    "douban": null,
+    "durationSeconds": 2195,
+    "id": "album-fae2ee6e2cdd4737ca02ada9a5fef05d",
+    "language": null,
+    "releaseDate": "March 1960",
+    "releaseType": "Album",
+    "rym": {
+      "id": "167621",
+      "url": "https://rateyourmusic.com/release/album/the-modern-jazz-quartet/pyramid/"
+    },
+    "title": "Pyramid By",
+    "trackCount": 6,
+    "tracks": [
+      {
+        "durationSeconds": 150,
+        "title": "Vendome"
+      },
+      {
+        "durationSeconds": 646,
+        "title": "Pyramid"
+      },
+      {
+        "durationSeconds": 302,
+        "title": "It Don't Mean a Thing (If It Ain't Got That Swing)"
+      },
+      {
+        "durationSeconds": 274,
+        "title": "Django"
+      },
+      {
+        "durationSeconds": 375,
+        "title": "How High the Moon"
+      },
+      {
+        "durationSeconds": 448,
+        "title": "Romaine"
+      }
+    ],
+    "year": 1960
+  }
+]

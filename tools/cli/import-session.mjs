@@ -89,14 +89,19 @@ function show(io, source, diagnostics, changes, covers, details) {
   io.print(source + '｜' + Object.entries(actions).map(([key, label]) => label + ' ' + count(key)).join('、') +
     '、解析錯誤 ' + errors.length + '、待補錄 ' + pending);
   for (const { file, message } of errors) io.print('  ' + file + '：' + traditionalChinese(message));
+  let missingShortReview = false;
   for (const change of changes) {
-    const { fileIndex, line } = diagnostics.rows[change.index];
+    const { fileIndex, line, missingShortReview: missing = false } = diagnostics.rows[change.index];
     const cover = covers.get(change.index);
+    const reviewMissing = missing && change.action !== 'skip';
+    missingShortReview ||= reviewMissing;
     const notes = [actions[change.action], coverLabels[cover?.status], cover?.error,
+      reviewMissing ? 'HTML 未包含短評' : null,
       change.needsReview?.length ? '待補錄 ' + change.needsReview.join('、') : null].filter(Boolean);
     io.print('  ' + change.index + ' ' + change.title + ' [' + diagnostics.files[fileIndex].name + ' #' + line + '] ' + notes.join('｜'));
     if (details && change.diff) io.json(change.diff);
   }
+  if (missingShortReview) io.print('  請在豆瓣顯示自己的短評，確認能看到第一行日期，再用 SingleFile 儲存整頁並重新匯入。');
 }
 
 

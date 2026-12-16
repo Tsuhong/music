@@ -176,6 +176,35 @@ test('相同的藝人、年份及曲序可自動配對，略過的來源可重�
   assert.equal(database.inspect()['pop/albums'].length, 2);
 });
 
+test('豆瓣預覽提示短評缺失，補存短評後以第一行日期更新原聆聽紀錄', async t => {
+  const { put, run, database } = await cliWorkspace(t);
+  const link = '<a href="https://music.douban.com/subject/123456789/">Synthetic Release</a>';
+  const path = put(inboxFile('豆瓣清單.html'), `<div class="grid-view">
+    <div class="item comment-item sf-unselected"></div>
+    <div class="item comment-item"><div class="info"><ul><li class="title">${link}</li></ul></div></div>
+  </div>`);
+  const missing = await run(['i', 'd', path], confirmImport('2'));
+  const [original] = database.inspect()['pop/listening'];
+  assert.match(missing.output.join('\n'), /HTML 未包含短評/);
+  assert.equal(original.listenedOn, null);
+
+  put(inboxFile('豆瓣清單.html'), `<div class="list-view"><div class="item comment-item">
+    <div class="info"><ul><li class="title">${link}</li>
+    <li><span class="date">2026-12-16</span></li>
+    <li><div>2026.08.28</div><div>8.5</div></li></ul></div></div></div>`);
+  const preview = await run(['i', 'd', path, '--dry-run', '--detail']);
+  assert.equal(preview.objects[0].listening.listenedOn.after, '2026-08-28');
+  assert.deepEqual(database.inspect()['pop/listening'], [original]);
+
+  await run(['i', 'd', path], confirmImport('1'));
+  const records = database.inspect()['pop/listening'];
+  assert.equal(records.length, 1);
+  assert.equal(records[0].id, original.id);
+  assert.equal(records[0].listenedOn, '2026-08-28');
+  assert.equal(records[0].rating.value, 8.5);
+  assert.deepEqual(records[0].needsReview, []);
+});
+
 test('封面處理失敗的內容可以重試，有效頁面照常匯入', async t => {
   const { workspace, put, run, database } = await cliWorkspace(t);
   const original = rymHtml.match(/base64,([^"]+)/)[1];
