@@ -823,11 +823,14 @@
     "comment": null,
     "id": "listen-e77b7a0a2a47791d8c3482a99c0a8ad3",
     "listenedOn": "2026-07-04",
-    "needsReview": [
-      "rating"
-    ],
+    "needsReview": [],
     "publicComment": false,
-    "rating": null,
+    "rating": {
+      "original": 8.8,
+      "scale": 10,
+      "source": "douban",
+      "value": 8.8
+    },
     "source": "douban",
     "sourceKey": "source-802f070cfbc229612fdd65a97f5996c2"
   },
