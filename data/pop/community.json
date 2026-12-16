@@ -1,5 +1,200 @@
 [
   {
+    "albumId": "album-e15754afa8a7e6c13a1a319bf331fff3",
+    "descriptors": [
+      "melodic",
+      "poetic",
+      "male vocalist",
+      "nature"
+    ],
+    "genres": [
+      "Heavy Metal",
+      "Progressive Metal",
+      "Hard Rock"
+    ],
+    "id": "community-049cc220b826b1aed06735749b51d483",
+    "ranks": [
+      {
+        "position": 699,
+        "scope": "year",
+        "year": 1992
+      }
+    ],
+    "rating": {
+      "original": 3.17,
+      "scale": 5,
+      "source": "rym",
+      "value": 6.34
+    },
+    "ratingCount": 343,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
+    "albumId": "album-444556782544268e60effcb9f9b6a0d8",
+    "descriptors": [
+      "spiritual",
+      "uplifting",
+      "religious",
+      "passionate",
+      "avant-garde",
+      "male vocalist",
+      "hypnotic",
+      "psychedelic",
+      "warm",
+      "improvisation",
+      "dense",
+      "epic",
+      "meditative",
+      "lush",
+      "optimistic",
+      "peaceful",
+      "progressive",
+      "nature",
+      "soothing",
+      "complex",
+      "atmospheric",
+      "chaotic",
+      "triumphant",
+      "acoustic",
+      "melodic",
+      "repetitive",
+      "happy",
+      "altruistic",
+      "ethereal",
+      "maximalist",
+      "technical",
+      "compassionate",
+      "spring",
+      "nonlexical vocables",
+      "bright",
+      "polyphonic",
+      "hazy",
+      "free rhythm",
+      "pacifism",
+      "twinkling",
+      "wind",
+      "mysticism"
+    ],
+    "genres": [
+      "Spiritual Jazz",
+      "Avant-Garde Jazz",
+      "The New Thing",
+      "Free Jazz",
+      "Soul Jazz",
+      "Yodeling"
+    ],
+    "id": "community-17cf3cbce710ca43074fc958f6a73661",
+    "ranks": [
+      {
+        "position": 4,
+        "scope": "year",
+        "year": 1969
+      },
+      {
+        "position": 89,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.18,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.36
+    },
+    "ratingCount": 23307,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
+    "albumId": "album-62e3053f2cf5f3ab2200a663cec96619",
+    "descriptors": [
+      "spiritual",
+      "improvisation",
+      "instrumental",
+      "passionate",
+      "complex",
+      "suite",
+      "acoustic",
+      "meditative",
+      "religious",
+      "avant-garde",
+      "hypnotic",
+      "technical",
+      "concept album",
+      "uplifting",
+      "triumphant",
+      "through-composed",
+      "serious",
+      "love",
+      "warm",
+      "longing",
+      "Christian",
+      "movement",
+      "mysticism",
+      "evening",
+      "atmospheric"
+    ],
+    "genres": [
+      "Spiritual Jazz",
+      "Avant-Garde Jazz",
+      "The New Thing",
+      "Modal Jazz",
+      "Post-Bop"
+    ],
+    "id": "community-2f6a46d1b3f924fd3227747c815f3167",
+    "ranks": [
+      {
+        "position": 1,
+        "scope": "year",
+        "year": 1965
+      },
+      {
+        "position": 22,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.3,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.6
+    },
+    "ratingCount": 49090,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
+    "albumId": "album-9020548fc837f177f5f9569f4370bd1b",
+    "descriptors": [
+      "melodic"
+    ],
+    "genres": [
+      "Alternative Rock",
+      "Folk Rock",
+      "Pop Rock"
+    ],
+    "id": "community-3ce996b7939299746b2e64a5f316f510",
+    "ranks": [
+      {
+        "position": 1423,
+        "scope": "year",
+        "year": 2008
+      }
+    ],
+    "rating": {
+      "original": 3.24,
+      "scale": 5,
+      "source": "rym",
+      "value": 6.48
+    },
+    "ratingCount": 230,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
     "albumId": "album-c7dc42dd3918d91eef44b6698524afe3",
     "descriptors": [
       "Wall of Sound",
@@ -75,6 +270,156 @@
     "ratingCount": 27101,
     "source": "rym",
     "updatedAt": "2026-12-16T09:29:32.056Z"
+  },
+  {
+    "albumId": "album-470b864a2eb39a255dae194d031c6d22",
+    "descriptors": [
+      "soft",
+      "instrumental",
+      "peaceful",
+      "calm",
+      "soothing",
+      "mellow",
+      "melancholic",
+      "romantic",
+      "lush",
+      "passionate",
+      "nocturnal",
+      "duet",
+      "technical",
+      "improvisation",
+      "melodic",
+      "minimalistic",
+      "polyphonic",
+      "sentimental",
+      "autumn"
+    ],
+    "genres": [
+      "Cool Jazz"
+    ],
+    "id": "community-415312aba38857f34c953211cc67f690",
+    "ranks": [
+      {
+        "position": 9,
+        "scope": "year",
+        "year": 1962
+      },
+      {
+        "position": 1890,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.83,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.66
+    },
+    "ratingCount": 6343,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
+    "albumId": "album-fb40a9b3dcf0bebd86eac8d2cc5b5e1f",
+    "descriptors": [
+      "instrumental",
+      "melancholic",
+      "lush",
+      "bright",
+      "improvisation",
+      "mellow",
+      "warm",
+      "uplifting",
+      "melodic",
+      "bittersweet",
+      "happy"
+    ],
+    "genres": [
+      "Jazz Fusion",
+      "Smooth Jazz",
+      "Jazz-Funk"
+    ],
+    "id": "community-433d49594d7a4f99456ad87766604678",
+    "ranks": [
+      {
+        "position": 123,
+        "scope": "year",
+        "year": 1977
+      },
+      {
+        "position": 6855,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.72,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.44
+    },
+    "ratingCount": 372,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
+    "albumId": "album-63da95b597ccb19ae96596d872f8800f",
+    "descriptors": [
+      "playful",
+      "technical"
+    ],
+    "genres": [
+      "Jazz Fusion",
+      "City Pop",
+      "Jazz-Funk"
+    ],
+    "id": "community-54528fd8e6b24f9c7480b45d02db0090",
+    "ranks": [
+      {
+        "position": 280,
+        "scope": "year",
+        "year": 1979
+      }
+    ],
+    "rating": {
+      "original": 3.56,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.12
+    },
+    "ratingCount": 217,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
+    "albumId": "album-9056a5b1f5efbc1cbc5dd548d72d3be1",
+    "descriptors": [
+      "summer"
+    ],
+    "genres": [
+      "Bossa nova",
+      "Cool Jazz",
+      "West Coast Jazz",
+      "Samba-jazz"
+    ],
+    "id": "community-54769dbe90d5a8b92267ce4d2e344597",
+    "ranks": [
+      {
+        "position": 571,
+        "scope": "year",
+        "year": 1969
+      }
+    ],
+    "rating": {
+      "original": 3.38,
+      "scale": 5,
+      "source": "rym",
+      "value": 6.76
+    },
+    "ratingCount": 183,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:47:31.402Z"
   },
   {
     "albumId": "album-5a84af64417f904cd4e8c39e11d174b7",
@@ -164,6 +509,98 @@
     "updatedAt": "2026-12-16T09:29:32.056Z"
   },
   {
+    "albumId": "album-b58f2972928381a18ff4e1f82e7d313c",
+    "descriptors": [
+      "instrumental",
+      "improvisation",
+      "warm",
+      "technical",
+      "acoustic",
+      "passionate",
+      "bittersweet",
+      "uplifting",
+      "melodic",
+      "playful",
+      "peaceful",
+      "energetic",
+      "complex",
+      "triple meter",
+      "polyrhythm",
+      "romantic",
+      "mellow",
+      "spiritual",
+      "meditative",
+      "summer",
+      "cozy",
+      "modal harmony",
+      "atmospheric"
+    ],
+    "genres": [
+      "Modal Jazz",
+      "Post-Bop",
+      "Cool Jazz"
+    ],
+    "id": "community-7868ce6cb8c9dbc6bb316ba395637a56",
+    "ranks": [
+      {
+        "position": 1,
+        "scope": "year",
+        "year": 1961
+      },
+      {
+        "position": 125,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.13,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.26
+    },
+    "ratingCount": 22543,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
+    "albumId": "album-96108579a1094b89c02edfcdcd0a4b3b",
+    "descriptors": [
+      "mellow",
+      "instrumental",
+      "soothing",
+      "ballad",
+      "soft",
+      "playful",
+      "lush",
+      "warm",
+      "atmospheric",
+      "orchestral"
+    ],
+    "genres": [
+      "Cool Jazz",
+      "Easy Listening",
+      "Bossa nova"
+    ],
+    "id": "community-8b1c613b41f39ba6afc0a103b442f16b",
+    "ranks": [
+      {
+        "position": 242,
+        "scope": "year",
+        "year": 1971
+      }
+    ],
+    "rating": {
+      "original": 3.65,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.3
+    },
+    "ratingCount": 712,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
     "albumId": "album-833f4bc47c70c38fbfcc3b3b495d3a54",
     "descriptors": [
       "lush",
@@ -218,6 +655,56 @@
     "updatedAt": "2026-12-16T09:29:32.056Z"
   },
   {
+    "albumId": "album-2f9c3164661e78843f4bd4f31a36a74b",
+    "descriptors": [
+      "instrumental",
+      "hypnotic",
+      "meditative",
+      "acoustic",
+      "spiritual",
+      "warm",
+      "peaceful",
+      "microtonal",
+      "passionate",
+      "technical",
+      "complex",
+      "improvisation",
+      "soothing",
+      "calm",
+      "rhythmic",
+      "mysterious",
+      "atmospheric",
+      "mellow",
+      "pastoral",
+      "droning"
+    ],
+    "genres": [
+      "Hindustani Classical Music"
+    ],
+    "id": "community-c2fb405dfb369d66310842a7e1bc68d9",
+    "ranks": [
+      {
+        "position": 10,
+        "scope": "year",
+        "year": 1956
+      },
+      {
+        "position": 3829,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.76,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.52
+    },
+    "ratingCount": 3079,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
     "albumId": "album-88fe3b1cece3e79d4d680afd4de9eefd",
     "descriptors": [
       "instrumental",
@@ -262,6 +749,98 @@
     "ratingCount": 7577,
     "source": "rym",
     "updatedAt": "2026-12-16T09:29:32.056Z"
+  },
+  {
+    "albumId": "album-50d5e0864d759dfef34b5a59f388f192",
+    "descriptors": [
+      "mellow",
+      "instrumental",
+      "melodic",
+      "soothing",
+      "nocturnal",
+      "rhythmic",
+      "lush",
+      "sentimental",
+      "sensual",
+      "calm",
+      "romantic",
+      "atmospheric",
+      "bittersweet",
+      "uplifting",
+      "party",
+      "warm",
+      "improvisation",
+      "smooth",
+      "urban"
+    ],
+    "genres": [
+      "Smooth Jazz",
+      "Jazz-Funk",
+      "Smooth Soul",
+      "Soul Jazz"
+    ],
+    "id": "community-cd232d98c63d4994ccce75ca1a646bad",
+    "ranks": [
+      {
+        "position": 166,
+        "scope": "year",
+        "year": 1980
+      }
+    ],
+    "rating": {
+      "original": 3.59,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.18
+    },
+    "ratingCount": 1405,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
+    "albumId": "album-e50fff581339e84b71573159cabd27b4",
+    "descriptors": [
+      "lush",
+      "melodic",
+      "warm",
+      "mellow",
+      "soft",
+      "soothing",
+      "summer",
+      "uplifting",
+      "male vocalist",
+      "peaceful",
+      "rhythmic",
+      "technical",
+      "smooth",
+      "love",
+      "happy",
+      "instrumental",
+      "romantic"
+    ],
+    "genres": [
+      "Smooth Jazz",
+      "Jazz-Funk",
+      "Soul Jazz",
+      "Jazz Pop"
+    ],
+    "id": "community-d13eac0815905910a48679a68ee782d9",
+    "ranks": [
+      {
+        "position": 173,
+        "scope": "year",
+        "year": 1976
+      }
+    ],
+    "rating": {
+      "original": 3.63,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.26
+    },
+    "ratingCount": 2024,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:47:31.402Z"
   },
   {
     "albumId": "album-fae2ee6e2cdd4737ca02ada9a5fef05d",

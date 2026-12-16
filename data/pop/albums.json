@@ -1,5 +1,36 @@
 [
   {
+    "artist": "Ravi Shankar",
+    "avgTrackSeconds": null,
+    "douban": null,
+    "durationSeconds": null,
+    "id": "album-2f9c3164661e78843f4bd4f31a36a74b",
+    "language": null,
+    "releaseDate": "1956",
+    "releaseType": "Album",
+    "rym": {
+      "id": "37241",
+      "url": "https://rateyourmusic.com/release/album/ravi-shankar/music-of-india-three-classical-ragas/"
+    },
+    "title": "Music of India: Three Classical Rāgas By",
+    "trackCount": 3,
+    "tracks": [
+      {
+        "durationSeconds": null,
+        "title": "Rāga Jog"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Rāga \"Ahir-Bhairav\""
+      },
+      {
+        "durationSeconds": null,
+        "title": "Rāga Simhendra-Madhyamam"
+      }
+    ],
+    "year": 1956
+  },
+  {
     "artist": "Harmonium",
     "avgTrackSeconds": 498,
     "douban": null,
@@ -39,6 +70,123 @@
     "year": 1991
   },
   {
+    "artist": "Pharoah Sanders",
+    "avgTrackSeconds": 771,
+    "douban": null,
+    "durationSeconds": 2313,
+    "id": "album-444556782544268e60effcb9f9b6a0d8",
+    "language": "English",
+    "releaseDate": "May 1969",
+    "releaseType": "Album",
+    "rym": {
+      "id": "14795",
+      "url": "https://rateyourmusic.com/release/album/pharoah-sanders/karma/"
+    },
+    "title": "Karma By",
+    "trackCount": 3,
+    "tracks": [
+      {
+        "durationSeconds": 1160,
+        "title": "The Creator Has a Master Plan"
+      },
+      {
+        "durationSeconds": 816,
+        "title": "The Creator Has a Master Plan [continued, unlisted]"
+      },
+      {
+        "durationSeconds": 337,
+        "title": "Colors"
+      }
+    ],
+    "year": 1969
+  },
+  {
+    "artist": "Bill Evans & Jim Hall",
+    "avgTrackSeconds": null,
+    "douban": null,
+    "durationSeconds": null,
+    "id": "album-470b864a2eb39a255dae194d031c6d22",
+    "language": null,
+    "releaseDate": "August 1962",
+    "releaseType": "Album, Collaboration",
+    "rym": {
+      "id": "11440",
+      "url": "https://rateyourmusic.com/release/album/bill-evans-jim-hall/undercurrent/"
+    },
+    "title": "Undercurrent By &",
+    "trackCount": 6,
+    "tracks": [
+      {
+        "durationSeconds": null,
+        "title": "My Funny Valentine"
+      },
+      {
+        "durationSeconds": null,
+        "title": "I Hear a Rhapsody"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Dream Gypsy"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Romain"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Skating in Central Park"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Darn That Dream"
+      }
+    ],
+    "year": 1962
+  },
+  {
+    "artist": "Grover Washington, Jr.",
+    "avgTrackSeconds": 390,
+    "douban": null,
+    "durationSeconds": 2341,
+    "id": "album-50d5e0864d759dfef34b5a59f388f192",
+    "language": "English",
+    "releaseDate": "10 October 1980",
+    "releaseType": "Album",
+    "rym": {
+      "id": "68107",
+      "url": "https://rateyourmusic.com/release/album/grover-washington-jr/winelight/"
+    },
+    "title": "Winelight By",
+    "trackCount": 6,
+    "tracks": [
+      {
+        "durationSeconds": 452,
+        "title": "Winelight"
+      },
+      {
+        "durationSeconds": 352,
+        "title": "Let It Flow (For \"Dr. J\")"
+      },
+      {
+        "durationSeconds": 326,
+        "title": "In the Name of Love"
+      },
+      {
+        "durationSeconds": 376,
+        "title": "Take Me There"
+      },
+      {
+        "durationSeconds": 443,
+        "title": "Just the Two of Us"
+      },
+      {
+        "durationSeconds": 392,
+        "title": "Make Me a Memory (Sad Samba)"
+      }
+    ],
+    "year": 1980
+  },
+  {
     "artist": "Toshiko Akiyoshi - Lew Tabackin Big Band",
     "avgTrackSeconds": 495,
     "douban": null,
@@ -76,6 +224,92 @@
       }
     ],
     "year": 1974
+  },
+  {
+    "artist": "John Coltrane",
+    "avgTrackSeconds": 651,
+    "douban": null,
+    "durationSeconds": 1954,
+    "id": "album-62e3053f2cf5f3ab2200a663cec96619",
+    "language": "English",
+    "releaseDate": "January 1965",
+    "releaseType": "Album",
+    "rym": {
+      "id": "10702",
+      "url": "https://rateyourmusic.com/release/album/john-coltrane/a-love-supreme/"
+    },
+    "title": "A Love Supreme By",
+    "trackCount": 3,
+    "tracks": [
+      {
+        "durationSeconds": 459,
+        "title": "Part I - Acknowledgement"
+      },
+      {
+        "durationSeconds": 435,
+        "title": "Part II - Resolution"
+      },
+      {
+        "durationSeconds": 1060,
+        "title": "Part III - Pursuance / IV - Psalm"
+      }
+    ],
+    "year": 1965
+  },
+  {
+    "artist": "渡辺香津美 [Kazumi Watanabe]",
+    "avgTrackSeconds": 299,
+    "douban": null,
+    "durationSeconds": 2690,
+    "id": "album-63da95b597ccb19ae96596d872f8800f",
+    "language": "Japanese",
+    "releaseDate": "25 June 1979",
+    "releaseType": "Album",
+    "rym": {
+      "id": "278103",
+      "url": "https://rateyourmusic.com/release/album/%E6%B8%A1%E8%BE%BA%E9%A6%99%E6%B4%A5%E7%BE%8E/kylyn/"
+    },
+    "title": "Kylyn By",
+    "trackCount": 9,
+    "tracks": [
+      {
+        "durationSeconds": 116,
+        "title": "199X"
+      },
+      {
+        "durationSeconds": 390,
+        "title": "Sonic Boom"
+      },
+      {
+        "durationSeconds": 317,
+        "title": "Water Ways Flow Backward Again"
+      },
+      {
+        "durationSeconds": 495,
+        "title": "Milestones"
+      },
+      {
+        "durationSeconds": 345,
+        "title": "E-Day Project"
+      },
+      {
+        "durationSeconds": 274,
+        "title": "Akasaka Moon"
+      },
+      {
+        "durationSeconds": 149,
+        "title": "Kylyn"
+      },
+      {
+        "durationSeconds": 398,
+        "title": "I'll Be There"
+      },
+      {
+        "durationSeconds": 206,
+        "title": "Mother Terra"
+      }
+    ],
+    "year": 1979
   },
   {
     "artist": "Harmonium",
@@ -170,6 +404,214 @@
       }
     ],
     "year": 1962
+  },
+  {
+    "artist": "痛仰乐队 [Miserable Faith]",
+    "avgTrackSeconds": null,
+    "douban": null,
+    "durationSeconds": null,
+    "id": "album-9020548fc837f177f5f9569f4370bd1b",
+    "language": "Chinese",
+    "releaseDate": "30 September 2008",
+    "releaseType": "Album",
+    "rym": {
+      "id": "1851067",
+      "url": "https://rateyourmusic.com/release/album/%E7%97%9B%E4%BB%B0%E4%B9%90%E9%98%9F/%E4%B8%8D%E8%A6%81%E5%81%9C%E6%AD%A2%E6%88%91%E7%9A%84%E9%9F%B3%E4%B9%90-the-music-wont-be-stopped/"
+    },
+    "title": "不要停止我的音乐 (The Music Won't Be Stopped) By",
+    "trackCount": 10,
+    "tracks": [
+      {
+        "durationSeconds": null,
+        "title": "再见杰克"
+      },
+      {
+        "durationSeconds": null,
+        "title": "公路之歌"
+      },
+      {
+        "durationSeconds": null,
+        "title": "低处穿巡"
+      },
+      {
+        "durationSeconds": null,
+        "title": "角色"
+      },
+      {
+        "durationSeconds": null,
+        "title": "安阳"
+      },
+      {
+        "durationSeconds": null,
+        "title": "空城"
+      },
+      {
+        "durationSeconds": null,
+        "title": "西湖"
+      },
+      {
+        "durationSeconds": null,
+        "title": "异乡"
+      },
+      {
+        "durationSeconds": null,
+        "title": "为你唱首歌"
+      },
+      {
+        "durationSeconds": null,
+        "title": "不要停止我的音乐"
+      }
+    ],
+    "year": 2008
+  },
+  {
+    "artist": "Paul Desmond",
+    "avgTrackSeconds": 240,
+    "douban": null,
+    "durationSeconds": 2396,
+    "id": "album-9056a5b1f5efbc1cbc5dd548d72d3be1",
+    "language": null,
+    "releaseDate": "April 1969",
+    "releaseType": "Album",
+    "rym": {
+      "id": "597428",
+      "url": "https://rateyourmusic.com/release/album/paul-desmond/summertime/"
+    },
+    "title": "Summertime By",
+    "trackCount": 10,
+    "tracks": [
+      {
+        "durationSeconds": 260,
+        "title": "Samba With Some Barbecue"
+      },
+      {
+        "durationSeconds": 330,
+        "title": "Olvidar"
+      },
+      {
+        "durationSeconds": 130,
+        "title": "Ob-La-Di, Ob-La-Da"
+      },
+      {
+        "durationSeconds": 285,
+        "title": "Emily"
+      },
+      {
+        "durationSeconds": 185,
+        "title": "Someday My Prince Will Come"
+      },
+      {
+        "durationSeconds": 180,
+        "title": "Autumn Leaves"
+      },
+      {
+        "durationSeconds": 330,
+        "title": "Where Is Love?"
+      },
+      {
+        "durationSeconds": 186,
+        "title": "Lady in Cement"
+      },
+      {
+        "durationSeconds": 270,
+        "title": "North by Northeast"
+      },
+      {
+        "durationSeconds": 240,
+        "title": "Summertime"
+      }
+    ],
+    "year": 1969
+  },
+  {
+    "artist": "Bill Evans",
+    "avgTrackSeconds": 254,
+    "douban": null,
+    "durationSeconds": 2283,
+    "id": "album-96108579a1094b89c02edfcdcd0a4b3b",
+    "language": null,
+    "releaseDate": "February 1971",
+    "releaseType": "Album",
+    "rym": {
+      "id": "39474",
+      "url": "https://rateyourmusic.com/release/album/bill-evans/from-left-to-right/"
+    },
+    "title": "From Left to Right By",
+    "trackCount": 9,
+    "tracks": [
+      {
+        "durationSeconds": 244,
+        "title": "What Are You Doing the Rest of Your Life?"
+      },
+      {
+        "durationSeconds": 320,
+        "title": "I'm All Smiles"
+      },
+      {
+        "durationSeconds": 303,
+        "title": "Why Did I Choose You?"
+      },
+      {
+        "durationSeconds": 205,
+        "title": "Soirée"
+      },
+      {
+        "durationSeconds": 185,
+        "title": "The Dolphin - Before"
+      },
+      {
+        "durationSeconds": 186,
+        "title": "The Dolphin - After"
+      },
+      {
+        "durationSeconds": 170,
+        "title": "Lullaby for Helene"
+      },
+      {
+        "durationSeconds": 335,
+        "title": "Like Someone in Love"
+      },
+      {
+        "durationSeconds": 335,
+        "title": "Children's Play Song"
+      }
+    ],
+    "year": 1971
+  },
+  {
+    "artist": "John Coltrane",
+    "avgTrackSeconds": 606,
+    "douban": null,
+    "durationSeconds": 2426,
+    "id": "album-b58f2972928381a18ff4e1f82e7d313c",
+    "language": null,
+    "releaseDate": "March 1961",
+    "releaseType": "Album",
+    "rym": {
+      "id": "11392",
+      "url": "https://rateyourmusic.com/release/album/john-coltrane/my-favorite-things/"
+    },
+    "title": "My Favorite Things By",
+    "trackCount": 4,
+    "tracks": [
+      {
+        "durationSeconds": 821,
+        "title": "My Favorite Things"
+      },
+      {
+        "durationSeconds": 339,
+        "title": "Everytime We Say Goodbye"
+      },
+      {
+        "durationSeconds": 691,
+        "title": "Summertime"
+      },
+      {
+        "durationSeconds": 575,
+        "title": "But Not for Me"
+      }
+    ],
+    "year": 1961
   },
   {
     "artist": "George Harrison",
@@ -283,6 +725,112 @@
     "year": 1970
   },
   {
+    "artist": "唐朝 [Tang Dynasty]",
+    "avgTrackSeconds": 324,
+    "douban": null,
+    "durationSeconds": 3562,
+    "id": "album-e15754afa8a7e6c13a1a319bf331fff3",
+    "language": "Chinese",
+    "releaseDate": "11 December 1992",
+    "releaseType": "Album",
+    "rym": {
+      "id": "440985",
+      "url": "https://rateyourmusic.com/release/album/%E5%94%90%E6%9C%9D/%E5%A4%A2%E5%9B%9E%E5%94%90%E6%9C%9D-a-dream-return-to-tang-dynasty/"
+    },
+    "title": "夢回唐朝 [A Dream Return to Tang Dynasty] By",
+    "trackCount": 11,
+    "tracks": [
+      {
+        "durationSeconds": 263,
+        "title": "Internationale"
+      },
+      {
+        "durationSeconds": 420,
+        "title": "A Dream Return to Tang Dynasty"
+      },
+      {
+        "durationSeconds": 349,
+        "title": "The Sun"
+      },
+      {
+        "durationSeconds": 390,
+        "title": "Nine-Forth"
+      },
+      {
+        "durationSeconds": 259,
+        "title": "Paradise"
+      },
+      {
+        "durationSeconds": 343,
+        "title": "Choice"
+      },
+      {
+        "durationSeconds": 419,
+        "title": "Soaring Bird"
+      },
+      {
+        "durationSeconds": 291,
+        "title": "Dream of the Doomsday"
+      },
+      {
+        "durationSeconds": 283,
+        "title": "The Moon Hangs High"
+      },
+      {
+        "durationSeconds": 268,
+        "title": "Don't Go Hiding"
+      },
+      {
+        "durationSeconds": 277,
+        "title": "Legend"
+      }
+    ],
+    "year": 1992
+  },
+  {
+    "artist": "George Benson",
+    "avgTrackSeconds": 387,
+    "douban": null,
+    "durationSeconds": 2322,
+    "id": "album-e50fff581339e84b71573159cabd27b4",
+    "language": "English",
+    "releaseDate": "19 March 1976",
+    "releaseType": "Album",
+    "rym": {
+      "id": "6469",
+      "url": "https://rateyourmusic.com/release/album/george-benson/breezin/"
+    },
+    "title": "Breezin' By",
+    "trackCount": 6,
+    "tracks": [
+      {
+        "durationSeconds": 340,
+        "title": "Breezin'"
+      },
+      {
+        "durationSeconds": 483,
+        "title": "This Masquerade"
+      },
+      {
+        "durationSeconds": 306,
+        "title": "Six to Four"
+      },
+      {
+        "durationSeconds": 421,
+        "title": "Affirmation"
+      },
+      {
+        "durationSeconds": 423,
+        "title": "So This Is Love?"
+      },
+      {
+        "durationSeconds": 349,
+        "title": "Lady"
+      }
+    ],
+    "year": 1976
+  },
+  {
     "artist": "The Modern Jazz Quartet",
     "avgTrackSeconds": 366,
     "douban": null,
@@ -324,5 +872,40 @@
       }
     ],
     "year": 1960
+  },
+  {
+    "artist": "Art Farmer",
+    "avgTrackSeconds": null,
+    "douban": null,
+    "durationSeconds": null,
+    "id": "album-fb40a9b3dcf0bebd86eac8d2cc5b5e1f",
+    "language": null,
+    "releaseDate": "March 1977",
+    "releaseType": "Album",
+    "rym": {
+      "id": "225404",
+      "url": "https://rateyourmusic.com/release/album/art-farmer/crawl-space-1/"
+    },
+    "title": "Crawl Space By",
+    "trackCount": 4,
+    "tracks": [
+      {
+        "durationSeconds": null,
+        "title": "Crawl Space"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Siddhartha"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Chanson"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Petite Belle"
+      }
+    ],
+    "year": 1977
   }
 ]
