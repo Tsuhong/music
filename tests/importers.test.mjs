@@ -20,6 +20,19 @@ test('RYM 頁面只匯入社群評分', () => {
   assert.equal(result.items[0].community.rating.value, 8.25);
 });
 
+test('RYM 專輯標題略過手機版藝人署名並保留標題本身的 By', () => {
+  const { files: [file] } = cases.find(item => item.id === 'rym-no-rating');
+  const content = file.content.replace('<h1 itemprop="name">Synthetic Release</h1>', `
+    <div class="album_title">Walking <em>By</em>
+      <input class="album_shortcut">
+      <div class="show-for-small album_artist_small sf-hidden">By <span>Mock Artist</span> &amp; Guest</div>
+    </div>`);
+  const result = parseInputs('rym', [{ ...file, content }]);
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.items[0].album.title, 'Walking By');
+  assert.equal(result.items[0].album.artist, 'Mock Artist');
+});
+
 test('檔案大小與格式錯誤維持在個別檔案，不影響同批有效檔案', () => {
   const valid = cases.find(item => item.id === 'douban-html').files[0];
   const result = parseInputs('douban', [

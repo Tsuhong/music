@@ -509,6 +509,54 @@
     "updatedAt": "2026-12-16T09:29:32.056Z"
   },
   {
+    "albumId": "album-ce6d61f9955404c72a7ce1dfa1911413",
+    "descriptors": [
+      "bittersweet",
+      "male vocalist",
+      "summer",
+      "melodic",
+      "playful",
+      "mellow",
+      "lush",
+      "breakup",
+      "longing",
+      "love",
+      "sentimental",
+      "introspective",
+      "anxious",
+      "quirky",
+      "progressive",
+      "energetic",
+      "triumphant",
+      "eclectic",
+      "surreal"
+    ],
+    "genres": [
+      "Indie Pop",
+      "Chamber Pop",
+      "Power Pop",
+      "Neo-Psychedelia",
+      "Sunshine Pop"
+    ],
+    "id": "community-6cc00e54bd89e5e3564c47301ef80fbf",
+    "ranks": [
+      {
+        "position": 390,
+        "scope": "year",
+        "year": 1999
+      }
+    ],
+    "rating": {
+      "original": 3.54,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.08
+    },
+    "ratingCount": 2115,
+    "source": "rym",
+    "updatedAt": "2026-12-16T09:59:51.305Z"
+  },
+  {
     "albumId": "album-b58f2972928381a18ff4e1f82e7d313c",
     "descriptors": [
       "instrumental",

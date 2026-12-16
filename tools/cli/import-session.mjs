@@ -5,7 +5,7 @@ import { root } from '../config.mjs';
 import { atomicWrite, storage } from '../storage/database.mjs';
 import { currentCover, encodeCover, writeCover } from '../storage/covers.mjs';
 import { applyPreparedImport, planImport, prepareImport } from '../importers/drafts.mjs';
-import { singleFileSource } from '../importers/input.mjs';
+import { parseInputs, singleFileSource } from '../importers/input.mjs';
 import { importPlan, matchesAlbum } from '../processors/import-plan.mjs';
 import { traditionalChinese } from '../../shared/utils/traditional-chinese.mjs';
 import { inbox, inputFile } from './files.mjs';
@@ -30,19 +30,31 @@ function inboxFiles() {
   }
 }
 
-function readSource(path, sources, seen) {
+function readSource(path, sources, seen, readAlbums, includeCovers) {
   const name = basename(path);
   try {
     if (!isHtml(name)) throw new Error('請指定 SingleFile HTML 或 HTM 檔');
     const { content } = inputFile(path, null);
     const fingerprint = createHash('sha256').update(content).digest('hex');
-    if (seen.has(fingerprint) || existsSync(receipt(fingerprint))) return { name, duplicate: true };
+    if (seen.has(fingerprint)) return { name, duplicate: true };
     const html = content.toString('utf8');
     const source = singleFileSource(html);
     if (!source) throw new Error('無法辨認頁面來源');
     if (!sources.includes(source)) return { name };
+    const file = { name, content: html, fingerprint, source, modified: statSync(path).mtimeMs };
     seen.add(fingerprint);
-    return { name, content: html, fingerprint, source, modified: statSync(path).mtimeMs };
+    if (existsSync(receipt(fingerprint))) {
+      const { items, errors } = parseInputs(source, [file]);
+      const albums = readAlbums();
+      const matches = items.map(({ album }) => albums.find(row => matchesAlbum(row, source, album[source])));
+      if (!errors.length && matches.every(Boolean)) {
+        if (source === 'rym' && includeCovers && items[0]?.coverBase64 && !currentCover('pop', matches[0].id)) {
+          return { ...file, coverOnly: true };
+        }
+        return { name, duplicate: true };
+      }
+    }
+    return file;
   } catch (error) {
     return { name, readError: error.message };
   }
@@ -62,14 +74,15 @@ async function planCovers(source, draft, diagnostics, changes, options) {
     }
     try {
       const before = scheduled.has(albumId) ? scheduled.get(albumId) : currentCover('pop', albumId);
-      if (before && !options['replace-cover'] && !scheduled.has(albumId)) {
+      const replace = options['replace-cover'] && !draft.items[index].coverOnly;
+      if (before && !replace && !scheduled.has(albumId)) {
         covers.set(index, { status: 'protected' });
         continue;
       }
       if (cover === 'invalid') throw new Error('內嵌圖片格式無效或超過大小限制');
       const image = await encodeCover(Buffer.from(draft.items[index].coverBase64, 'base64'), { bitmapOnly: true });
       const same = before && image.equals(before);
-      if (!same && before && !options['replace-cover']) {
+      if (!same && before && !replace) {
         covers.set(index, { status: 'protected' });
         continue;
       }
@@ -186,6 +199,9 @@ async function importSource(source, files, options, io, previewDatabase) {
   const database = previewDatabase ?? (source === 'douban' ? storage.inspect() : storage.read());
   const diagnostics = { files: [], rows: [] };
   const draft = prepareImport(source, files, database, diagnostics);
+  for (const { index, fileIndex } of diagnostics.rows) {
+    if (files[fileIndex].coverOnly) draft.items[index].coverOnly = true;
+  }
   if (previewDatabase) {
     const { next, changes } = importPlan(database, draft.items);
     const covers = await planCovers(source, draft, diagnostics, changes, options);
@@ -257,8 +273,10 @@ async function importSource(source, files, options, io, previewDatabase) {
 
 export async function importSession(sources, paths, options, io) {
   const seen = new Set();
+  let albums;
+  const readAlbums = () => albums ??= storage.inspect()['pop/albums'];
   const files = [...new Set((paths.length ? paths : inboxFiles()).map(path => resolve(path)))]
-    .map(path => readSource(path, sources, seen));
+    .map(path => readSource(path, sources, seen, readAlbums, !options['no-cover']));
   const skipped = files.filter(file => file.duplicate).length;
   if (skipped) io.print('跳過已處理或重複檔案 ' + skipped);
   const failed = files.filter(file => file.readError);

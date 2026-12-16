@@ -102,8 +102,33 @@ test('混合 SingleFile 匯入、人工三欄、社群重匯及刪除的完整�
   assert.deepEqual(after['local/listening-comments'], []);
   assert.equal(existsSync(cover), false);
   assert.equal(readdirSync(join(workspace, 'local/backups/covers/pop')).length, 1);
-  await run(['i']);
+  const reimport = await run(['i'], confirmImport('2', '1', '1'));
+  assert.equal(reimport.code, 0);
+  const restored = database.inspect();
+  assert.equal(restored['pop/albums'].length, 1);
+  assert.equal(restored['pop/albums'][0].douban.id, album.douban.id);
+  assert.equal(restored['pop/albums'][0].rym.id, album.rym.id);
+  assert.equal(restored['pop/listening'].length, 1);
+  assert.equal(restored['pop/community'].length, 1);
+  assert.ok(existsSync(cover));
+});
+
+test('預設掃描收件匣時重新匯入已刪除的專輯', async t => {
+  const { put, run, database } = await cliWorkspace(t);
+  const path = put(inboxFile('rym.html'), rymHtml);
+  await run(['i', 'r', path]);
+  const [album] = database.inspect()['pop/albums'];
+  await run(['rm', album.id, '--confirm']);
+
+  assert.match((await run(['i', '--dry-run'])).output.join('\n'), /新增 1/);
   assert.deepEqual(database.inspect()['pop/albums'], []);
+
+  assert.equal((await run(['i'])).code, 0);
+  const restored = database.inspect();
+  assert.deepEqual(restored['pop/albums'], [album]);
+  assert.equal(restored['pop/community'].length, 1);
+  assert.match((await run(['i'])).output.join('\n'), /跳過已處理或重複檔案 1/);
+  assert.deepEqual(database.inspect(), restored);
 });
 
 test('豆瓣批次逐項更新、新建或跳過，核對整批後才寫入', async t => {
@@ -217,6 +242,29 @@ test('封面處理失敗的內容可以重試，有效頁面照常匯入', async
   assert.equal((await run(['i', '--no-cover'])).code, 0);
   assert.equal(readdirSync(join(workspace, 'local/singlefile-imported')).length, 2);
   assert.equal(database.inspect()['pop/albums'].length, 1);
+});
+
+test('已匯入的 RYM 頁面可補回封面並保留後續更新的資料', async t => {
+  const { workspace, put, run, database } = await cliWorkspace(t);
+  const original = put(inboxFile('RYM.html'), rymHtml);
+  assert.equal((await run(['i', 'r', original, '--no-cover'])).code, 0);
+  const updated = put('local/RYM-new.html', rymHtml.replace('3.75', '4.1').replace('Track A', 'Updated track'));
+  assert.equal((await run(['i', 'r', updated, '--no-cover'])).code, 0);
+  const before = database.inspect();
+  const [album] = before['pop/albums'];
+  const cover = join(workspace, 'data/covers/pop', album.id + '.webp');
+  assert.equal(album.tracks[0].title, 'Updated track');
+  assert.equal(before['pop/community'][0].rating.value, 8.2);
+
+  assert.match((await run(['i', 'r', '--no-cover'])).output.join('\n'), /跳過已處理或重複檔案 1/);
+  assert.match((await run(['i', 'r', '--dry-run'])).output.join('\n'), /無變更｜新增封面/);
+  assert.equal(existsSync(cover), false);
+  const result = await run(['i', 'r']);
+  assert.equal(result.code, 0);
+  assert.match(result.output.join('\n'), /無變更｜新增封面/);
+  assert.equal(readFileSync(cover).toString('ascii', 8, 12), 'WEBP');
+  assert.deepEqual(database.inspect(), before);
+  assert.match((await run(['i', 'r'])).output.join('\n'), /跳過已處理或重複檔案 1/);
 });
 
 test('編輯草稿限制為三欄、驗證日期及版本，新增聆聽可獨立儲存', async t => {

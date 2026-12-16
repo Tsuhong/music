@@ -45,6 +45,12 @@ export function importPlan(db, items, decisions = {}, now = new Date().toISOStri
     const { source } = item;
     const identity = item.album[source];
     const sameSource = albums.filter(row => matchesAlbum(row, source, identity));
+    if (item.coverOnly) {
+      const row = sameSource[0];
+      if (!row) throw new Error('封面的關聯記錄已變更，請重新匯入');
+      changes.push({ index, title: row.title, albumId: row.id, action: 'unchanged' });
+      continue;
+    }
     const similar = albums.filter(row => fold(row.title) === fold(item.album.title) || sameRelease(row, item.album));
     const decision = decisions[index];
     if (decision === 'skip') {

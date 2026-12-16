@@ -12,7 +12,7 @@
       "id": "37241",
       "url": "https://rateyourmusic.com/release/album/ravi-shankar/music-of-india-three-classical-ragas/"
     },
-    "title": "Music of India: Three Classical Rāgas By",
+    "title": "Music of India: Three Classical Rāgas",
     "trackCount": 3,
     "tracks": [
       {
@@ -82,7 +82,7 @@
       "id": "14795",
       "url": "https://rateyourmusic.com/release/album/pharoah-sanders/karma/"
     },
-    "title": "Karma By",
+    "title": "Karma",
     "trackCount": 3,
     "tracks": [
       {
@@ -113,7 +113,7 @@
       "id": "11440",
       "url": "https://rateyourmusic.com/release/album/bill-evans-jim-hall/undercurrent/"
     },
-    "title": "Undercurrent By &",
+    "title": "Undercurrent",
     "trackCount": 6,
     "tracks": [
       {
@@ -156,7 +156,7 @@
       "id": "68107",
       "url": "https://rateyourmusic.com/release/album/grover-washington-jr/winelight/"
     },
-    "title": "Winelight By",
+    "title": "Winelight",
     "trackCount": 6,
     "tracks": [
       {
@@ -199,7 +199,7 @@
       "id": "183679",
       "url": "https://rateyourmusic.com/release/album/toshiko-akiyoshi-lew-tabackin-big-band/kogun/"
     },
-    "title": "Kogun By",
+    "title": "Kogun",
     "trackCount": 5,
     "tracks": [
       {
@@ -238,7 +238,7 @@
       "id": "10702",
       "url": "https://rateyourmusic.com/release/album/john-coltrane/a-love-supreme/"
     },
-    "title": "A Love Supreme By",
+    "title": "A Love Supreme",
     "trackCount": 3,
     "tracks": [
       {
@@ -269,7 +269,7 @@
       "id": "278103",
       "url": "https://rateyourmusic.com/release/album/%E6%B8%A1%E8%BE%BA%E9%A6%99%E6%B4%A5%E7%BE%8E/kylyn/"
     },
-    "title": "Kylyn By",
+    "title": "Kylyn",
     "trackCount": 9,
     "tracks": [
       {
@@ -324,7 +324,7 @@
       "id": "33919",
       "url": "https://rateyourmusic.com/release/album/harmonium/harmonium/"
     },
-    "title": "Harmonium By",
+    "title": "Harmonium",
     "trackCount": 8,
     "tracks": [
       {
@@ -375,7 +375,7 @@
       "id": "11215",
       "url": "https://rateyourmusic.com/release/album/bill-evans-trio/waltz-for-debby/"
     },
-    "title": "Waltz for Debby By",
+    "title": "Waltz for Debby",
     "trackCount": 6,
     "tracks": [
       {
@@ -418,7 +418,7 @@
       "id": "1851067",
       "url": "https://rateyourmusic.com/release/album/%E7%97%9B%E4%BB%B0%E4%B9%90%E9%98%9F/%E4%B8%8D%E8%A6%81%E5%81%9C%E6%AD%A2%E6%88%91%E7%9A%84%E9%9F%B3%E4%B9%90-the-music-wont-be-stopped/"
     },
-    "title": "不要停止我的音乐 (The Music Won't Be Stopped) By",
+    "title": "不要停止我的音乐 (The Music Won't Be Stopped)",
     "trackCount": 10,
     "tracks": [
       {
@@ -477,7 +477,7 @@
       "id": "597428",
       "url": "https://rateyourmusic.com/release/album/paul-desmond/summertime/"
     },
-    "title": "Summertime By",
+    "title": "Summertime",
     "trackCount": 10,
     "tracks": [
       {
@@ -536,7 +536,7 @@
       "id": "39474",
       "url": "https://rateyourmusic.com/release/album/bill-evans/from-left-to-right/"
     },
-    "title": "From Left to Right By",
+    "title": "From Left to Right",
     "trackCount": 9,
     "tracks": [
       {
@@ -591,7 +591,7 @@
       "id": "11392",
       "url": "https://rateyourmusic.com/release/album/john-coltrane/my-favorite-things/"
     },
-    "title": "My Favorite Things By",
+    "title": "My Favorite Things",
     "trackCount": 4,
     "tracks": [
       {
@@ -626,7 +626,7 @@
       "id": "2264",
       "url": "https://rateyourmusic.com/release/album/george-harrison/all-things-must-pass/"
     },
-    "title": "All Things Must Pass By",
+    "title": "All Things Must Pass",
     "trackCount": 23,
     "tracks": [
       {
@@ -725,6 +725,69 @@
     "year": 1970
   },
   {
+    "artist": "Beulah",
+    "avgTrackSeconds": 187,
+    "douban": null,
+    "durationSeconds": 2059,
+    "id": "album-ce6d61f9955404c72a7ce1dfa1911413",
+    "language": "English",
+    "releaseDate": "6 April 1999",
+    "releaseType": "Album",
+    "rym": {
+      "id": "9789",
+      "url": "https://rateyourmusic.com/release/album/beulah/when-your-heartstrings-break/"
+    },
+    "title": "When Your Heartstrings Break",
+    "trackCount": 11,
+    "tracks": [
+      {
+        "durationSeconds": 174,
+        "title": "Score From Augusta"
+      },
+      {
+        "durationSeconds": 174,
+        "title": "Sunday Under Glass"
+      },
+      {
+        "durationSeconds": 180,
+        "title": "Matter vs. Space"
+      },
+      {
+        "durationSeconds": 321,
+        "title": "Emma Blowgun's Last Stand"
+      },
+      {
+        "durationSeconds": 181,
+        "title": "Calm Go the Wild Seas"
+      },
+      {
+        "durationSeconds": 149,
+        "title": "Ballad of the Lonely Argonaut"
+      },
+      {
+        "durationSeconds": 113,
+        "title": "Comrade's Twenty Sixth"
+      },
+      {
+        "durationSeconds": 175,
+        "title": "The Aristocratic Swells"
+      },
+      {
+        "durationSeconds": 219,
+        "title": "Silverado Days"
+      },
+      {
+        "durationSeconds": 176,
+        "title": "Warmer"
+      },
+      {
+        "durationSeconds": 197,
+        "title": "If We Can Land a Man on the Moon, Surely I Can Win Your Heart"
+      }
+    ],
+    "year": 1999
+  },
+  {
     "artist": "唐朝 [Tang Dynasty]",
     "avgTrackSeconds": 324,
     "douban": null,
@@ -737,7 +800,7 @@
       "id": "440985",
       "url": "https://rateyourmusic.com/release/album/%E5%94%90%E6%9C%9D/%E5%A4%A2%E5%9B%9E%E5%94%90%E6%9C%9D-a-dream-return-to-tang-dynasty/"
     },
-    "title": "夢回唐朝 [A Dream Return to Tang Dynasty] By",
+    "title": "夢回唐朝 [A Dream Return to Tang Dynasty]",
     "trackCount": 11,
     "tracks": [
       {
@@ -800,7 +863,7 @@
       "id": "6469",
       "url": "https://rateyourmusic.com/release/album/george-benson/breezin/"
     },
-    "title": "Breezin' By",
+    "title": "Breezin'",
     "trackCount": 6,
     "tracks": [
       {
@@ -843,7 +906,7 @@
       "id": "167621",
       "url": "https://rateyourmusic.com/release/album/the-modern-jazz-quartet/pyramid/"
     },
-    "title": "Pyramid By",
+    "title": "Pyramid",
     "trackCount": 6,
     "tracks": [
       {
@@ -886,7 +949,7 @@
       "id": "225404",
       "url": "https://rateyourmusic.com/release/album/art-farmer/crawl-space-1/"
     },
-    "title": "Crawl Space By",
+    "title": "Crawl Space",
     "trackCount": 4,
     "tracks": [
       {

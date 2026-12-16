@@ -151,6 +151,8 @@ export function parseSingleFile(content, diagnostic) {
   const id = releaseId(release, content);
   if (!id) throw new Error('找不到 RYM release/album ID；请确认保存的是专辑发行页，而非榜单页');
   const rows = releaseRows(page);
+  const title = property('name') || labelText(firstElement(page, node => hasClass(node, 'album_title')),
+    node => hasClass(node, 'album_artist_small'));
   const artist = rows.get('artist') ?? rows.get('artists') ??
     firstElement(release, node => attribute(node, 'itemprop') === 'byArtist');
   const releaseDate = labelText(rows.get('released')) || property('datePublished');
@@ -170,7 +172,7 @@ export function parseSingleFile(content, diagnostic) {
     year: match[2] ? Number(match[2]) : null
   }));
   return {
-    id, url, title: property('name') || labelText(firstElement(page, node => hasClass(node, 'album_title'))),
+    id, url, title,
     artist: artistCredit(artist), year: year ? Number(year) : null, releaseDate,
     releaseType: labelText(rows.get('type')), language: labelText(rows.get('language') ?? rows.get('languages')),
     communityRating: pageNumber(property('ratingValue')), ratingCount: pageNumber(property('ratingCount'), true),
