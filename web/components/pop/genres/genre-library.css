@@ -15,7 +15,6 @@
   padding: var(--space-1) var(--space-3) var(--space-2) var(--space-1);
   border-inline-end: 1px solid var(--border-default);
 }
-.popArchive:has(.filters.open) .genreLibrary .genreSidebar { position: static; }
 .genreLibrary .genreMobileBar { display: none; }
 .genreLibrary ul { list-style: none; padding: 0; margin: 0; }
 .genreLibrary button { cursor: pointer; }

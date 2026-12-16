@@ -9,8 +9,9 @@ import { runMusic } from './music.mjs';
 import { importSession } from './import-session.mjs';
 import { deleteMusic, editMusic, findMusic } from './library.mjs';
 import { editorial, editorialUsage } from './editorial.mjs';
+import { genreUsage, runGenreTaxonomy } from './genre-taxonomy.mjs';
 
-const aliases = { h: 'help', i: 'import', f: 'find', e: 'edit', rm: 'delete', c: 'check', d: 'dev', b: 'build',
+const aliases = { h: 'help', i: 'import', f: 'find', e: 'edit', g: 'genre', rm: 'delete', c: 'check', d: 'dev', b: 'build',
   st: 'status', dt: 'diff', s: 'sync', p: 'publish' };
 const usage = [
   '在 PowerShell 使用 .\\m.cmd，在 Git Bash、Linux 或 macOS 使用 ./m。',
@@ -23,6 +24,8 @@ const usage = [
   '  m edit / e 關鍵字或ID [--listening ID|new]    編輯個人評分、聆聽日期及本機短評',
   '  m edit / e --apply 草稿檔 [--confirm]         套用本機草稿',
   '    --draft 只建立草稿',
+  '  m genre / g                                 查看待確認流派與家族建議',
+  '    g a 批量確認建議   g set "Jazz Pop" jazz,pop   g h 查看流派維護指令',
   '  m delete / rm 關鍵字或ID [--confirm]          確認刪除專輯',
   '  m check / c                                 校驗資料、引用與封面',
   '  m dev / d   | build / b                      啟動網站預覽或構建',
@@ -78,7 +81,8 @@ export function terminal() {
     json: value => console.log(JSON.stringify(value, null, 2)),
     async ask(prompt) {
       if (!io.interactive) return null;
-      const rl = createInterface({ input: process.stdin, output: process.stdout });
+      // Use the Windows console's line editing so a raw input read cannot hold the process open.
+      const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: process.platform !== 'win32' });
       const abort = new AbortController();
       rl.once('close', () => abort.abort());
       try {
@@ -118,8 +122,9 @@ export async function runShortcut(argv, io) {
   const command = Object.hasOwn(aliases, name) ? aliases[name] : name;
   if (!name || ['-h', '--help'].includes(name)) return io.print(usage);
   if (command === 'editorial' && (!args.length || ['help', '-h', '--help'].includes(args[0]))) return io.print(editorialUsage);
-  if (args.length === 1 && ['-h', '--help'].includes(args[0])) return io.print(usage);
+  if (command !== 'genre' && args.length === 1 && ['-h', '--help'].includes(args[0])) return io.print(usage);
   try {
+    if (command === 'genre') return await runGenreTaxonomy(args, io);
     if (command === 'editorial') {
       const [action, ...parameters] = args;
       const { positionals, values } = argumentsFor(parameters, Object.hasOwn(editorialForms, action) && editorialForms[action]);
@@ -173,8 +178,8 @@ export async function runShortcut(argv, io) {
     if (error.code?.startsWith('ERR_PARSE_ARGS') || error.message === '未知命令' || error.message === '參數數量不符') {
       const flag = /['"](-[^'"]+)['"]/.exec(error.message)?.[1];
       const message = error.code ? (error.code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION' ? '未知選項' : '請檢查選項及其值') : error.message;
-      throw new Error('參數無效。' + message + (flag ? ' ' + flag : '') +
-        '\n' + (command === 'editorial' ? editorialUsage : usage));
+      const help = command === 'genre' ? genreUsage : command === 'editorial' ? editorialUsage : usage;
+      throw new Error('參數無效。' + message + (flag ? ' ' + flag : '') + '\n' + help);
     }
     throw error;
   }

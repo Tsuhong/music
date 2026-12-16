@@ -1,1 +1,93 @@
-[]
+[
+  {
+    "albumId": "album-5a84af64417f904cd4e8c39e11d174b7",
+    "comment": null,
+    "id": "listen-13b7a2c0b56b5da62c661c49dac33fd0",
+    "listenedOn": "2026-06-26",
+    "needsReview": [
+      "rating"
+    ],
+    "publicComment": false,
+    "rating": null,
+    "source": "douban",
+    "sourceKey": "source-078e9e0c2fc6a23d364a71fb96b2e758"
+  },
+  {
+    "albumId": "album-88fe3b1cece3e79d4d680afd4de9eefd",
+    "comment": null,
+    "id": "listen-77305a4a3414c3c6bb86350754e50ea8",
+    "listenedOn": "2026-07-29",
+    "needsReview": [
+      "rating"
+    ],
+    "publicComment": false,
+    "rating": null,
+    "source": "douban",
+    "sourceKey": "source-2b89498ea4bba6a0b11358d3c1817d27"
+  },
+  {
+    "albumId": "album-3d01392e5cb183b5d40acfe5e846fec1",
+    "comment": null,
+    "id": "listen-ba386a5f285253701d2569c7be190ea7",
+    "listenedOn": "2026-07-30",
+    "needsReview": [
+      "rating"
+    ],
+    "publicComment": false,
+    "rating": null,
+    "source": "douban",
+    "sourceKey": "source-45dc91ed0c90bf08f3521bd8527070e9"
+  },
+  {
+    "albumId": "album-c7dc42dd3918d91eef44b6698524afe3",
+    "comment": null,
+    "id": "listen-df00a8bad14353289706a8cd21015686",
+    "listenedOn": "2026-07-05",
+    "needsReview": [
+      "rating"
+    ],
+    "publicComment": false,
+    "rating": null,
+    "source": "douban",
+    "sourceKey": "source-71f9d540d36b517c159ff3a1b7c60a0a"
+  },
+  {
+    "albumId": "album-833f4bc47c70c38fbfcc3b3b495d3a54",
+    "comment": null,
+    "id": "listen-e77b7a0a2a47791d8c3482a99c0a8ad3",
+    "listenedOn": "2026-07-04",
+    "needsReview": [
+      "rating"
+    ],
+    "publicComment": false,
+    "rating": null,
+    "source": "douban",
+    "sourceKey": "source-802f070cfbc229612fdd65a97f5996c2"
+  },
+  {
+    "albumId": "album-ce6d61f9955404c72a7ce1dfa1911413",
+    "comment": null,
+    "id": "listen-e8333df5bcdf11f9d40371ca4aa2c676",
+    "listenedOn": "2026-07-29",
+    "needsReview": [
+      "rating"
+    ],
+    "publicComment": false,
+    "rating": null,
+    "source": "douban",
+    "sourceKey": "source-a7f6a216eecd44de07f362124ae191cf"
+  },
+  {
+    "albumId": "album-fae2ee6e2cdd4737ca02ada9a5fef05d",
+    "comment": null,
+    "id": "listen-f9292a7a1318cc6eb84b616391b5f290",
+    "listenedOn": "2026-06-22",
+    "needsReview": [
+      "rating"
+    ],
+    "publicComment": false,
+    "rating": null,
+    "source": "douban",
+    "sourceKey": "source-933d9facaaee52e11f94bfe5a5c2a70d"
+  }
+]

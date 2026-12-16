@@ -14,6 +14,8 @@ Music 是設有現代音樂、古典音樂、評論和季度推介的個人收�
 | `m import rym [檔案...]` | `m i r` | 匯入 RYM 並補缺失的內嵌封面 |
 | `m find 關鍵字或ID` | `m f` | 查找專輯及聆聽摘要 |
 | `m edit 關鍵字或ID` | `m e` | 編輯個人評分、聆聽日期及短評 |
+| `m genre pending`、`m genre help` | `m g`、`m g h` | 查看待確認流派與分類維護指令 |
+| `m genre accept` | `m g a` | 預覽並批量確認家族建議 |
 | `m check` | `m c` | 校驗資料、引用和封面 |
 | `m delete 關鍵字或ID` | `m rm` | 確認刪除專輯 |
 | `m dev`、`m build` | `m d`、`m b` | 啟動開發預覽或構建靜態網站 |

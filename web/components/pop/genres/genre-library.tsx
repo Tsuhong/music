@@ -6,12 +6,12 @@ import { buildGenreCollection, combineGenreAlbums, genreFrequencies, genreStats,
 import { headingLanguage } from '../../../../shared/utils/heading-language.mjs';
 import type { GenreTaxonomy } from '../../../../shared/utils/genre-taxonomy.mjs';
 import type { Album } from '../album';
+import type { FilterScope } from '../archive-filters';
 import GenreIndex, { selectionKey, type IndexSort, type Selection } from './genre-index';
 import './genre-library.css';
 
 type Mode = 'any' | 'all';
 type View = { mode: 'browse'; selection: Selection | null } | { mode: 'combine'; conditions: Selection[]; match: Mode };
-type Filters = { genres: string[]; genreMode: Mode; tags: string[]; tagMode: Mode; query: string };
 const home: View = { mode: 'browse', selection: null };
 const emptyTaxonomy: GenreTaxonomy = { families: [], genres: [] };
 const drawerWidth = '(max-width: 820px)';
@@ -65,11 +65,10 @@ function Drawer({ close, children }: { close: () => void; children: ReactNode })
         }}>{children}</dialog>;
 }
 
-export default function GenreLibrary({ title, all, data, ready, filters, renderAlbums }: {
-    title: string; all: Album[]; data: Album[]; ready: boolean; filters: Filters; renderAlbums: (albums: Album[]) => ReactNode;
+export default function GenreLibrary({ title, all, data, ready, filters, taxonomy, renderAlbums }: {
+    title: string; all: Album[]; data: Album[]; ready: boolean; filters: FilterScope;
+    taxonomy: GenreTaxonomy | 'unavailable' | null; renderAlbums: (albums: Album[]) => ReactNode;
 }) {
-    const [taxonomy, setTaxonomy] = useState<GenreTaxonomy | null>(null);
-    const [taxonomyError, setTaxonomyError] = useState(false);
     const [view, setView] = useState<View>(home);
     const [expanded, setExpanded] = useState(new Set<string>());
     const [query, search] = useState('');
@@ -83,19 +82,7 @@ export default function GenreLibrary({ title, all, data, ready, filters, renderA
         requestAnimationFrame(() => drawerTrigger.current?.focus({ preventScroll: true }));
     }, []);
 
-    useEffect(() => {
-        const request = new AbortController();
-        fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/data/genre-taxonomy.json`, { signal: request.signal })
-            .then(response => {
-                if (!response.ok) throw new Error(`Genre taxonomy request failed: ${response.status}`);
-                return response.json() as Promise<GenreTaxonomy>;
-            })
-            .then(setTaxonomy)
-            .catch(() => { if (!request.signal.aborted) setTaxonomyError(true); });
-        return () => request.abort();
-    }, []);
-
-    const collection = useMemo(() => buildGenreCollection(all, taxonomy ?? emptyTaxonomy, data), [all, data, taxonomy]);
+    const collection = useMemo(() => buildGenreCollection(all, taxonomy && taxonomy !== 'unavailable' ? taxonomy : emptyTaxonomy, data), [all, data, taxonomy]);
     const { effective, families, genres, albumGenres } = collection;
     const active = view.mode === 'browse' ? view.selection : null;
     const family = active?.kind === 'family' ? families.get(active.id) : undefined;
@@ -111,7 +98,7 @@ export default function GenreLibrary({ title, all, data, ready, filters, renderA
     const resultIds = view.mode === 'combine' ? new Set(combineGenreAlbums(effective.keys(),
         conditions.map(condition => getEntry(condition)?.ids ?? new Set<string>()), view.match)) : current?.ids;
     const albums = resultIds ? [...effective.values()].filter(album => resultIds.has(album.id)) : [];
-    const hasFilters = Boolean(filters.query || filters.genres.length || filters.tags.length);
+    const hasFilters = Boolean(filters.query || filters.summary);
     const collectionFamilies = useMemo(() => [...families.values()].sort((a, b) =>
         b.ids.size - a.ids.size || a.order - b.order || compareName(a, b)), [families]);
     const index = useMemo(() => {
@@ -173,8 +160,8 @@ export default function GenreLibrary({ title, all, data, ready, filters, renderA
 
     return <div className="genreLibrary">
         <header className="title"><h1 ref={pageHeading} data-heading="secondary">{title}</h1></header>
-        {!ready || (!taxonomy && !taxonomyError) ? <p role="status">正在載入流派資料…</p> : <>
-            {taxonomyError && <p role="status">目前無法載入家族分類，仍可瀏覽唱片的原始流派。</p>}
+        {!ready || !taxonomy ? <p role="status">正在載入流派資料…</p> : <>
+            {taxonomy === 'unavailable' && <p role="status">目前無法載入家族分類，仍可瀏覽唱片的原始流派。</p>}
             <div className="genreMobileBar">
                 <button ref={drawerTrigger} type="button" aria-haspopup="dialog" aria-expanded={drawerOpen}
                     onClick={() => setDrawerOpen(true)}>流派索引</button>
@@ -189,8 +176,7 @@ export default function GenreLibrary({ title, all, data, ready, filters, renderA
                     {heading && <h2 ref={galleryHeading} tabIndex={-1} data-heading="secondary" lang={headingLanguage(heading)}>{heading}</h2>}
                     {hasFilters && <div className="genreScope" role="status">
                         <strong>目前符合全域條件 {formatCount(effective.size)} 張 · 館藏總數 {formatCount(collection.total)} 張</strong>
-                        {filters.genres.length > 0 && <span>流派（{filters.genreMode === 'all' ? '交集' : '並集'}）{filters.genres.join('、')}</span>}
-                        {filters.tags.length > 0 && <span>標籤（{filters.tagMode === 'all' ? '交集' : '並集'}）{filters.tags.join('、')}</span>}
+                        {filters.summary && <span>{filters.summary}</span>}
                         {filters.query && <span>專輯／藝人搜尋「{filters.query}」</span>}
                     </div>}
                     {view.mode === 'browse' && !current && <>

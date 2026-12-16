@@ -1,3 +1,5 @@
+import { dateOnly } from '../../../shared/schemas/music.mjs';
+
 export type Metric = 'brightness' | 'contrast' | 'saturation' | 'detail' | 'entropy' | 'warmth' | 'colorfulness' | 'symmetry' | 'darkRatio' | 'lightRatio' | 'hue';
 
 export type Album = {
@@ -53,6 +55,29 @@ export type Album = {
     };
     url: string | null;
 };
+
+const releaseMonths = 'january february march april may june july august september october november december'.split(' ');
+
+export function releaseSortDate(album: Album) {
+    const date = album.releaseDate?.trim() ?? '';
+    const yearStart = album.year == null ? null : `${String(album.year).padStart(4, '0')}-01-01`;
+    const fullDate = dateOnly(date);
+    if (fullDate) return fullDate;
+
+    // Sort partial dates using the first day of the known month or year.
+    const partial = /^(\d{4})(?:-(\d{1,2}))?$/.exec(date);
+    if (partial) return dateOnly(`${partial[1]}-${partial[2] ?? '1'}-1`) ?? yearStart;
+
+    const englishDate = /^(?:(\d{1,2})\s+)?([a-z]+)\s+(\d{4})$/i.exec(date);
+    if (englishDate) {
+        const [, day = '1', name, year] = englishDate;
+        const month = name.toLowerCase();
+        const index = releaseMonths.findIndex(value => value === month || value.slice(0, 3) === month);
+        if (index >= 0) return dateOnly(`${year}-${index + 1}-${day}`) ?? yearStart;
+    }
+
+    return yearStart;
+}
 
 export const names: Record<Metric, string> = { brightness: '亮度', contrast: '明暗對比', saturation: '飽和度', detail: '細節密度', entropy: '視覺熵', warmth: '色温', colorfulness: '色彩豐富度', symmetry: '水平對稱', darkRatio: '暗部佔比', lightRatio: '亮部佔比', hue: '主題色相' };
 export const metrics = Object.keys(names) as Metric[];

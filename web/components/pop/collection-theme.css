@@ -14,6 +14,7 @@
   border-block-end: 1px solid var(--border-default);
 }
 .popArchive .topChrome > header {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   width: min(100%, var(--content-max));
@@ -40,7 +41,7 @@
 .popArchive .archiveSearch input::placeholder { color: var(--text-secondary); }
 .popArchive .archiveSearch button { white-space: nowrap; }
 .popArchive .filterButton { grid-area: auto; white-space: nowrap; }
-.popArchive :is(.filterButton, .archiveSearch button, .filters button, .sorter button, .expandButton, .viewSwitch button,
+.popArchive :is(.filterButton, .archiveSearch button, .archiveFilterPanel button, .sorter button, .expandButton, .viewSwitch button,
   .tagTools button, .axes button, .genreDirectory button, .basketDirectory button,
   .choiceCloud button, .redraw) {
   padding: 0 var(--space-3);
@@ -52,7 +53,7 @@
   font: 500 13px/1.2 var(--font-text);
   transition: color var(--motion-feedback), background-color var(--motion-feedback), border-color var(--motion-feedback);
 }
-.popArchive :is(.filterButton, .archiveSearch button, .filters button, .sorter button, .expandButton, .viewSwitch button,
+.popArchive :is(.filterButton, .archiveSearch button, .archiveFilterPanel button, .sorter button, .expandButton, .viewSwitch button,
   .tagTools button, .axes button, .genreDirectory button, .basketDirectory button,
   .choiceCloud button, .redraw):not(.active):hover { border-color: var(--border-hover); background: var(--bg-elevated); }
 .popArchive :is(button.active, button.picked) {
@@ -60,19 +61,6 @@
   color: var(--text-emphasis) !important;
   background: var(--state-active) !important;
 }
-.popArchive .filters { max-height: 0; display: none; }
-.popArchive .filters.open {
-  display: block;
-  max-height: min(56dvh, 420px);
-  padding: var(--space-4) var(--page-gutter);
-  background: var(--bg-elevated);
-  border-block-start: 1px solid var(--border-default);
-  overflow: auto;
-}
-.popArchive .filters fieldset { min-width: 0; margin: 0; padding-block: var(--space-3); }
-.popArchive .filters legend { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; width: 100%; }
-.popArchive .filters legend b { font: 400 18px var(--font-heading); }
-.popArchive .filters legend i { display: flex; gap: var(--space-1); }
 .popArchive sup { margin-inline-start: var(--space-1); color: var(--text-secondary); }
 .popArchive .pageSurface.loading { visibility: visible; opacity: 1; }
 .popArchive .pageSurface > section,

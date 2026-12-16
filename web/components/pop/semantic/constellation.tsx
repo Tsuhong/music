@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Album } from '../album';
+import type { FilterScope } from '../archive-filters';
 import { language } from './copy';
 import { useSemanticEnglish } from './language';
 import { bounds, focusNeighborhood, indexGraph, matchingAlbums, measureGraph, type Camera, type Point, type SemanticGraph } from './model';
@@ -11,13 +12,12 @@ import Sky from './sky';
 import type { Viewport } from './viewport';
 import './constellation.css';
 
-type Filters = { genres: string[]; genreMode: 'any' | 'all'; tags: string[]; tagMode: 'any' | 'all'; query: string };
 type Props = {
   all: Album[];
   data: Album[];
   ready: boolean;
   albumError: boolean;
-  filters: Filters;
+  filters: FilterScope;
   detailOpen: boolean;
   renderAlbums: (records: Album[]) => ReactNode;
 };
@@ -80,7 +80,7 @@ export default function SemanticConstellation(props: Props) {
 function Explorer({ all, data, filters, graph, english, detailOpen, renderAlbums }: Props & { graph: SemanticGraph; english: boolean }) {
   const copy = language(english);
   const index = useMemo(() => indexGraph(graph), [graph]);
-  const filtered = filters.genres.length > 0 || filters.tags.length > 0 || Boolean(filters.query);
+  const filtered = Boolean(filters.summary || filters.query);
   const eligible = useMemo(() => new Set(data.map(album => album.id)), [data]);
   const stats = useMemo(() => measureGraph(index, filtered ? eligible : undefined), [index, filtered, eligible]);
   const [combo, setCombo] = useState(false);
@@ -275,8 +275,7 @@ function Explorer({ all, data, filters, graph, english, detailOpen, renderAlbums
   };
 
   const describeFilters = [
-    filters.genres.length ? copy.genre + ' ' + filters.genres.join(filters.genreMode === 'all' ? ' ∩ ' : ' ∪ ') : '',
-    filters.tags.length ? copy.globalTags + ' ' + filters.tags.join(filters.tagMode === 'all' ? ' ∩ ' : ' ∪ ') : '',
+    english ? filters.englishSummary : filters.summary,
     filters.query ? copy.globalQuery + ' “' + filters.query + '”' : '',
   ].filter(Boolean);
 

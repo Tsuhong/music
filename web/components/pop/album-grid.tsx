@@ -2,36 +2,12 @@
 
 import { useMemo, useState } from 'react';
 import { headingLanguage } from '../../../shared/utils/heading-language.mjs';
-import { dateOnly } from '../../../shared/schemas/music.mjs';
 import CoverImage from '@/components/common/cover-image';
-import { hue, type Album } from './album';
+import { hue, releaseSortDate, type Album } from './album';
 
 type DateSortKey = 'year' | 'listenedOn';
 export type SortKey = DateSortKey | 'userRating' | 'communityRating' | 'ratingCount' | 'title' | 'hue';
 export type DateDirections = Record<DateSortKey, 'asc' | 'desc'>;
-
-const releaseMonths = 'january february march april may june july august september october november december'.split(' ');
-
-function releaseSortDate(album: Album) {
-    const date = album.releaseDate?.trim() ?? '';
-    const yearStart = album.year == null ? null : `${String(album.year).padStart(4, '0')}-01-01`;
-    const fullDate = dateOnly(date);
-    if (fullDate) return fullDate;
-
-    // Sort partial dates using the first day of the known month or year.
-    const partial = /^(\d{4})(?:-(\d{1,2}))?$/.exec(date);
-    if (partial) return dateOnly(`${partial[1]}-${partial[2] ?? '1'}-1`) ?? yearStart;
-
-    const englishDate = /^(?:(\d{1,2})\s+)?([a-z]+)\s+(\d{4})$/i.exec(date);
-    if (englishDate) {
-        const [, day = '1', name, year] = englishDate;
-        const month = name.toLowerCase();
-        const index = releaseMonths.findIndex(value => value === month || value.slice(0, 3) === month);
-        if (index >= 0) return dateOnly(`${year}-${index + 1}-${day}`) ?? yearStart;
-    }
-
-    return yearStart;
-}
 
 function firstListeningDate(album: Album) {
     let earliest: string | null = null;

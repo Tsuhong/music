@@ -1,0 +1,48 @@
+.popArchive .archiveFilterPanel {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: var(--page-gutter);
+  z-index: 1;
+  display: grid;
+  width: min(36rem, calc(100% - 2 * var(--page-gutter)));
+  max-height: min(420px, calc(100dvh - var(--pop-header-height) - var(--nav-height) - var(--space-2)));
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-popover);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font: 13px/1.4 var(--font-text);
+}
+.popArchive .archiveFilterPanel fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.popArchive .archiveFilterPanel legend { margin-block-end: var(--space-1); padding: 0; }
+.popArchive .archiveFilterPanel p { margin: var(--space-1) 0 0; }
+.popArchive .archiveFilterRanges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-2) var(--space-3);
+}
+.popArchive .archiveFilterBounds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); }
+.popArchive .archiveFilterMode, .popArchive .archiveFilterFamilies, .popArchive .archiveFilterActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.popArchive .archiveFilterFamilies label { display: inline-flex; align-items: center; gap: var(--space-1); }
+.popArchive .archiveFilterActions { justify-content: flex-end; }
+.popArchive .archiveFilterPanel :is(input[type="number"], select) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--control-height);
+  padding-inline: var(--space-2);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: inherit;
+  font: inherit;
+}
+.popArchive .archiveFilterPanel input::placeholder { color: var(--text-secondary); }

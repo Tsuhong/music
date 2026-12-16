@@ -33,7 +33,10 @@
   {
     "artist": "Harmonium",
     "avgTrackSeconds": 498,
-    "douban": null,
+    "douban": {
+      "id": "2076845",
+      "url": "https://music.douban.com/subject/2076845/"
+    },
     "durationSeconds": 2489,
     "id": "album-3d01392e5cb183b5d40acfe5e846fec1",
     "language": null,
@@ -189,7 +192,10 @@
   {
     "artist": "Toshiko Akiyoshi - Lew Tabackin Big Band",
     "avgTrackSeconds": 495,
-    "douban": null,
+    "douban": {
+      "id": "3412862",
+      "url": "https://music.douban.com/subject/3412862/"
+    },
     "durationSeconds": 2476,
     "id": "album-5a84af64417f904cd4e8c39e11d174b7",
     "language": null,
@@ -314,7 +320,10 @@
   {
     "artist": "Harmonium",
     "avgTrackSeconds": 325,
-    "douban": null,
+    "douban": {
+      "id": "2077163",
+      "url": "https://music.douban.com/subject/2077163/"
+    },
     "durationSeconds": 2601,
     "id": "album-833f4bc47c70c38fbfcc3b3b495d3a54",
     "language": "French",
@@ -365,7 +374,10 @@
   {
     "artist": "Bill Evans Trio",
     "avgTrackSeconds": 382,
-    "douban": null,
+    "douban": {
+      "id": "1394762",
+      "url": "https://music.douban.com/subject/1394762/"
+    },
     "durationSeconds": 2295,
     "id": "album-88fe3b1cece3e79d4d680afd4de9eefd",
     "language": null,
@@ -616,7 +628,10 @@
   {
     "artist": "George Harrison",
     "avgTrackSeconds": 270,
-    "douban": null,
+    "douban": {
+      "id": "1416958",
+      "url": "https://music.douban.com/subject/1416958/"
+    },
     "durationSeconds": 6213,
     "id": "album-c7dc42dd3918d91eef44b6698524afe3",
     "language": "English",
@@ -727,7 +742,10 @@
   {
     "artist": "Beulah",
     "avgTrackSeconds": 187,
-    "douban": null,
+    "douban": {
+      "id": "1459816",
+      "url": "https://music.douban.com/subject/1459816/"
+    },
     "durationSeconds": 2059,
     "id": "album-ce6d61f9955404c72a7ce1dfa1911413",
     "language": "English",
@@ -896,7 +914,10 @@
   {
     "artist": "The Modern Jazz Quartet",
     "avgTrackSeconds": 366,
-    "douban": null,
+    "douban": {
+      "id": "1987330",
+      "url": "https://music.douban.com/subject/1987330/"
+    },
     "durationSeconds": 2195,
     "id": "album-fae2ee6e2cdd4737ca02ada9a5fef05d",
     "language": null,

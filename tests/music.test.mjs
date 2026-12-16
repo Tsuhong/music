@@ -294,6 +294,97 @@ test('Windows 匯入啟動器可以接收含有空格的中文檔名', async t =
   assert.equal(database.inspect()['pop/albums'].length, 1);
 });
 
+test('m g lists unregistered tags and assigns multiple families by name', async t => {
+  const { workspace, put, run, node, database } = await cliWorkspace(t);
+  put('data/taxonomy/genre-families.json', readFileSync(join(root, 'data/taxonomy/genre-families.json')));
+  const path = put('data/taxonomy/genre-mapping.json', '[]\n');
+  const mapping = () => JSON.parse(readFileSync(path, 'utf8'));
+  database.update(db => {
+    db['pop/albums'].push({ ...newRow('pop/albums', 'test-release'), title: 'Test release' });
+    db['pop/community'].push({ ...newRow('pop/community', 'test-community'),
+      albumId: 'test-release', genres: ['Jazz Pop'] });
+  });
+
+  assert.match((await run(['help'])).output[0], /m genre \/ g/);
+  assert.match((await run(['g'])).output[0], /Jazz Pop\t建議家族 jazz, pop/);
+  assert.match((await run(['g', 'f'])).output.join('\n'), /^pop\tPop\t流行樂$/m);
+  assert.deepEqual(mapping(), []);
+
+  const args = ['g', 'set', 'Jazz Pop', 'jazz,pop', '--alias', 'Pop Jazz'];
+  const launch = { cwd: workspace, encoding: 'utf8', windowsHide: true };
+  const result = process.platform === 'win32' ?
+    spawnSync(process.env.ComSpec || 'cmd.exe', ['/d', '/c', 'm.cmd', ...args], launch) :
+    spawnSync('sh', ['./m', ...args], launch);
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  assert.deepEqual(mapping()[0], {
+    id: 'raw:jazz%20pop', name: 'Jazz Pop', aliases: ['Pop Jazz'], familyIds: ['jazz', 'pop'], status: 'confirmed'
+  });
+  assert.deepEqual((await run(['genre', 'pending'])).output, ['0 筆待確認。']);
+  await assert.rejects(run(['g', 'set', 'Jazz Pop', 'jazz', '--families', 'pop']), /只指定一組/);
+  await assert.rejects(run(['g', 'set', 'Jazz Pop', 'missing']), /家族引用無效/);
+  assert.deepEqual(mapping()[0].familyIds, ['jazz', 'pop']);
+
+  const legacy = node('tools/cli/genre-taxonomy.mjs', 'set', 'raw:jazz%20pop', '--zh', '爵士流行');
+  assert.equal(legacy.status, 0, legacy.stderr);
+  assert.equal(mapping()[0].zh, '爵士流行');
+  await run(['g', 'set', 'Pop Jazz', '--families=']);
+  assert.equal(mapping()[0].status, 'pending');
+  database.update(db => db['pop/community'][0].genres.push('Other Genre'));
+  assert.match((await run(['g', 's'])).output[0], /新增 1 筆/);
+  assert.match((await run(['g', 's'])).output[0], /新增 0 筆/);
+  assert.match((await run(['g', 'c'])).output[0], /2 筆已保存映射，0 筆可同步/);
+});
+
+test('m g accept previews and applies pending suggestions in one confirmed batch', async t => {
+  const { put, run, node, database } = await cliWorkspace(t);
+  put('data/taxonomy/genre-families.json', readFileSync(join(root, 'data/taxonomy/genre-families.json')));
+  const saved = [
+    { id: 'library-jazz', name: 'Library Jazz', zh: '圖書館爵士', aliases: ['Library Bop'], familyIds: [], status: 'pending' },
+    { id: 'folk-jazz', name: 'Folk Jazz', aliases: [], familyIds: ['folk'], status: 'confirmed' }
+  ];
+  const initial = JSON.stringify(saved);
+  const path = put('data/taxonomy/genre-mapping.json', initial);
+  const mapping = () => readFileSync(path, 'utf8');
+  database.update(db => {
+    db['pop/albums'].push({ ...newRow('pop/albums', 'test-release'), title: 'Test release' });
+    db['pop/community'].push({ ...newRow('pop/community', 'test-community'),
+      albumId: 'test-release', genres: ['Jazz Pop', 'Other Genre', 'Folk Jazz'] });
+  });
+
+  const preview = await run(['genre', 'accept', '--dry-run'], {
+    confirm: async () => assert.fail('dry-run must not ask for confirmation')
+  });
+  assert.deepEqual(preview.output, ['Library Jazz\tjazz', 'Jazz Pop\tjazz, pop', '2 筆可批量確認，1 筆沒有家族建議。']);
+  assert.equal(mapping(), initial);
+  const cancelled = await run(['g', 'a'], { interactive: true, confirm: async () => false });
+  assert.match(cancelled.output.at(-1), /已取消/);
+  assert.equal(mapping(), initial);
+  await assert.rejects(run(['g', 'a', '--dry-run', '--confirm']), /不能同時使用/);
+
+  await assert.rejects(run(['g', 'a'], {
+    interactive: true,
+    confirm: async () => {
+      database.update(db => db['pop/community'][0].genres.push('Ambient Rock'));
+      return true;
+    }
+  }), /家族建議已變更/);
+  assert.equal(mapping(), initial);
+
+  const result = node('tools/cli/shortcut.mjs', 'g', 'a', '--confirm');
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /已確認 3 筆/);
+  const confirmed = mapping();
+  assert.deepEqual(JSON.parse(confirmed), [
+    { ...saved[0], familyIds: ['jazz'], status: 'confirmed' }, saved[1],
+    { id: 'raw:ambient%20rock', name: 'Ambient Rock', aliases: [], familyIds: ['rock', 'ambient'], status: 'confirmed' },
+    { id: 'raw:jazz%20pop', name: 'Jazz Pop', aliases: [], familyIds: ['jazz', 'pop'], status: 'confirmed' }
+  ]);
+  assert.match((await run(['g'])).output[0], /Other Genre\t建議家族 —/);
+  const repeated = await run(['g', 'a'], { confirm: async () => assert.fail('nothing new to confirm') });
+  assert.deepEqual(repeated.output, ['0 筆可批量確認，1 筆沒有家族建議。']);
+  assert.equal(mapping(), confirmed);
+});
+
 test('豆瓣短评独立解析日期与 10 分制评分', () => {
   assert.deepEqual(parseShortReview(' 2024. 2. 29\r\n\r\n８.５ '), {
     listenedOn: '2024-02-29', rating: rating(8.5, 10, 'douban'), needsReview: []

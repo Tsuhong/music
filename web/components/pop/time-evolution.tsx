@@ -13,26 +13,13 @@ import {
 import { EvolutionChart } from './time-evolution-chart';
 import { BandStatistics, percent, type BandDetails } from './liquid-strata';
 import { rangeLabel } from './time-evolution-navigator';
+import { usePublicData } from './use-public-data';
 import './liquid-strata.css';
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const dimensions = { family: '流派家族', genre: '具體流派', descriptor: '語義標籤' } as const;
 const scales = { linear: '線性', log: '對數' } as const;
 const momentTypes = { dominant: '主導家族', emerging: '佔比上升', shift: '風格轉向', discovery: '首次記錄', diversity: '多樣性高峰', manual: '手動紀事' };
 const momentPriorities = { dominant: 0, emerging: 1, shift: 4, discovery: 0.5, diversity: 2, manual: 3 };
-
-function usePublicData<T>(filename: string) {
-  const [value, setValue] = useState<T | 'unavailable' | null>(null);
-  useEffect(() => {
-    const abort = new AbortController();
-    fetch(`${basePath}/data/${filename}`, { signal: abort.signal }).then(response => {
-      if (!response.ok) throw new Error(`Failed to read ${filename}`);
-      return response.json() as Promise<T>;
-    }).then(setValue).catch(() => { if (!abort.signal.aborted) setValue('unavailable'); });
-    return () => abort.abort();
-  }, [filename]);
-  return value;
-}
 
 function ControlPopover({ label, children }: { label: string; children: ReactNode }) {
   const [expanded, setExpanded] = useState(false);
@@ -142,8 +129,9 @@ function RelatedAlbums({ ids, albums, open }: { ids: string[]; albums: Map<strin
 
 type Detail = { kind: 'band'; info: BandDetails } | { kind: 'moment'; info: StyleMoment };
 
-export default function TimeEvolution({ all, data, open }: { all: Album[]; data: Album[]; open: (album: Album) => void }) {
-  const taxonomy = usePublicData<GenreTaxonomy>('genre-taxonomy.json');
+export default function TimeEvolution({ all, data, open, taxonomy }: {
+  all: Album[]; data: Album[]; open: (album: Album) => void; taxonomy: GenreTaxonomy | 'unavailable' | null;
+}) {
   const edits = usePublicData<StyleEdit[]>('style-moments.json');
   const [dimension, setDimension] = useState<Dimension>('family');
   const [composition, setComposition] = useState(false);
