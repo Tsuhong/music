@@ -31,6 +31,177 @@
     "updatedAt": "2026-12-16T09:47:31.402Z"
   },
   {
+    "albumId": "album-c0095c1f0afed4237bf320fdc32b5bdc",
+    "descriptors": [
+      "atmospheric",
+      "melancholic",
+      "instrumental",
+      "epic",
+      "lonely",
+      "cold",
+      "suspenseful",
+      "nocturnal",
+      "noisy",
+      "sombre",
+      "mellow",
+      "sampling",
+      "anxious",
+      "male vocalist",
+      "urban",
+      "heavy",
+      "eclectic",
+      "sentimental",
+      "twinkling",
+      "abstract",
+      "longing",
+      "hazy"
+    ],
+    "genres": [
+      "Post-Rock",
+      "Noise Rock",
+      "Space Rock Revival"
+    ],
+    "id": "community-0a9f94336f49f6388a7f02f67fc2c8c0",
+    "ranks": [
+      {
+        "position": 65,
+        "scope": "year",
+        "year": 1997
+      },
+      {
+        "position": 3579,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.03,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.06
+    },
+    "ratingCount": 68,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-aebf55d9ec1cf8965bc7313c25a1aa1f",
+    "descriptors": [
+      "technical",
+      "instrumental",
+      "improvisation",
+      "energetic",
+      "acoustic",
+      "complex",
+      "playful",
+      "rhythmic",
+      "passionate",
+      "melodic",
+      "uplifting",
+      "angular",
+      "urban"
+    ],
+    "genres": [
+      "Hard Bop",
+      "Modal Jazz",
+      "Post-Bop",
+      "Bebop"
+    ],
+    "id": "community-0dec6ea20d2b7e895cde39a8e6b3cd4c",
+    "ranks": [
+      {
+        "position": 1,
+        "scope": "year",
+        "year": 1960
+      },
+      {
+        "position": 124,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.12,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.24
+    },
+    "ratingCount": 26414,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-fb963b72ab5aa67738acc98da5aac1ba",
+    "descriptors": [
+      "lush",
+      "male vocalist",
+      "melancholic",
+      "introspective",
+      "mellow",
+      "bittersweet",
+      "atmospheric",
+      "warm",
+      "ethereal",
+      "longing",
+      "romantic",
+      "melodic",
+      "passionate",
+      "eclectic",
+      "death",
+      "existential",
+      "rhythmic",
+      "hypnotic",
+      "bright",
+      "progressive",
+      "psychedelic",
+      "regret",
+      "falsetto",
+      "cozy",
+      "autumn",
+      "uncommon time signatures",
+      "hazy",
+      "polyrhythm",
+      "twinkling",
+      "love",
+      "insecure",
+      "failure",
+      "afterlife",
+      "color",
+      "unrequited love",
+      "mental health"
+    ],
+    "genres": [
+      "Art Rock",
+      "Alternative Rock",
+      "Electronic",
+      "Dream Pop",
+      "Art Pop",
+      "Krautrock"
+    ],
+    "id": "community-154a8bf0018e551f48f1116bdf42b609",
+    "ranks": [
+      {
+        "position": 1,
+        "scope": "year",
+        "year": 2007
+      },
+      {
+        "position": 3,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.33,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.66
+    },
+    "ratingCount": 111855,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
     "albumId": "album-444556782544268e60effcb9f9b6a0d8",
     "descriptors": [
       "spiritual",
@@ -106,6 +277,243 @@
     "ratingCount": 23307,
     "source": "rym",
     "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
+    "albumId": "album-9fa8b24381ec5ff64e41e0b7ca050de1",
+    "descriptors": [
+      "orchestral",
+      "autumn",
+      "lush",
+      "melancholic",
+      "concept album",
+      "warm",
+      "male vocalist",
+      "mysterious",
+      "nocturnal",
+      "female vocalist",
+      "epic",
+      "ethereal",
+      "progressive",
+      "philosophical",
+      "melodic",
+      "uplifting",
+      "eclectic",
+      "passionate",
+      "soft"
+    ],
+    "genres": [
+      "Symphonic Prog",
+      "Progressive Folk",
+      "Progressive Rock",
+      "Modern Classical",
+      "Chanson québécoise"
+    ],
+    "id": "community-1a1d71a400d02f842d27e43a673c0813",
+    "ranks": [
+      {
+        "position": 67,
+        "scope": "year",
+        "year": 1976
+      },
+      {
+        "position": 3929,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.78,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.56
+    },
+    "ratingCount": 1619,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-f129a43c19f66c7ab9aceeef8e96c178",
+    "descriptors": [
+      "spiritual",
+      "mysterious",
+      "longing",
+      "instrumental",
+      "forest"
+    ],
+    "genres": [
+      "Film Score",
+      "Cinematic Classical",
+      "Chinese Classical Music",
+      "Mandopop",
+      "Chinese Folk Music",
+      "Pop"
+    ],
+    "id": "community-1d277a8253f846ecb96a10021135e17d",
+    "ranks": [],
+    "rating": {
+      "original": 3.61,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.22
+    },
+    "ratingCount": 319,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-2469ecf3aa87d349a5cf2c7c59043a73",
+    "descriptors": [
+      "male vocalist",
+      "lonely",
+      "melancholic",
+      "energetic",
+      "anxious",
+      "self-hatred",
+      "noisy",
+      "melodic",
+      "sarcastic",
+      "introspective",
+      "alienation",
+      "bittersweet",
+      "raw",
+      "pessimistic",
+      "depressive",
+      "rebellious",
+      "sad",
+      "insecure",
+      "longing",
+      "failure",
+      "spring",
+      "anthemic",
+      "unrequited love"
+    ],
+    "genres": [
+      "Alternative Rock",
+      "Britpop",
+      "Grunge"
+    ],
+    "id": "community-2277c3272147d5eef5a13667d6495ceb",
+    "ranks": [
+      {
+        "position": 957,
+        "scope": "year",
+        "year": 1993
+      }
+    ],
+    "rating": {
+      "original": 2.73,
+      "scale": 5,
+      "source": "rym",
+      "value": 5.46
+    },
+    "ratingCount": 52279,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-e2b4c1dbf90b4ba68902c5b297e4f8b0",
+    "descriptors": [],
+    "genres": [
+      "Post-Bop"
+    ],
+    "id": "community-293f451587f546100b0a233a0745c023",
+    "ranks": [],
+    "rating": {
+      "original": 3.94,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.88
+    },
+    "ratingCount": 35,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-66ebf5d49853570d8cba7ed8d3376d61",
+    "descriptors": [],
+    "genres": [
+      "Jazz Fusion"
+    ],
+    "id": "community-296e603403062ed4da092c965d77c684",
+    "ranks": [
+      {
+        "position": 698,
+        "scope": "year",
+        "year": 1977
+      }
+    ],
+    "rating": {
+      "original": 3.68,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.36
+    },
+    "ratingCount": 106,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-5d22ecdc82911f34cf09eaf6d0773374",
+    "descriptors": [
+      "instrumental",
+      "melancholic",
+      "uplifting",
+      "atmospheric",
+      "melodic",
+      "bittersweet",
+      "lush",
+      "sentimental",
+      "epic",
+      "passionate",
+      "ethereal",
+      "mellow",
+      "peaceful",
+      "twinkling",
+      "minimalistic",
+      "love",
+      "triple meter",
+      "spiritual"
+    ],
+    "genres": [
+      "Post-Rock"
+    ],
+    "id": "community-2cfc64a320092c90982aeef87564d415",
+    "ranks": [
+      {
+        "position": 289,
+        "scope": "year",
+        "year": 2003
+      }
+    ],
+    "rating": {
+      "original": 3.51,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.02
+    },
+    "ratingCount": 15362,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-3d6a538af4969152c2f0c5238c457858",
+    "descriptors": [],
+    "genres": [
+      "Orchestral Music",
+      "Welsh Folk Music",
+      "Waltz"
+    ],
+    "id": "community-2ee2c0039914982a8831cb91018351c9",
+    "ranks": [],
+    "rating": {
+      "original": 3.29,
+      "scale": 5,
+      "source": "rym",
+      "value": 6.58
+    },
+    "ratingCount": 35,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
   },
   {
     "albumId": "album-62e3053f2cf5f3ab2200a663cec96619",
@@ -272,6 +680,39 @@
     "updatedAt": "2026-12-16T09:29:32.056Z"
   },
   {
+    "albumId": "album-f15dcea82a2d9ba9131df4c7881b0b04",
+    "descriptors": [],
+    "genres": [
+      "Cool Jazz",
+      "Jazz",
+      "Post-Bop",
+      "Latin Jazz",
+      "Vocal Jazz"
+    ],
+    "id": "community-413ad4b608af2719ee64b60c9382b5ed",
+    "ranks": [
+      {
+        "position": 203,
+        "scope": "year",
+        "year": 1992
+      },
+      {
+        "position": 8258,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.02,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.04
+    },
+    "ratingCount": 50,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
     "albumId": "album-470b864a2eb39a255dae194d031c6d22",
     "descriptors": [
       "soft",
@@ -364,6 +805,336 @@
     "updatedAt": "2026-12-16T09:47:31.402Z"
   },
   {
+    "albumId": "album-8a843601336b96f31c8d9b1f1b156a47",
+    "descriptors": [],
+    "genres": [
+      "Cool Jazz"
+    ],
+    "id": "community-48397d9be2bb0908030b23fde20ec0a7",
+    "ranks": [],
+    "rating": {
+      "original": 4.33,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.66
+    },
+    "ratingCount": 22,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-4a0466b29a652af2a68cc2ee3aab201f",
+    "descriptors": [
+      "instrumental",
+      "technical",
+      "complex",
+      "medieval",
+      "progressive",
+      "playful",
+      "fantasy",
+      "epic",
+      "improvisation",
+      "lush",
+      "energetic",
+      "quirky",
+      "triumphant",
+      "polyphonic",
+      "suspenseful",
+      "melodic"
+    ],
+    "genres": [
+      "Jazz Fusion",
+      "Jazz-Rock",
+      "Progressive Rock",
+      "Symphonic Prog"
+    ],
+    "id": "community-4ad539389888ad98f3e87413e7fd210a",
+    "ranks": [
+      {
+        "position": 95,
+        "scope": "year",
+        "year": 1976
+      },
+      {
+        "position": 5694,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.7,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.4
+    },
+    "ratingCount": 4561,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-6622fc7220e878035e4ddd9677cb61ae",
+    "descriptors": [
+      "melodic",
+      "bittersweet",
+      "female vocalist",
+      "noisy",
+      "dense",
+      "ethereal",
+      "longing",
+      "warm",
+      "psychedelic",
+      "lush",
+      "energetic",
+      "atmospheric",
+      "sentimental",
+      "love",
+      "breakup",
+      "passionate",
+      "romantic",
+      "melancholic",
+      "introspective",
+      "playful",
+      "lonely",
+      "hazy",
+      "autumn",
+      "nostalgia",
+      "bright",
+      "fuzzy",
+      "insecure",
+      "existential"
+    ],
+    "genres": [
+      "Indie Pop",
+      "Shoegaze",
+      "Noise Pop",
+      "Jangle Pop",
+      "Dream Pop",
+      "Twee Pop",
+      "Neo-Psychedelia",
+      "Power Pop"
+    ],
+    "id": "community-4b51fac4c9ac658f62335aac54fbe69e",
+    "ranks": [
+      {
+        "position": 10,
+        "scope": "year",
+        "year": 2022
+      },
+      {
+        "position": 992,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.82,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.64
+    },
+    "ratingCount": 22781,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-7e30f9b275239a948304391894fa90fe",
+    "descriptors": [],
+    "genres": [
+      "Jazz"
+    ],
+    "id": "community-4b69d8ba3cae1b164739f2a7fd294a5d",
+    "ranks": [
+      {
+        "position": 1571,
+        "scope": "year",
+        "year": 1991
+      }
+    ],
+    "rating": {
+      "original": 3.33,
+      "scale": 5,
+      "source": "rym",
+      "value": 6.66
+    },
+    "ratingCount": 72,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-738e6839b99fee32fe632423cf5f65ee",
+    "descriptors": [
+      "Wall of Sound",
+      "love",
+      "summer",
+      "warm",
+      "romantic",
+      "happy",
+      "melodic",
+      "lush",
+      "sentimental",
+      "aquatic",
+      "beach",
+      "uplifting",
+      "male vocalist",
+      "ethereal",
+      "polyphonic",
+      "bittersweet",
+      "pastiche",
+      "mellow",
+      "melancholic",
+      "surfing",
+      "peaceful",
+      "passionate",
+      "ballad"
+    ],
+    "genres": [
+      "City Pop",
+      "Film Soundtrack",
+      "Sunshine Pop",
+      "Vocal Surf",
+      "Doo-Wop",
+      "Baroque Pop",
+      "Brill Building"
+    ],
+    "id": "community-4e8124babaeec1d652bd93573aa3adde",
+    "ranks": [
+      {
+        "position": 5817,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.85,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.7
+    },
+    "ratingCount": 2082,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-f960ebaff15f2096dea377d76c4eea99",
+    "descriptors": [
+      "instrumental",
+      "epic",
+      "atmospheric",
+      "melancholic",
+      "apocalyptic",
+      "suspenseful",
+      "suite",
+      "sampling",
+      "triumphant",
+      "complex",
+      "hypnotic",
+      "spiritual",
+      "uplifting",
+      "mysterious",
+      "passionate",
+      "bittersweet",
+      "political",
+      "progressive",
+      "repetitive",
+      "dense",
+      "sentimental",
+      "avant-garde",
+      "lonely",
+      "bright",
+      "through-composed",
+      "maximalist",
+      "storm",
+      "longing",
+      "nostalgia",
+      "socialism",
+      "death",
+      "concept album",
+      "hazy",
+      "anti-authoritarian",
+      "funereal",
+      "optimistic",
+      "desolate",
+      "movement",
+      "ageing",
+      "philosophical",
+      "droning",
+      "protest",
+      "twinkling"
+    ],
+    "genres": [
+      "Post-Rock",
+      "Field Recording",
+      "Drone",
+      "Chamber Music",
+      "Ambient"
+    ],
+    "id": "community-531a9f44ac7491e820945c755969493f",
+    "ranks": [
+      {
+        "position": 2,
+        "scope": "year",
+        "year": 2000
+      },
+      {
+        "position": 13,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.28,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.56
+    },
+    "ratingCount": 68607,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-78aeaa05f03be6a5773854872c99d18c",
+    "descriptors": [
+      "instrumental",
+      "melancholic",
+      "death",
+      "atmospheric",
+      "sombre",
+      "concept album",
+      "sentimental",
+      "epic",
+      "existential",
+      "dense",
+      "sad",
+      "nocturnal",
+      "travel",
+      "depressive",
+      "uplifting",
+      "funereal",
+      "progressive"
+    ],
+    "genres": [
+      "Post-Rock",
+      "Post-Metal"
+    ],
+    "id": "community-5351447fa3dccc88d6192df0fb428db7",
+    "ranks": [
+      {
+        "position": 136,
+        "scope": "year",
+        "year": 2015
+      }
+    ],
+    "rating": {
+      "original": 3.62,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.24
+    },
+    "ratingCount": 2842,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
     "albumId": "album-63da95b597ccb19ae96596d872f8800f",
     "descriptors": [
       "playful",
@@ -420,6 +1191,160 @@
     "ratingCount": 183,
     "source": "rym",
     "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
+    "albumId": "album-da4ec649e19b2ede667c2c3a0f914c48",
+    "descriptors": [
+      "nature",
+      "concept album",
+      "male vocalist",
+      "eclectic",
+      "complex",
+      "poetic",
+      "progressive",
+      "epic",
+      "lush",
+      "folklore",
+      "melancholic",
+      "political",
+      "mellow",
+      "conscious",
+      "environmentalism",
+      "suite",
+      "bittersweet",
+      "anxious",
+      "technical",
+      "atmospheric",
+      "history",
+      "technology",
+      "mountains",
+      "anti-authoritarian"
+    ],
+    "genres": [
+      "Art Rock",
+      "Progressive Rock",
+      "Jazz-Rock",
+      "Folk Rock",
+      "Chamber Folk"
+    ],
+    "id": "community-567fcdae4c98f027e43b15e13585d825",
+    "ranks": [
+      {
+        "position": 13,
+        "scope": "year",
+        "year": 2020
+      },
+      {
+        "position": 1823,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.83,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.66
+    },
+    "ratingCount": 7219,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-4b1a1d3f7011ae4845818586f0f634ac",
+    "descriptors": [
+      "female vocalist",
+      "bittersweet",
+      "lush",
+      "melodic",
+      "longing",
+      "love",
+      "ethereal",
+      "breakup",
+      "romantic",
+      "summer",
+      "warm",
+      "atmospheric",
+      "uplifting",
+      "playful",
+      "sentimental",
+      "psychedelic",
+      "passionate",
+      "beach",
+      "nostalgia",
+      "bright",
+      "melancholic",
+      "urban",
+      "twinkling",
+      "unrequited love",
+      "cozy"
+    ],
+    "genres": [
+      "Indie Pop",
+      "Jangle Pop",
+      "Dream Pop",
+      "Twee Pop",
+      "Indie Surf",
+      "Indie Rock"
+    ],
+    "id": "community-590e8405450dcc56d75074d6a8d4a2be",
+    "ranks": [
+      {
+        "position": 14,
+        "scope": "year",
+        "year": 2017
+      },
+      {
+        "position": 2063,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.75,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.5
+    },
+    "ratingCount": 18460,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-fddd7e8524f42cafb5bb909931023741",
+    "descriptors": [
+      "mellow",
+      "instrumental",
+      "improvisation",
+      "acoustic",
+      "soothing",
+      "technical",
+      "nocturnal",
+      "melancholic",
+      "passionate",
+      "rhythmic"
+    ],
+    "genres": [
+      "Cool Jazz",
+      "Modal Jazz"
+    ],
+    "id": "community-597b74f349cfa873f7d17298ec0369c5",
+    "ranks": [
+      {
+        "position": 2749,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.92,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.84
+    },
+    "ratingCount": 5111,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
   },
   {
     "albumId": "album-5a84af64417f904cd4e8c39e11d174b7",
@@ -509,6 +1434,66 @@
     "updatedAt": "2026-12-16T09:29:32.056Z"
   },
   {
+    "albumId": "album-ce6313075118cb8409b9aa28ba7ad91b",
+    "descriptors": [
+      "mellow",
+      "tropical",
+      "summer",
+      "warm",
+      "soft",
+      "romantic",
+      "calm",
+      "peaceful",
+      "male vocalist",
+      "soothing",
+      "acoustic",
+      "female vocalist",
+      "love",
+      "lush",
+      "bittersweet",
+      "sentimental",
+      "cozy",
+      "longing",
+      "smooth",
+      "sensual",
+      "rhythmic",
+      "beach",
+      "happy",
+      "uplifting",
+      "murmuring",
+      "repetitive",
+      "ballad"
+    ],
+    "genres": [
+      "Bossa nova",
+      "Samba-jazz",
+      "Cool Jazz",
+      "Samba-canção"
+    ],
+    "id": "community-67a6dbe73acf0741b636566bd7ff0454",
+    "ranks": [
+      {
+        "position": 1,
+        "scope": "year",
+        "year": 1964
+      },
+      {
+        "position": 259,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.01,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.02
+    },
+    "ratingCount": 21942,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
     "albumId": "album-ce6d61f9955404c72a7ce1dfa1911413",
     "descriptors": [
       "bittersweet",
@@ -555,6 +1540,79 @@
     "ratingCount": 2115,
     "source": "rym",
     "updatedAt": "2026-12-16T09:59:51.305Z"
+  },
+  {
+    "albumId": "album-c5f71bf1dea25aa911680088635aa24c",
+    "descriptors": [
+      "mellow",
+      "acoustic",
+      "dense",
+      "improvisation",
+      "warm",
+      "spiritual",
+      "avant-garde",
+      "instrumental"
+    ],
+    "genres": [
+      "Spiritual Jazz",
+      "Experimental Big Band",
+      "Japanese Folk Music"
+    ],
+    "id": "community-73c355085b6fac3d58e3de8b57a2c10e",
+    "ranks": [],
+    "rating": {
+      "original": 3.55,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.1
+    },
+    "ratingCount": 92,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-30a9da1d6e7edba0b63181ffadac96de",
+    "descriptors": [],
+    "genres": [
+      "Modern Classical",
+      "Orchestral Music",
+      "Concerto for Orchestra"
+    ],
+    "id": "community-753e5e525783180194fda39cf5f902bc",
+    "ranks": [],
+    "rating": {
+      "original": 2.74,
+      "scale": 5,
+      "source": "rym",
+      "value": 5.48
+    },
+    "ratingCount": 4,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-caf8f25d7a0e46fb2a56081b0a6d1c1d",
+    "descriptors": [
+      "repetitive",
+      "cold",
+      "atmospheric",
+      "male vocalist"
+    ],
+    "genres": [
+      "Minimal Synth",
+      "Post-Punk"
+    ],
+    "id": "community-78146947cc1136c6a9357ed717c685cb",
+    "ranks": [],
+    "rating": {
+      "original": 2.95,
+      "scale": 5,
+      "source": "rym",
+      "value": 5.9
+    },
+    "ratingCount": 16,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
   },
   {
     "albumId": "album-b58f2972928381a18ff4e1f82e7d313c",
@@ -612,6 +1670,304 @@
     "updatedAt": "2026-12-16T09:47:31.402Z"
   },
   {
+    "albumId": "album-7bf33ec3ae7056991c6f985214f9d7ce",
+    "descriptors": [],
+    "genres": [
+      "Cool Jazz"
+    ],
+    "id": "community-7985c379aa0d8600abaabf90f1f2f82a",
+    "ranks": [
+      {
+        "position": 191,
+        "scope": "year",
+        "year": 1959
+      }
+    ],
+    "rating": {
+      "original": 3.41,
+      "scale": 5,
+      "source": "rym",
+      "value": 6.82
+    },
+    "ratingCount": 113,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-23193962bac93e8bb2011805c39f63a2",
+    "descriptors": [
+      "male vocalist",
+      "progressive",
+      "epic",
+      "melancholic",
+      "eclectic",
+      "political",
+      "lush",
+      "depressive",
+      "pessimistic",
+      "introspective",
+      "mellow",
+      "sad",
+      "conscious",
+      "rebellious",
+      "sombre",
+      "anxious",
+      "urban",
+      "melodic",
+      "bittersweet",
+      "anti-authoritarian"
+    ],
+    "genres": [
+      "Art Rock",
+      "Alternative Rock",
+      "Jazz-Rock",
+      "Folk Rock",
+      "Progressive Rock"
+    ],
+    "id": "community-7b9d2ec5cbeb9beb6aba395c73b9f960",
+    "ranks": [
+      {
+        "position": 21,
+        "scope": "year",
+        "year": 2010
+      },
+      {
+        "position": 2188,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.82,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.64
+    },
+    "ratingCount": 4920,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-d77295637bfdd699fd779301d45dd9f5",
+    "descriptors": [
+      "chaotic",
+      "instrumental",
+      "dissonant",
+      "dense",
+      "improvisation",
+      "avant-garde",
+      "manic",
+      "complex",
+      "technical",
+      "spiritual",
+      "passionate",
+      "acoustic",
+      "anxious",
+      "triumphant",
+      "noisy",
+      "uncommon time signatures",
+      "free rhythm",
+      "atonal",
+      "polyphonic",
+      "maximalist"
+    ],
+    "genres": [
+      "Free Jazz",
+      "Spiritual Jazz",
+      "The New Thing",
+      "Experimental Big Band",
+      "Post-Bop"
+    ],
+    "id": "community-801807e33d10047f6fff4ff035649241",
+    "ranks": [
+      {
+        "position": 5,
+        "scope": "year",
+        "year": 2000
+      },
+      {
+        "position": 129,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.14,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.28
+    },
+    "ratingCount": 905,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-45507f31aac1a18c940af03f66ead47a",
+    "descriptors": [
+      "improvisation",
+      "instrumental",
+      "soothing",
+      "passionate",
+      "acoustic",
+      "mellow",
+      "melodic",
+      "technical",
+      "peaceful",
+      "meditative",
+      "unaccompanied solo",
+      "hypnotic",
+      "bittersweet",
+      "soft",
+      "melancholic",
+      "atmospheric",
+      "nocturnal",
+      "lonely",
+      "minimalistic",
+      "sentimental",
+      "cozy"
+    ],
+    "genres": [
+      "ECM-Style Jazz",
+      "Post-Minimalism",
+      "Impressionism"
+    ],
+    "id": "community-8033e5a3a70e3f0f0153db00a4fb21a4",
+    "ranks": [
+      {
+        "position": 957,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.05,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.1
+    },
+    "ratingCount": 7492,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-093ec4365e01f3e8c67b4a83e5ae926b",
+    "descriptors": [
+      "instrumental",
+      "acoustic",
+      "improvisation",
+      "energetic",
+      "nocturnal",
+      "playful",
+      "mellow",
+      "melodic"
+    ],
+    "genres": [
+      "Hard Bop",
+      "Post-Bop"
+    ],
+    "id": "community-82521d5194960820ade7b4e02e5ea4bf",
+    "ranks": [
+      {
+        "position": 28,
+        "scope": "year",
+        "year": 1964
+      },
+      {
+        "position": 3277,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.78,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.56
+    },
+    "ratingCount": 3578,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-f5d3a3c9b10d95c6a20a5f6a55d5d5e2",
+    "descriptors": [],
+    "genres": [
+      "Cool Jazz"
+    ],
+    "id": "community-82887f2765c4c0e7b5aaeb5544f2e016",
+    "ranks": [],
+    "rating": {
+      "original": 4.3,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.6
+    },
+    "ratingCount": 25,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-2f58a1de52455f25f4ed7e3d9a33749c",
+    "descriptors": [
+      "bittersweet",
+      "female vocalist",
+      "melodic",
+      "summer",
+      "longing",
+      "love",
+      "lush",
+      "romantic",
+      "warm",
+      "ethereal",
+      "breakup",
+      "atmospheric",
+      "sentimental",
+      "lo-fi",
+      "playful",
+      "soothing",
+      "introspective",
+      "bright",
+      "hazy",
+      "optimistic",
+      "nostalgia",
+      "marriage",
+      "happy",
+      "cozy",
+      "rhythmic",
+      "daytime",
+      "twinkling"
+    ],
+    "genres": [
+      "Twee Pop",
+      "Jangle Pop",
+      "Indie Pop",
+      "Indie Surf",
+      "Dream Pop"
+    ],
+    "id": "community-84e03a8418d23497139f6eb02290f89b",
+    "ranks": [
+      {
+        "position": 24,
+        "scope": "year",
+        "year": 2014
+      },
+      {
+        "position": 3477,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.71,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.42
+    },
+    "ratingCount": 16781,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
     "albumId": "album-96108579a1094b89c02edfcdcd0a4b3b",
     "descriptors": [
       "mellow",
@@ -647,6 +2003,69 @@
     "ratingCount": 712,
     "source": "rym",
     "updatedAt": "2026-12-16T09:47:31.402Z"
+  },
+  {
+    "albumId": "album-faf355258c9c5c9819e474f5d222ad53",
+    "descriptors": [],
+    "genres": [
+      "Jazz",
+      "Chamber Jazz",
+      "Post-Bop"
+    ],
+    "id": "community-8ce4fa94a4731c30a6b3a1faa31b7f15",
+    "ranks": [
+      {
+        "position": 1462,
+        "scope": "year",
+        "year": 1984
+      }
+    ],
+    "rating": {
+      "original": 3.73,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.46
+    },
+    "ratingCount": 39,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-036854c47fa24dd945dd63f1395e940e",
+    "descriptors": [],
+    "genres": [
+      "Post-Rock"
+    ],
+    "id": "community-92c1ae1c72c38b9b5d3b4c54ec2e492f",
+    "ranks": [],
+    "rating": {
+      "original": 3.66,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.32
+    },
+    "ratingCount": 20,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-e9361176df82691d3abcd374beedb091",
+    "descriptors": [],
+    "genres": [
+      "Cool Jazz",
+      "Post-Bop"
+    ],
+    "id": "community-9370aad047d0bd3388616d425fcfa7a2",
+    "ranks": [],
+    "rating": {
+      "original": 3.88,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.76
+    },
+    "ratingCount": 11,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
   },
   {
     "albumId": "album-833f4bc47c70c38fbfcc3b3b495d3a54",
@@ -703,6 +2122,378 @@
     "updatedAt": "2026-12-16T09:29:32.056Z"
   },
   {
+    "albumId": "album-4f252177c39264dac496b65384af02b3",
+    "descriptors": [
+      "acoustic",
+      "instrumental",
+      "mellow",
+      "peaceful",
+      "melodic",
+      "improvisation",
+      "meditative",
+      "calm",
+      "nocturnal",
+      "introspective",
+      "travel",
+      "rhythmic",
+      "autumn",
+      "soft",
+      "urban",
+      "mountains",
+      "vehicles",
+      "nature"
+    ],
+    "genres": [
+      "Cool Jazz",
+      "West Coast Jazz",
+      "Post-Bop"
+    ],
+    "id": "community-9836805ddf283edf67d1854a6c4c4014",
+    "ranks": [
+      {
+        "position": 48,
+        "scope": "year",
+        "year": 1964
+      },
+      {
+        "position": 5940,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.71,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.42
+    },
+    "ratingCount": 1874,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-ce822ecc76ac9eea5fd248759d05c38d",
+    "descriptors": [
+      "instrumental",
+      "warm",
+      "atmospheric",
+      "psychedelic",
+      "urban",
+      "rhythmic",
+      "dense",
+      "passionate"
+    ],
+    "genres": [
+      "Post-Rock"
+    ],
+    "id": "community-996fccbb772329dc63d1302d4a79dae8",
+    "ranks": [
+      {
+        "position": 496,
+        "scope": "year",
+        "year": 2018
+      }
+    ],
+    "rating": {
+      "original": 3.47,
+      "scale": 5,
+      "source": "rym",
+      "value": 6.94
+    },
+    "ratingCount": 402,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-00bf111748d2f2352515a746f467d073",
+    "descriptors": [
+      "instrumental",
+      "improvisation",
+      "technical",
+      "acoustic",
+      "energetic",
+      "melodic",
+      "uplifting",
+      "rhythmic",
+      "nocturnal",
+      "warm",
+      "urban",
+      "swing rhythm"
+    ],
+    "genres": [
+      "Hard Bop"
+    ],
+    "id": "community-9c4a2b8cc65560373ea4ba0c7bc91a44",
+    "ranks": [
+      {
+        "position": 1,
+        "scope": "year",
+        "year": 1958
+      },
+      {
+        "position": 245,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.03,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.06
+    },
+    "ratingCount": 22179,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-8e42169e0f69bb9847e94d3b87ea903f",
+    "descriptors": [],
+    "genres": [
+      "Cool Jazz"
+    ],
+    "id": "community-a96c52a14422c64d324ac2412ff819d7",
+    "ranks": [
+      {
+        "position": 232,
+        "scope": "year",
+        "year": 1997
+      },
+      {
+        "position": 7089,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.57,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.14
+    },
+    "ratingCount": 89,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-a462481ab248d5439e579de8972b2240",
+    "descriptors": [
+      "cold",
+      "futuristic",
+      "melancholic",
+      "atmospheric",
+      "anxious",
+      "cryptic",
+      "abstract",
+      "sombre",
+      "male vocalist",
+      "alienation",
+      "existential",
+      "introspective",
+      "lonely",
+      "winter",
+      "surreal",
+      "mysterious",
+      "dark",
+      "depressive",
+      "serious",
+      "hypnotic",
+      "nocturnal",
+      "apocalyptic",
+      "rhythmic",
+      "eclectic",
+      "ethereal",
+      "ominous",
+      "dystopian",
+      "dense",
+      "paranoia",
+      "apathetic",
+      "sampling",
+      "avant-garde",
+      "longing",
+      "stream of consciousness",
+      "desolate",
+      "technology",
+      "mental health",
+      "hazy",
+      "falsetto",
+      "environmentalism",
+      "poetic",
+      "crackly",
+      "fear"
+    ],
+    "genres": [
+      "Art Rock",
+      "Electronic",
+      "Experimental Rock",
+      "Ambient",
+      "IDM",
+      "Post-Rock",
+      "Art Pop"
+    ],
+    "id": "community-b14e213fa182edfd5d5eac294cbab3d8",
+    "ranks": [
+      {
+        "position": 1,
+        "scope": "year",
+        "year": 2000
+      },
+      {
+        "position": 8,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.24,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.48
+    },
+    "ratingCount": 113968,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-98ad00dd0c4825f90f373bc5de3b1b97",
+    "descriptors": [
+      "instrumental",
+      "acoustic",
+      "mellow",
+      "improvisation",
+      "soothing",
+      "soft",
+      "melodic",
+      "nocturnal",
+      "calm",
+      "warm",
+      "uplifting",
+      "sentimental",
+      "romantic",
+      "ballad",
+      "swing rhythm",
+      "atmospheric"
+    ],
+    "genres": [
+      "Cool Jazz",
+      "Hard Bop"
+    ],
+    "id": "community-b79ac90d66b44ffeafb4d7577b017d7f",
+    "ranks": [
+      {
+        "position": 10,
+        "scope": "year",
+        "year": 1963
+      },
+      {
+        "position": 1721,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.83,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.66
+    },
+    "ratingCount": 8853,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-431ac36fd2d393c4c8b32d7c8871462b",
+    "descriptors": [],
+    "genres": [
+      "Cool Jazz",
+      "Post-Bop",
+      "Jazz Fusion"
+    ],
+    "id": "community-bb8c194946a80bbdc8e6fbfd892cc436",
+    "ranks": [
+      {
+        "position": 908,
+        "scope": "year",
+        "year": 1982
+      }
+    ],
+    "rating": {
+      "original": 3.62,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.24
+    },
+    "ratingCount": 95,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-57bd9e68d8ba57fdf7062451f032b349",
+    "descriptors": [
+      "love",
+      "spiritual",
+      "avant-garde",
+      "improvisation",
+      "uplifting",
+      "acoustic",
+      "passionate",
+      "male vocalist",
+      "complex",
+      "atmospheric",
+      "hypnotic",
+      "raw",
+      "dissonant",
+      "polyphonic",
+      "spring",
+      "ethereal",
+      "manic",
+      "surreal",
+      "altruistic",
+      "happy",
+      "friendship",
+      "bittersweet",
+      "lush",
+      "chaotic",
+      "dense",
+      "soothing",
+      "meditative",
+      "playful",
+      "grief",
+      "free rhythm",
+      "mellow",
+      "call and response",
+      "jamming",
+      "mysticism"
+    ],
+    "genres": [
+      "Spiritual Jazz",
+      "Free Jazz",
+      "The New Thing"
+    ],
+    "id": "community-bff70d3f5b92f563abe531071a2135e6",
+    "ranks": [
+      {
+        "position": 6,
+        "scope": "year",
+        "year": 1974
+      },
+      {
+        "position": 334,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.04,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.08
+    },
+    "ratingCount": 6952,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
     "albumId": "album-2f9c3164661e78843f4bd4f31a36a74b",
     "descriptors": [
       "instrumental",
@@ -753,6 +2544,34 @@
     "updatedAt": "2026-12-16T09:47:31.402Z"
   },
   {
+    "albumId": "album-08247a39ac095a9b12f42529b8f3f3a1",
+    "descriptors": [
+      "acoustic",
+      "improvisation",
+      "instrumental"
+    ],
+    "genres": [
+      "Hard Bop"
+    ],
+    "id": "community-c3d604e1d6753651396f04c784a98353",
+    "ranks": [
+      {
+        "position": 589,
+        "scope": "year",
+        "year": 1977
+      }
+    ],
+    "rating": {
+      "original": 3.69,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.38
+    },
+    "ratingCount": 133,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
     "albumId": "album-88fe3b1cece3e79d4d680afd4de9eefd",
     "descriptors": [
       "instrumental",
@@ -797,6 +2616,111 @@
     "ratingCount": 7577,
     "source": "rym",
     "updatedAt": "2026-12-16T09:29:32.056Z"
+  },
+  {
+    "albumId": "album-c89d8632f2bc625efd8cc26b81508f85",
+    "descriptors": [
+      "ethereal",
+      "atmospheric",
+      "soothing",
+      "winter",
+      "androgynous vocals",
+      "melancholic",
+      "mellow",
+      "lush",
+      "calm",
+      "bittersweet",
+      "mysterious",
+      "dense",
+      "soft",
+      "sentimental",
+      "peaceful",
+      "uplifting",
+      "male vocalist",
+      "abstract",
+      "hypnotic",
+      "orchestral",
+      "nocturnal",
+      "introspective",
+      "cryptic",
+      "epic",
+      "falsetto",
+      "poetic",
+      "twinkling",
+      "nonlexical vocables",
+      "cozy",
+      "nostalgia",
+      "childhood",
+      "suspenseful",
+      "cold",
+      "hazy",
+      "smooth",
+      "surreal",
+      "existential"
+    ],
+    "genres": [
+      "Post-Rock",
+      "Dream Pop",
+      "Ambient",
+      "Ambient Pop",
+      "Chamber Pop"
+    ],
+    "id": "community-c6e9882133fc3073a2c243fe9f4685d3",
+    "ranks": [
+      {
+        "position": 2,
+        "scope": "year",
+        "year": 1999
+      },
+      {
+        "position": 119,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.05,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.1
+    },
+    "ratingCount": 44065,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-7540f7a1c67e22255f227129e1937608",
+    "descriptors": [
+      "soothing",
+      "instrumental",
+      "improvisation",
+      "soft",
+      "warm",
+      "mellow",
+      "calm"
+    ],
+    "genres": [
+      "Cool Jazz",
+      "Bossa nova",
+      "West Coast Jazz"
+    ],
+    "id": "community-c7fd6ee6326691590cee731629fd67f3",
+    "ranks": [
+      {
+        "position": 79,
+        "scope": "year",
+        "year": 1965
+      }
+    ],
+    "rating": {
+      "original": 3.66,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.32
+    },
+    "ratingCount": 338,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
   },
   {
     "albumId": "album-50d5e0864d759dfef34b5a59f388f192",
@@ -891,6 +2815,188 @@
     "updatedAt": "2026-12-16T09:47:31.402Z"
   },
   {
+    "albumId": "album-5270f9c6cca121531056d6d31c6e4604",
+    "descriptors": [],
+    "genres": [
+      "Cool Jazz",
+      "West Coast Jazz"
+    ],
+    "id": "community-dae9659b437f5f53efd720c37833b742",
+    "ranks": [],
+    "rating": {
+      "original": 3.45,
+      "scale": 5,
+      "source": "rym",
+      "value": 6.9
+    },
+    "ratingCount": 138,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-4687ce6ade44137f767cc21762a85037",
+    "descriptors": [
+      "uncommon time signatures",
+      "mellow",
+      "instrumental",
+      "playful",
+      "melodic",
+      "acoustic",
+      "rhythmic",
+      "soothing",
+      "complex",
+      "technical",
+      "progressive",
+      "improvisation",
+      "soft",
+      "smooth",
+      "calm",
+      "triple meter",
+      "concept album"
+    ],
+    "genres": [
+      "Cool Jazz",
+      "West Coast Jazz"
+    ],
+    "id": "community-defa4fa0582a40728c35066e63d2108b",
+    "ranks": [
+      {
+        "position": 5,
+        "scope": "year",
+        "year": 1959
+      },
+      {
+        "position": 471,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.94,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.88
+    },
+    "ratingCount": 18702,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-f68fd6796ac796c012b6fe6f1d9850f2",
+    "descriptors": [
+      "energetic",
+      "melodic",
+      "self-hatred",
+      "male vocalist",
+      "melancholic",
+      "alienation",
+      "longing",
+      "love",
+      "sentimental",
+      "rhythmic",
+      "lush",
+      "uncommon time signatures",
+      "complex",
+      "bittersweet",
+      "passionate"
+    ],
+    "genres": [
+      "Indie Rock",
+      "Post-Punk Revival",
+      "Math Rock",
+      "Post-Hardcore"
+    ],
+    "id": "community-e07c5f88dc7a46cc36a3c4a5919bfd66",
+    "ranks": [
+      {
+        "position": 90,
+        "scope": "year",
+        "year": 2016
+      },
+      {
+        "position": 7760,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 3.67,
+      "scale": 5,
+      "source": "rym",
+      "value": 7.34
+    },
+    "ratingCount": 1544,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-54f3945acbd7704e924ec299a5e4d7ce",
+    "descriptors": [
+      "melancholic",
+      "anxious",
+      "alienation",
+      "futuristic",
+      "male vocalist",
+      "atmospheric",
+      "existential",
+      "lonely",
+      "cold",
+      "pessimistic",
+      "introspective",
+      "depressive",
+      "longing",
+      "dense",
+      "urban",
+      "progressive",
+      "sarcastic",
+      "dystopian",
+      "serious",
+      "melodic",
+      "paranoia",
+      "passionate",
+      "technology",
+      "sad",
+      "anti-authoritarian",
+      "poetic",
+      "mental health",
+      "falsetto",
+      "insecure",
+      "cynical",
+      "political",
+      "anticonsumerism",
+      "belting",
+      "fear"
+    ],
+    "genres": [
+      "Alternative Rock",
+      "Art Rock",
+      "Post-Britpop",
+      "Space Rock Revival"
+    ],
+    "id": "community-e58564253321471bdadf6c2d1e2d4f42",
+    "ranks": [
+      {
+        "position": 1,
+        "scope": "year",
+        "year": 1997
+      },
+      {
+        "position": 2,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.3,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.6
+    },
+    "ratingCount": 143459,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
     "albumId": "album-fae2ee6e2cdd4737ca02ada9a5fef05d",
     "descriptors": [
       "instrumental",
@@ -919,5 +3025,132 @@
     "ratingCount": 464,
     "source": "rym",
     "updatedAt": "2026-12-16T09:29:32.056Z"
+  },
+  {
+    "albumId": "album-963f0d1032b269af69d1126dc457dceb",
+    "descriptors": [
+      "instrumental",
+      "rhythmic",
+      "playful",
+      "energetic",
+      "happy",
+      "improvisation",
+      "psychedelic",
+      "progressive",
+      "warm",
+      "quirky",
+      "uplifting",
+      "hypnotic",
+      "bouncy",
+      "lush",
+      "bassy",
+      "melodic",
+      "punchy",
+      "mellow",
+      "nocturnal",
+      "summer",
+      "sensual",
+      "jamming",
+      "suspenseful",
+      "tropical",
+      "polyrhythm",
+      "futuristic",
+      "atmospheric"
+    ],
+    "genres": [
+      "Jazz-Funk",
+      "Jazz Fusion",
+      "Afrofuturism",
+      "Deep Funk"
+    ],
+    "id": "community-f53394389ba29ff08a4d2dcea1a817c3",
+    "ranks": [
+      {
+        "position": 5,
+        "scope": "year",
+        "year": 1973
+      },
+      {
+        "position": 186,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.04,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.08
+    },
+    "ratingCount": 27263,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
+  },
+  {
+    "albumId": "album-8f9837d63826f8013adf4896b07c20bd",
+    "descriptors": [
+      "lonely",
+      "sarcastic",
+      "melancholic",
+      "poetic",
+      "bittersweet",
+      "introspective",
+      "humorous",
+      "melodic",
+      "male vocalist",
+      "longing",
+      "sentimental",
+      "existential",
+      "romantic",
+      "nocturnal",
+      "passionate",
+      "satirical",
+      "lush",
+      "rebellious",
+      "alienation",
+      "insecure",
+      "literature",
+      "crooning",
+      "cynical",
+      "manhood",
+      "unrequited love",
+      "dark humor",
+      "twinkling",
+      "evening",
+      "sassy",
+      "provocative",
+      "boredom",
+      "bisexual",
+      "playful",
+      "entertainment industry",
+      "love"
+    ],
+    "genres": [
+      "Jangle Pop",
+      "Indie Pop",
+      "Post-Punk"
+    ],
+    "id": "community-fe66f2c3cb1ca90e3276cde9d6158197",
+    "ranks": [
+      {
+        "position": 1,
+        "scope": "year",
+        "year": 1986
+      },
+      {
+        "position": 40,
+        "scope": "overall",
+        "year": null
+      }
+    ],
+    "rating": {
+      "original": 4.13,
+      "scale": 5,
+      "source": "rym",
+      "value": 8.26
+    },
+    "ratingCount": 71635,
+    "source": "rym",
+    "updatedAt": "2026-12-16T16:09:42.752Z"
   }
 ]

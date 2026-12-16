@@ -8,6 +8,7 @@ import { git } from '../sync/git.mjs';
 import { runMusic } from './music.mjs';
 import { importSession } from './import-session.mjs';
 import { deleteMusic, editMusic, findMusic } from './library.mjs';
+import { runListeningReview } from './listening-review.mjs';
 import { editorial, editorialUsage } from './editorial.mjs';
 import { genreUsage, runGenreTaxonomy } from './genre-taxonomy.mjs';
 
@@ -24,6 +25,7 @@ const usage = [
   '  m edit / e 關鍵字或ID [--listening ID|new]    編輯個人評分、聆聽日期及本機短評',
   '  m edit / e --apply 草稿檔 [--confirm]         套用本機草稿',
   '    --draft 只建立草稿',
+  '  m pending [--list]                          批量補登聆聽資料，或只列出待補項目',
   '  m genre / g                                 查看待確認流派與家族建議',
   '    g a 批量確認建議   g set "Jazz Pop" jazz,pop   g h 查看流派維護指令',
   '  m delete / rm 關鍵字或ID [--confirm]          確認刪除專輯',
@@ -42,7 +44,7 @@ const strings = new Set(['table', 'apply', 'listening', 'key', 'target', 'role',
 const forms = {
   help: [0, 0], import: [0, Infinity, 'dry-run detail confirm no-cover replace-cover'],
   find: [1, 1, 'table'], edit: [0, 1, 'listening draft apply confirm'], delete: [1, 1, 'confirm'],
-  check: [0, 0], dev: [0, 0], build: [0, 0], refresh: [0, 0],
+  pending: [0, 0, 'list'], check: [0, 0], dev: [0, 0], build: [0, 0], refresh: [0, 0],
   status: [0, 0], diff: [0, 0], sync: [0, 0], publish: [0, 0, 'confirm']
 };
 const editorialForms = {
@@ -149,6 +151,7 @@ export async function runShortcut(argv, io) {
         if (!first && !values.apply) throw new Error('請指定搜尋關鍵字、ID 或 --apply');
         if (values.apply && (values.listening || values.draft)) throw new Error('套用草稿時只可使用 --confirm');
         return await editMusic(first, values, io);
+      case 'pending': return await runListeningReview(values, io);
       case 'delete': return await deleteMusic(first, values, io);
       case 'check': return io.json(await runMusic(['validate']));
       case 'dev':

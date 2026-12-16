@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { defaults, rating } from '../shared/schemas/music.mjs';
 import { latestRating } from '../shared/utils/listening.mjs';
 import { root } from '../tools/config.mjs';
+import { applyListeningBatch } from '../tools/cli/listening-review.mjs';
 import { parseShortReview } from '../tools/importers/douban/records.mjs';
 import { parseInputs } from '../tools/importers/input.mjs';
 import { importPlan, newRow } from '../tools/processors/import-plan.mjs';
@@ -42,6 +43,64 @@ url: https://music.douban.com/subject/123456789/
 
 const editPath = result => result.output[0].slice('編輯草稿 '.length).split('｜')[0];
 const confirmImport = (...answers) => ({ interactive: true, answers, confirm: async () => true });
+
+test('補登清單逐筆列出缺項，整批儲存並避免覆蓋或重複新增', async t => {
+  const { database, run } = await cliWorkspace(t);
+  const work = { kind: 'works', id: 'work' };
+  const release = { kind: 'releases', id: 'release' };
+  database.update(db => {
+    for (const id of ['album-one', 'album-two', 'album-three']) {
+      db['pop/albums'].push({ ...newRow('pop/albums', id), title: id });
+    }
+    const record = (id, albumId, fields) => ({ ...newRow('pop/listening', id), albumId, ...fields });
+    db['pop/listening'].push(
+      record('missing-rating', 'album-one', {
+        listenedOn: '2024-04-10', source: 'douban', sourceKey: 'one', needsReview: ['rating'],
+        comment: '豆瓣短評', publicComment: true
+      }),
+      record('missing-date', 'album-one', { rating: rating(0, 10, 'manual') }),
+      record('complete', 'album-three', { listenedOn: '2024-03-01', rating: rating(0, 10, 'manual') })
+    );
+    db['classical/composers'].push({ ...newRow('classical/composers', 'composer'), name: 'Test Composer' });
+    db['classical/works'].push({ ...newRow('classical/works', work.id), title: 'Work', composerId: 'composer' });
+    db['classical/recordings'].push({ ...newRow('classical/recordings', 'recording'), title: 'Recording', workIds: [work.id] });
+    db['classical/releases'].push({ ...newRow('classical/releases', release.id), title: 'Release', recordingIds: ['recording'] });
+    db['classical/listening'].push({ ...newRow('classical/listening', 'classical-review'), target: work });
+  });
+  const before = database.inspect();
+  const [pending] = (await run(['pending', '--list'])).objects;
+  assert.deepEqual(pending.incomplete.map(row => row.id), ['missing-date', 'missing-rating', 'classical-review']);
+  assert.equal(pending.incomplete[0].rating, 0);
+  assert.deepEqual(pending.unlogged.map(row => row.albumId ?? row.target), ['album-two', release]);
+  assert.deepEqual(database.inspect(), before);
+
+  const changes = [
+    { id: 'missing-rating', albumId: 'album-one', rating: 8.5 },
+    { id: 'missing-date', albumId: 'album-one', listenedOn: '2024-02-29' },
+    { id: null, albumId: 'album-two', rating: 0 },
+    { id: 'classical-review', target: work, rating: 8, listenedOn: '2024-02-29' },
+    { id: null, target: release, rating: 6, listenedOn: '2024-03-01' }
+  ];
+  const save = entries => database.update(db => applyListeningBatch(db, entries)).result;
+  assert.throws(() => save([changes[0], { ...changes[1], listenedOn: '2025-02-29' }]), /日期無效/);
+  assert.throws(() => save([{ ...changes[0], listenedOn: '2024-01-01' }]), /日期已填寫/);
+  assert.deepEqual(database.inspect(), before);
+  const result = save(changes);
+  assert.equal(result.saved, 5);
+  assert.deepEqual(result.unlogged, []);
+  assert.deepEqual(result.incomplete.map(row => [row.albumId, row.rating, row.listenedOn]), [['album-two', 0, null]]);
+  const after = database.inspect();
+  assert.throws(() => save([changes[2]]), /待補項目已變更/);
+  assert.deepEqual(database.inspect(), after);
+  const edited = after['pop/listening'].find(row => row.id === 'missing-rating');
+  assert.equal(edited.listenedOn, '2024-04-10');
+  assert.equal(edited.comment, '豆瓣短評');
+  assert.deepEqual(edited.fieldSources, { rating: 'manual' });
+  assert.deepEqual(edited.needsReview, []);
+  assert.equal(after['pop/listening'].find(row => row.id === 'missing-date').listenedOn, '2024-02-29');
+  assert.equal(after['classical/listening'].find(row => row.target.id === work.id).rating.value, 8);
+  assert.equal(after['classical/listening'].find(row => row.target.id === release.id).listenedOn, '2024-03-01');
+});
 
 test('混合 SingleFile 匯入、人工三欄、社群重匯及刪除的完整流程', async t => {
   const { workspace, put, run, database } = await cliWorkspace(t);

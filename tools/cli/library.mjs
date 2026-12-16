@@ -76,12 +76,14 @@ function commentFor(db, row) {
   return db[localComments]?.find(note => note.id === row.id)?.comment ?? row.comment;
 }
 
-function updateListening(db, albumId, id, edits) {
+export function updateListening(db, table, { albumId, target }, id, edits) {
   if (!edits || typeof edits !== 'object' || Array.isArray(edits) ||
       Object.keys(edits).some(key => !listenFields.includes(key))) throw new Error('草稿只接受評分、聆聽日期和短評');
-  const previous = id ? listeningFor(db, albumId).find(row => row.id === id) : defaults(listeningTable);
+  const previous = id ? db[table].find(row => row.id === id && (target
+    ? row.target.kind === target.kind && row.target.id === target.id
+    : row.albumId === albumId)) : defaults(table);
   if (!previous) throw new Error('該聆聽記錄已不存在');
-  const input = id ? { id } : { albumId };
+  const input = id ? { id } : target ? { target } : { albumId };
   const diff = {};
   for (const [key, value] of Object.entries(edits)) {
     const old = key === 'rating' ? previous.rating?.value ?? null : key === 'comment' ? commentFor(db, previous) : previous[key];
@@ -102,7 +104,7 @@ function updateListening(db, albumId, id, edits) {
     input.comment = null;
     input.publicComment = false;
   }
-  const row = applyManualFields(db, listeningTable, input);
+  const row = applyManualFields(db, table, input);
   if (Object.hasOwn(diff, 'comment')) {
     const notes = (db[localComments] ?? []).filter(note => note.id !== row.id);
     if (edits.comment !== null) notes.push({ id: row.id, comment: edits.comment });
@@ -116,12 +118,12 @@ async function applyEdit(path, db, metadata, io, options) {
   const { albumId, id, revision } = metadata;
   if (revision !== digest(db)) throw new Error('資料庫已變更，請重新開啟編輯');
   const next = structuredClone(db);
-  const preview = updateListening(next, albumId, id, draft);
+  const preview = updateListening(next, listeningTable, { albumId }, id, draft);
   assertValid(next);
   if (!Object.keys(preview.diff).length) return io.print('草稿無變更。');
   io.json(preview.diff);
   if (!await io.confirm('確認儲存聆聽記錄？', options.confirm)) return io.print('已取消，草稿已保留。');
-  const result = storage.update(value => updateListening(value, albumId, id, draft), revision);
+  const result = storage.update(value => updateListening(value, listeningTable, { albumId }, id, draft), revision);
   io.print('已儲存 ' + result.result.id);
 }
 

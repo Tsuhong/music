@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>聆聽補登 · Music</title>
+    <link rel="stylesheet" href="./review.css">
+    <script type="module" src="./review.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <h1>聆聽補登</h1>
+      <p id="instructions">個人評分為 0 至 10。聆聽日期請填 YYYY-MM-DD。留空可稍後再補。</p>
+      <form aria-describedby="instructions">
+        <div class="toolbar">
+          <nav aria-label="待補清單">
+            <a href="#incomplete">待補記錄 <span id="incomplete-count">…</span></a>
+            <a href="#unlogged">暫無聆聽記錄 <span id="unlogged-count">…</span></a>
+          </nav>
+          <button type="submit" disabled>儲存這批補登</button>
+          <p id="status" role="status">正在讀取曲庫…</p>
+        </div>
+        <fieldset aria-label="聆聽補登表單">
+          <div id="queue"></div>
+        </fieldset>
+      </form>
+    </main>
+  </body>
+</html>

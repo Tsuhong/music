@@ -1,8 +1,385 @@
 [
   {
+    "artist": "John Coltrane",
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "1415358",
+      "url": "https://music.douban.com/subject/1415358/"
+    },
+    "durationSeconds": null,
+    "id": "album-00bf111748d2f2352515a746f467d073",
+    "language": null,
+    "releaseDate": "January 1958",
+    "releaseType": "Album",
+    "rym": {
+      "id": "6116",
+      "url": "https://rateyourmusic.com/release/album/john-coltrane/blue-train/"
+    },
+    "title": "Blue Train",
+    "trackCount": 5,
+    "tracks": [
+      {
+        "durationSeconds": null,
+        "title": "Blue Train"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Moment's Notice"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Locomotion"
+      },
+      {
+        "durationSeconds": null,
+        "title": "I'm Old Fashioned"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Lazy Bird"
+      }
+    ],
+    "year": 1958
+  },
+  {
+    "artist": "超级市场 [Supermarket]",
+    "avgTrackSeconds": 369,
+    "douban": {
+      "id": "37650865",
+      "url": "https://music.douban.com/subject/37650865/"
+    },
+    "durationSeconds": 3690,
+    "id": "album-036854c47fa24dd945dd63f1395e940e",
+    "language": "Chinese",
+    "releaseDate": "7 October 2025",
+    "releaseType": "Album",
+    "rym": {
+      "id": "16711098",
+      "url": "https://rateyourmusic.com/release/album/%E8%B6%85%E7%BA%A7%E5%B8%82%E5%9C%BA/%E9%98%B3%E5%85%89-%E7%A9%BA%E6%B0%94-%E8%BF%98%E6%9C%89%E6%B0%B4/"
+    },
+    "title": "阳光, 空气, 还有水",
+    "trackCount": 10,
+    "tracks": [
+      {
+        "durationSeconds": 395,
+        "title": "尾声"
+      },
+      {
+        "durationSeconds": 408,
+        "title": "厚冰"
+      },
+      {
+        "durationSeconds": 330,
+        "title": "火车"
+      },
+      {
+        "durationSeconds": 377,
+        "title": "40"
+      },
+      {
+        "durationSeconds": 267,
+        "title": "矿"
+      },
+      {
+        "durationSeconds": 357,
+        "title": "我们"
+      },
+      {
+        "durationSeconds": 339,
+        "title": "另一种集合"
+      },
+      {
+        "durationSeconds": 343,
+        "title": "蜥蜴日记"
+      },
+      {
+        "durationSeconds": 450,
+        "title": "DPO"
+      },
+      {
+        "durationSeconds": 424,
+        "title": "我们+"
+      }
+    ],
+    "year": 2025
+  },
+  {
+    "artist": "Dexter Gordon Quartet",
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "2001543",
+      "url": "https://music.douban.com/subject/2001543/"
+    },
+    "durationSeconds": null,
+    "id": "album-08247a39ac095a9b12f42529b8f3f3a1",
+    "language": null,
+    "releaseDate": "1977",
+    "releaseType": "Album",
+    "rym": {
+      "id": "488949",
+      "url": "https://rateyourmusic.com/release/album/dexter-gordon-quartet/biting-the-apple/"
+    },
+    "title": "Biting the Apple",
+    "trackCount": 4,
+    "tracks": [
+      {
+        "durationSeconds": null,
+        "title": "Apple Jump"
+      },
+      {
+        "durationSeconds": null,
+        "title": "I'll Remember April"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Skylark"
+      },
+      {
+        "durationSeconds": null,
+        "title": "A la Modal"
+      }
+    ],
+    "year": 1977
+  },
+  {
+    "artist": "John Coltrane",
+    "avgTrackSeconds": 376,
+    "douban": {
+      "id": "1506890",
+      "url": "https://music.douban.com/subject/1506890/"
+    },
+    "durationSeconds": 2255,
+    "id": "album-093ec4365e01f3e8c67b4a83e5ae926b",
+    "language": null,
+    "releaseDate": "June 1964",
+    "releaseType": "Album",
+    "rym": {
+      "id": "1021691",
+      "url": "https://rateyourmusic.com/release/album/john-coltrane/coltranes-sound/"
+    },
+    "title": "Coltrane's Sound",
+    "trackCount": 6,
+    "tracks": [
+      {
+        "durationSeconds": 402,
+        "title": "The Night Has a Thousand Eyes"
+      },
+      {
+        "durationSeconds": 252,
+        "title": "Central Park West"
+      },
+      {
+        "durationSeconds": 405,
+        "title": "Liberia"
+      },
+      {
+        "durationSeconds": 335,
+        "title": "Body and Soul"
+      },
+      {
+        "durationSeconds": 513,
+        "title": "Equinox"
+      },
+      {
+        "durationSeconds": 348,
+        "title": "Satellite"
+      }
+    ],
+    "year": 1964
+  },
+  {
+    "artist": "万能青年旅店 [Omnipotent Youth Society]",
+    "avgTrackSeconds": 326,
+    "douban": {
+      "id": "5344708",
+      "url": "https://music.douban.com/subject/5344708/"
+    },
+    "durationSeconds": 2936,
+    "id": "album-23193962bac93e8bb2011805c39f63a2",
+    "language": "Chinese",
+    "releaseDate": "12 November 2010",
+    "releaseType": "Album",
+    "rym": {
+      "id": "3204899",
+      "url": "https://rateyourmusic.com/release/album/%E4%B8%87%E8%83%BD%E9%9D%92%E5%B9%B4%E6%97%85%E5%BA%97/%E4%B8%87%E8%83%BD%E9%9D%92%E5%B9%B4%E6%97%85%E5%BA%97/"
+    },
+    "title": "万能青年旅店 Omnipotent Youth Society",
+    "trackCount": 9,
+    "tracks": [
+      {
+        "durationSeconds": 116,
+        "title": "狗尿馆"
+      },
+      {
+        "durationSeconds": 334,
+        "title": "不万能的喜剧"
+      },
+      {
+        "durationSeconds": 335,
+        "title": "揪心的玩笑与漫长的白日梦"
+      },
+      {
+        "durationSeconds": 423,
+        "title": "大石碎胸口"
+      },
+      {
+        "durationSeconds": 70,
+        "title": "洋鸟消夏录"
+      },
+      {
+        "durationSeconds": 481,
+        "title": "秦皇岛"
+      },
+      {
+        "durationSeconds": 284,
+        "title": "十万嬉皮"
+      },
+      {
+        "durationSeconds": 549,
+        "title": "在这颗行星所有的酒馆"
+      },
+      {
+        "durationSeconds": 344,
+        "title": "杀死那个石家庄人"
+      }
+    ],
+    "year": 2010
+  },
+  {
+    "artist": "Radiohead",
+    "avgTrackSeconds": 210,
+    "douban": {
+      "id": "1397399",
+      "url": "https://music.douban.com/subject/1397399/"
+    },
+    "durationSeconds": 2524,
+    "id": "album-2469ecf3aa87d349a5cf2c7c59043a73",
+    "language": "English",
+    "releaseDate": "20 April 1993",
+    "releaseType": "Album",
+    "rym": {
+      "id": "47",
+      "url": "https://rateyourmusic.com/release/album/radiohead/pablo-honey/"
+    },
+    "title": "Pablo Honey",
+    "trackCount": 12,
+    "tracks": [
+      {
+        "durationSeconds": 208,
+        "title": "You"
+      },
+      {
+        "durationSeconds": 235,
+        "title": "Creep"
+      },
+      {
+        "durationSeconds": 132,
+        "title": "How Do You?"
+      },
+      {
+        "durationSeconds": 325,
+        "title": "Stop Whispering"
+      },
+      {
+        "durationSeconds": 161,
+        "title": "Thinking About You"
+      },
+      {
+        "durationSeconds": 217,
+        "title": "Anyone Can Play Guitar"
+      },
+      {
+        "durationSeconds": 189,
+        "title": "Ripcord"
+      },
+      {
+        "durationSeconds": 192,
+        "title": "Vegetable"
+      },
+      {
+        "durationSeconds": 145,
+        "title": "Prove Yourself"
+      },
+      {
+        "durationSeconds": 253,
+        "title": "I Can't"
+      },
+      {
+        "durationSeconds": 187,
+        "title": "Lurgee"
+      },
+      {
+        "durationSeconds": 280,
+        "title": "Blow Out"
+      }
+    ],
+    "year": 1993
+  },
+  {
+    "artist": "Alvvays",
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "25892427",
+      "url": "https://music.douban.com/subject/25892427/"
+    },
+    "durationSeconds": null,
+    "id": "album-2f58a1de52455f25f4ed7e3d9a33749c",
+    "language": "English",
+    "releaseDate": "22 July 2014",
+    "releaseType": "Album",
+    "rym": {
+      "id": "5381520",
+      "url": "https://rateyourmusic.com/release/album/alvvays/alvvays/"
+    },
+    "title": "Alvvays",
+    "trackCount": 9,
+    "tracks": [
+      {
+        "durationSeconds": null,
+        "title": "Adult Diversion"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Archie, Marry Me"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Ones Who Love You"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Next of Kin"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Party Police"
+      },
+      {
+        "durationSeconds": null,
+        "title": "The Agency Group"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Dives"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Atop a Cake"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Red Planet"
+      }
+    ],
+    "year": 2014
+  },
+  {
     "artist": "Ravi Shankar",
     "avgTrackSeconds": null,
-    "douban": null,
+    "douban": {
+      "id": "38586202",
+      "url": "https://music.douban.com/subject/38586202/"
+    },
     "durationSeconds": null,
     "id": "album-2f9c3164661e78843f4bd4f31a36a74b",
     "language": null,
@@ -29,6 +406,60 @@
       }
     ],
     "year": 1956
+  },
+  {
+    "artist": "&",
+    "avgTrackSeconds": 378,
+    "douban": {
+      "id": "37531607",
+      "url": "https://music.douban.com/subject/37531607/"
+    },
+    "durationSeconds": 3024,
+    "id": "album-30a9da1d6e7edba0b63181ffadac96de",
+    "language": null,
+    "releaseDate": "19 September 2025",
+    "releaseType": "Album",
+    "rym": {
+      "id": "16651599",
+      "url": "https://rateyourmusic.com/release/album/st-louis-symphony-orchestra-stephane-deneve/concerto-for-orchestra-silent-night-elegy-virelai/"
+    },
+    "title": "Concerto for Orchestra; Silent Night Elegy; Virelai",
+    "trackCount": 8,
+    "tracks": [
+      {
+        "durationSeconds": 89,
+        "title": "Hymn for the Hurting"
+      },
+      {
+        "durationSeconds": 159,
+        "title": "Caccia No. 1"
+      },
+      {
+        "durationSeconds": 97,
+        "title": "Music Box With Arietta"
+      },
+      {
+        "durationSeconds": 121,
+        "title": "Toccata"
+      },
+      {
+        "durationSeconds": 595,
+        "title": "Sicilienne"
+      },
+      {
+        "durationSeconds": 318,
+        "title": "Ecco la Marcia? (Caccia No. 2)"
+      },
+      {
+        "durationSeconds": 1417,
+        "title": "Silent Night Elegy"
+      },
+      {
+        "durationSeconds": 228,
+        "title": "Virelai (After Guillaume de Machaut)"
+      }
+    ],
+    "year": 2025
   },
   {
     "artist": "Harmonium",
@@ -73,9 +504,120 @@
     "year": 1991
   },
   {
+    "artist": "Philharmonia Orchestra & Gustavo Dudamel",
+    "avgTrackSeconds": 336,
+    "douban": {
+      "id": "38558403",
+      "url": "https://music.douban.com/subject/38558403/"
+    },
+    "durationSeconds": 4033,
+    "id": "album-3d6a538af4969152c2f0c5238c457858",
+    "language": null,
+    "releaseDate": "21 August 2026",
+    "releaseType": "Album",
+    "rym": {
+      "id": "17168817",
+      "url": "https://rateyourmusic.com/release/album/philharmonia-orchestra-gustavo-dudamel/life-is-a-dream/"
+    },
+    "title": "Life Is a Dream",
+    "trackCount": 12,
+    "tracks": [
+      {
+        "durationSeconds": 253,
+        "title": "Fanfare and March"
+      },
+      {
+        "durationSeconds": 431,
+        "title": "Farewell My Love"
+      },
+      {
+        "durationSeconds": 355,
+        "title": "And the Waltz Goes On"
+      },
+      {
+        "durationSeconds": 337,
+        "title": "My Fatherland"
+      },
+      {
+        "durationSeconds": 394,
+        "title": "Margam"
+      },
+      {
+        "durationSeconds": 275,
+        "title": "i. Circus"
+      },
+      {
+        "durationSeconds": 284,
+        "title": "ii. Bracken Road"
+      },
+      {
+        "durationSeconds": 147,
+        "title": "iii. The Plaza"
+      },
+      {
+        "durationSeconds": 403,
+        "title": "Stella Aria"
+      },
+      {
+        "durationSeconds": 331,
+        "title": "Tara"
+      },
+      {
+        "durationSeconds": 395,
+        "title": "i. Samsara"
+      },
+      {
+        "durationSeconds": 428,
+        "title": "ii. The Eagle"
+      }
+    ],
+    "year": 2026
+  },
+  {
+    "artist": "Chet Baker & Jim Hall & Hubert Laws",
+    "avgTrackSeconds": 573,
+    "douban": {
+      "id": "3627310",
+      "url": "https://music.douban.com/subject/3627310/"
+    },
+    "durationSeconds": 2291,
+    "id": "album-431ac36fd2d393c4c8b32d7c8871462b",
+    "language": null,
+    "releaseDate": "1982",
+    "releaseType": "Album, Collaboration",
+    "rym": {
+      "id": "605478",
+      "url": "https://rateyourmusic.com/release/album/chet-baker-jim-hall-hubert-laws/studio-trieste/"
+    },
+    "title": "Studio Trieste",
+    "trackCount": 4,
+    "tracks": [
+      {
+        "durationSeconds": 584,
+        "title": "Malagueña"
+      },
+      {
+        "durationSeconds": 602,
+        "title": "Django"
+      },
+      {
+        "durationSeconds": 522,
+        "title": "Swan Lake"
+      },
+      {
+        "durationSeconds": 583,
+        "title": "All Blues"
+      }
+    ],
+    "year": 1982
+  },
+  {
     "artist": "Pharoah Sanders",
     "avgTrackSeconds": 771,
-    "douban": null,
+    "douban": {
+      "id": "1858448",
+      "url": "https://music.douban.com/subject/1858448/"
+    },
     "durationSeconds": 2313,
     "id": "album-444556782544268e60effcb9f9b6a0d8",
     "language": "English",
@@ -104,9 +646,100 @@
     "year": 1969
   },
   {
+    "artist": "Keith Jarrett",
+    "avgTrackSeconds": 1013,
+    "douban": {
+      "id": "1394580",
+      "url": "https://music.douban.com/subject/1394580/"
+    },
+    "durationSeconds": 4053,
+    "id": "album-45507f31aac1a18c940af03f66ead47a",
+    "language": null,
+    "releaseDate": "30 November 1975",
+    "releaseType": "Album",
+    "rym": {
+      "id": "13916",
+      "url": "https://rateyourmusic.com/release/album/keith-jarrett/the-koln-concert/"
+    },
+    "title": "The Köln Concert",
+    "trackCount": 4,
+    "tracks": [
+      {
+        "durationSeconds": 1575,
+        "title": "Part I"
+      },
+      {
+        "durationSeconds": 900,
+        "title": "Part II a"
+      },
+      {
+        "durationSeconds": 1159,
+        "title": "Part II b"
+      },
+      {
+        "durationSeconds": 419,
+        "title": "Part II c"
+      }
+    ],
+    "year": 1975
+  },
+  {
+    "artist": "The Dave Brubeck Quartet",
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "1421685",
+      "url": "https://music.douban.com/subject/1421685/"
+    },
+    "durationSeconds": null,
+    "id": "album-4687ce6ade44137f767cc21762a85037",
+    "language": null,
+    "releaseDate": "14 December 1959",
+    "releaseType": "Album",
+    "rym": {
+      "id": "2135",
+      "url": "https://rateyourmusic.com/release/album/the-dave-brubeck-quartet/time-out/"
+    },
+    "title": "Time Out",
+    "trackCount": 7,
+    "tracks": [
+      {
+        "durationSeconds": null,
+        "title": "Blue Rondo a la Turk"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Strange Meadow Lark"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Take Five"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Three to Get Ready"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Kathy's Waltz"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Everybody's Jumpin'"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Pick Up Sticks"
+      }
+    ],
+    "year": 1959
+  },
+  {
     "artist": "Bill Evans & Jim Hall",
     "avgTrackSeconds": null,
-    "douban": null,
+    "douban": {
+      "id": "2303659",
+      "url": "https://music.douban.com/subject/2303659/"
+    },
     "durationSeconds": null,
     "id": "album-470b864a2eb39a255dae194d031c6d22",
     "language": null,
@@ -147,9 +780,174 @@
     "year": 1962
   },
   {
+    "artist": "Return to Forever",
+    "avgTrackSeconds": 455,
+    "douban": {
+      "id": "1826991",
+      "url": "https://music.douban.com/subject/1826991/"
+    },
+    "durationSeconds": 2728,
+    "id": "album-4a0466b29a652af2a68cc2ee3aab201f",
+    "language": null,
+    "releaseDate": "March 1976",
+    "releaseType": "Album",
+    "rym": {
+      "id": "22589",
+      "url": "https://rateyourmusic.com/release/album/return-to-forever/romantic-warrior/"
+    },
+    "title": "Romantic Warrior",
+    "trackCount": 6,
+    "tracks": [
+      {
+        "durationSeconds": 315,
+        "title": "Medieval Overture"
+      },
+      {
+        "durationSeconds": 453,
+        "title": "Sorceress"
+      },
+      {
+        "durationSeconds": 648,
+        "title": "The Romantic Warrior"
+      },
+      {
+        "durationSeconds": 301,
+        "title": "Majestic Dance"
+      },
+      {
+        "durationSeconds": 326,
+        "title": "The Magician"
+      },
+      {
+        "durationSeconds": 685,
+        "title": "Duel of the Jester and the Tyrant (Part I & Part II)"
+      }
+    ],
+    "year": 1976
+  },
+  {
+    "artist": "Alvvays",
+    "avgTrackSeconds": 196,
+    "douban": {
+      "id": "27064057",
+      "url": "https://music.douban.com/subject/27064057/"
+    },
+    "durationSeconds": 1956,
+    "id": "album-4b1a1d3f7011ae4845818586f0f634ac",
+    "language": "English",
+    "releaseDate": "8 September 2017",
+    "releaseType": "Album",
+    "rym": {
+      "id": "8331982",
+      "url": "https://rateyourmusic.com/release/album/alvvays/antisocialites/"
+    },
+    "title": "Antisocialites",
+    "trackCount": 10,
+    "tracks": [
+      {
+        "durationSeconds": 197,
+        "title": "In Undertow"
+      },
+      {
+        "durationSeconds": 196,
+        "title": "Dreams Tonite"
+      },
+      {
+        "durationSeconds": 290,
+        "title": "Plimsoll Punks"
+      },
+      {
+        "durationSeconds": 124,
+        "title": "Your Type"
+      },
+      {
+        "durationSeconds": 256,
+        "title": "Not My Baby"
+      },
+      {
+        "durationSeconds": 169,
+        "title": "Hey"
+      },
+      {
+        "durationSeconds": 198,
+        "title": "Lollipop (Ode to Jim)"
+      },
+      {
+        "durationSeconds": 184,
+        "title": "Already Gone"
+      },
+      {
+        "durationSeconds": 179,
+        "title": "Saved by a Waif"
+      },
+      {
+        "durationSeconds": 163,
+        "title": "Forget About Life"
+      }
+    ],
+    "year": 2017
+  },
+  {
+    "artist": "The Dave Brubeck Quartet",
+    "avgTrackSeconds": 260,
+    "douban": {
+      "id": "35670765",
+      "url": "https://music.douban.com/subject/35670765/"
+    },
+    "durationSeconds": 2077,
+    "id": "album-4f252177c39264dac496b65384af02b3",
+    "language": null,
+    "releaseDate": "10 August 1964",
+    "releaseType": "Album",
+    "rym": {
+      "id": "167033",
+      "url": "https://rateyourmusic.com/release/album/the-dave-brubeck-quartet/jazz-impressions-of-japan/"
+    },
+    "title": "Jazz Impressions of Japan",
+    "trackCount": 8,
+    "tracks": [
+      {
+        "durationSeconds": 348,
+        "title": "Tokyo Traffic"
+      },
+      {
+        "durationSeconds": 280,
+        "title": "Rising Sun"
+      },
+      {
+        "durationSeconds": 127,
+        "title": "Toki's Theme"
+      },
+      {
+        "durationSeconds": 304,
+        "title": "Fujiyama"
+      },
+      {
+        "durationSeconds": 167,
+        "title": "Zen Is When"
+      },
+      {
+        "durationSeconds": 360,
+        "title": "The City Is Crying"
+      },
+      {
+        "durationSeconds": 311,
+        "title": "Osaka Blues"
+      },
+      {
+        "durationSeconds": 180,
+        "title": "Koto Song"
+      }
+    ],
+    "year": 1964
+  },
+  {
     "artist": "Grover Washington, Jr.",
     "avgTrackSeconds": 390,
-    "douban": null,
+    "douban": {
+      "id": "1460529",
+      "url": "https://music.douban.com/subject/1460529/"
+    },
     "durationSeconds": 2341,
     "id": "album-50d5e0864d759dfef34b5a59f388f192",
     "language": "English",
@@ -188,6 +986,156 @@
       }
     ],
     "year": 1980
+  },
+  {
+    "artist": "The Dave Brubeck Quartet",
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "3309188",
+      "url": "https://music.douban.com/subject/3309188/"
+    },
+    "durationSeconds": null,
+    "id": "album-5270f9c6cca121531056d6d31c6e4604",
+    "language": null,
+    "releaseDate": "19 September 1955",
+    "releaseType": "Album",
+    "rym": {
+      "id": "75250",
+      "url": "https://rateyourmusic.com/release/album/the-dave-brubeck-quartet/jazz-red-hot-and-cool/"
+    },
+    "title": "Jazz: Red Hot and Cool",
+    "trackCount": 7,
+    "tracks": [
+      {
+        "durationSeconds": null,
+        "title": "Lover"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Little Girl Blue"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Fare Thee Well, Annabelle"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Sometimes I'm Happy"
+      },
+      {
+        "durationSeconds": null,
+        "title": "The Duke"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Indiana"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Love Walked In"
+      }
+    ],
+    "year": 1955
+  },
+  {
+    "artist": "Radiohead",
+    "avgTrackSeconds": 267,
+    "douban": {
+      "id": "1394653",
+      "url": "https://music.douban.com/subject/1394653/"
+    },
+    "durationSeconds": 3201,
+    "id": "album-54f3945acbd7704e924ec299a5e4d7ce",
+    "language": "English",
+    "releaseDate": "16 June 1997",
+    "releaseType": "Album",
+    "rym": {
+      "id": "45",
+      "url": "https://rateyourmusic.com/release/album/radiohead/ok-computer/"
+    },
+    "title": "OK Computer",
+    "trackCount": 12,
+    "tracks": [
+      {
+        "durationSeconds": 284,
+        "title": "Airbag"
+      },
+      {
+        "durationSeconds": 383,
+        "title": "Paranoid Android"
+      },
+      {
+        "durationSeconds": 267,
+        "title": "Subterranean Homesick Alien"
+      },
+      {
+        "durationSeconds": 264,
+        "title": "Exit Music (For a Film)"
+      },
+      {
+        "durationSeconds": 299,
+        "title": "Let Down"
+      },
+      {
+        "durationSeconds": 261,
+        "title": "Karma Police"
+      },
+      {
+        "durationSeconds": 117,
+        "title": "Fitter Happier"
+      },
+      {
+        "durationSeconds": 230,
+        "title": "Electioneering"
+      },
+      {
+        "durationSeconds": 285,
+        "title": "Climbing Up the Walls"
+      },
+      {
+        "durationSeconds": 228,
+        "title": "No Surprises"
+      },
+      {
+        "durationSeconds": 259,
+        "title": "Lucky"
+      },
+      {
+        "durationSeconds": 324,
+        "title": "The Tourist"
+      }
+    ],
+    "year": 1997
+  },
+  {
+    "artist": "Pharoah Sanders",
+    "avgTrackSeconds": 1224,
+    "douban": {
+      "id": "1896897",
+      "url": "https://music.douban.com/subject/1896897/"
+    },
+    "durationSeconds": 2448,
+    "id": "album-57bd9e68d8ba57fdf7062451f032b349",
+    "language": "English",
+    "releaseDate": "October 1974",
+    "releaseType": "Album",
+    "rym": {
+      "id": "130776",
+      "url": "https://rateyourmusic.com/release/album/pharoah-sanders/love-in-us-all/"
+    },
+    "title": "Love in Us All",
+    "trackCount": 2,
+    "tracks": [
+      {
+        "durationSeconds": 1203,
+        "title": "Love Is Everywhere"
+      },
+      {
+        "durationSeconds": 1245,
+        "title": "To John"
+      }
+    ],
+    "year": 1974
   },
   {
     "artist": "Toshiko Akiyoshi - Lew Tabackin Big Band",
@@ -232,9 +1180,54 @@
     "year": 1974
   },
   {
+    "artist": "Explosions in the Sky",
+    "avgTrackSeconds": 547,
+    "douban": {
+      "id": "1394778",
+      "url": "https://music.douban.com/subject/1394778/"
+    },
+    "durationSeconds": 2737,
+    "id": "album-5d22ecdc82911f34cf09eaf6d0773374",
+    "language": null,
+    "releaseDate": "4 November 2003",
+    "releaseType": "Album",
+    "rym": {
+      "id": "91391",
+      "url": "https://rateyourmusic.com/release/album/explosions-in-the-sky/the-earth-is-not-a-cold-dead-place-3/"
+    },
+    "title": "The Earth Is Not a Cold Dead Place",
+    "trackCount": 5,
+    "tracks": [
+      {
+        "durationSeconds": 573,
+        "title": "First Breath After Coma"
+      },
+      {
+        "durationSeconds": 614,
+        "title": "The Only Moment We Were Alone"
+      },
+      {
+        "durationSeconds": 523,
+        "title": "Six Days at the Bottom of the Ocean"
+      },
+      {
+        "durationSeconds": 530,
+        "title": "Memorial"
+      },
+      {
+        "durationSeconds": 497,
+        "title": "Your Hand in Mine"
+      }
+    ],
+    "year": 2003
+  },
+  {
     "artist": "John Coltrane",
     "avgTrackSeconds": 651,
-    "douban": null,
+    "douban": {
+      "id": "1438265",
+      "url": "https://music.douban.com/subject/1438265/"
+    },
     "durationSeconds": 1954,
     "id": "album-62e3053f2cf5f3ab2200a663cec96619",
     "language": "English",
@@ -265,7 +1258,10 @@
   {
     "artist": "渡辺香津美 [Kazumi Watanabe]",
     "avgTrackSeconds": 299,
-    "douban": null,
+    "douban": {
+      "id": "3223847",
+      "url": "https://music.douban.com/subject/3223847/"
+    },
     "durationSeconds": 2690,
     "id": "album-63da95b597ccb19ae96596d872f8800f",
     "language": "Japanese",
@@ -316,6 +1312,428 @@
       }
     ],
     "year": 1979
+  },
+  {
+    "artist": "Alvvays",
+    "avgTrackSeconds": 167,
+    "douban": {
+      "id": "35970715",
+      "url": "https://music.douban.com/subject/35970715/"
+    },
+    "durationSeconds": 2337,
+    "id": "album-6622fc7220e878035e4ddd9677cb61ae",
+    "language": "English",
+    "releaseDate": "7 October 2022",
+    "releaseType": "Album",
+    "rym": {
+      "id": "14818479",
+      "url": "https://rateyourmusic.com/release/album/alvvays/blue-rev/"
+    },
+    "title": "Blue Rev",
+    "trackCount": 14,
+    "tracks": [
+      {
+        "durationSeconds": 124,
+        "title": "Pharmacist"
+      },
+      {
+        "durationSeconds": 175,
+        "title": "Easy on Your Own?"
+      },
+      {
+        "durationSeconds": 185,
+        "title": "After the Earthquake"
+      },
+      {
+        "durationSeconds": 206,
+        "title": "Tom Verlaine"
+      },
+      {
+        "durationSeconds": 130,
+        "title": "Pressed"
+      },
+      {
+        "durationSeconds": 179,
+        "title": "Many Mirrors"
+      },
+      {
+        "durationSeconds": 142,
+        "title": "Very Online Guy"
+      },
+      {
+        "durationSeconds": 190,
+        "title": "Velveteen"
+      },
+      {
+        "durationSeconds": 178,
+        "title": "Tile by Tile"
+      },
+      {
+        "durationSeconds": 205,
+        "title": "Pomeranian Spinster"
+      },
+      {
+        "durationSeconds": 165,
+        "title": "Belinda Says"
+      },
+      {
+        "durationSeconds": 180,
+        "title": "Bored in Bristol"
+      },
+      {
+        "durationSeconds": 198,
+        "title": "Lottery Noises"
+      },
+      {
+        "durationSeconds": 80,
+        "title": "Fourth Figure"
+      }
+    ],
+    "year": 2022
+  },
+  {
+    "artist": "&  &  &",
+    "avgTrackSeconds": 321,
+    "douban": {
+      "id": "6750619",
+      "url": "https://music.douban.com/subject/6750619/"
+    },
+    "durationSeconds": 2885,
+    "id": "album-66ebf5d49853570d8cba7ed8d3376d61",
+    "language": null,
+    "releaseDate": "21 December 1977",
+    "releaseType": "Album",
+    "rym": {
+      "id": "9293388",
+      "url": "https://rateyourmusic.com/release/album/%E5%A4%A7%E6%9D%91%E6%86%B2%E5%8F%B8-%E6%B8%A1%E8%BE%BA%E9%A6%99%E6%B4%A5%E7%BE%8E-%E6%A3%AE%E5%9C%92%E5%8B%9D%E6%95%8F-and-%E5%B1%B1%E5%B2%B8%E6%BD%A4%E5%8F%B2/guitar-work-shop/"
+    },
+    "title": "Guitar Work Shop",
+    "trackCount": 9,
+    "tracks": [
+      {
+        "durationSeconds": 283,
+        "title": "Day Dream"
+      },
+      {
+        "durationSeconds": 413,
+        "title": "Left Handed Woman"
+      },
+      {
+        "durationSeconds": 257,
+        "title": "Neptune"
+      },
+      {
+        "durationSeconds": 398,
+        "title": "Mornin' Bright"
+      },
+      {
+        "durationSeconds": 247,
+        "title": "Gentle Afternoon"
+      },
+      {
+        "durationSeconds": 374,
+        "title": "Groovin'"
+      },
+      {
+        "durationSeconds": 341,
+        "title": "When a Man Loves a Woman"
+      },
+      {
+        "durationSeconds": 212,
+        "title": "Out of Blue"
+      },
+      {
+        "durationSeconds": 360,
+        "title": "I'm in You"
+      }
+    ],
+    "year": 1977
+  },
+  {
+    "artist": "Tats Yamashita",
+    "avgTrackSeconds": 198,
+    "douban": {
+      "id": "4823824",
+      "url": "https://music.douban.com/subject/4823824/"
+    },
+    "durationSeconds": 2372,
+    "id": "album-738e6839b99fee32fe632423cf5f65ee",
+    "language": "English",
+    "releaseDate": "20 June 1984",
+    "releaseType": "Album",
+    "rym": {
+      "id": "5608936",
+      "url": "https://rateyourmusic.com/release/album/tats-yamashita/big-wave/"
+    },
+    "title": "Big Wave",
+    "trackCount": 12,
+    "tracks": [
+      {
+        "durationSeconds": 217,
+        "title": "The Theme From Big Wave"
+      },
+      {
+        "durationSeconds": 229,
+        "title": "Jody"
+      },
+      {
+        "durationSeconds": 221,
+        "title": "Only With You"
+      },
+      {
+        "durationSeconds": 285,
+        "title": "Magic Ways"
+      },
+      {
+        "durationSeconds": 192,
+        "title": "Your Eyes"
+      },
+      {
+        "durationSeconds": 122,
+        "title": "I Love You... Part 2"
+      },
+      {
+        "durationSeconds": 162,
+        "title": "Girls on the Beach"
+      },
+      {
+        "durationSeconds": 184,
+        "title": "Please Let Me Wonder"
+      },
+      {
+        "durationSeconds": 207,
+        "title": "Darlin'"
+      },
+      {
+        "durationSeconds": 191,
+        "title": "Guess I'm Dumb"
+      },
+      {
+        "durationSeconds": 240,
+        "title": "This Could Be the Night"
+      },
+      {
+        "durationSeconds": 122,
+        "title": "I Love You... Part 1"
+      }
+    ],
+    "year": 1984
+  },
+  {
+    "artist": "Paul Desmond",
+    "avgTrackSeconds": 300,
+    "douban": {
+      "id": "1753915",
+      "url": "https://music.douban.com/subject/1753915/"
+    },
+    "durationSeconds": 2396,
+    "id": "album-7540f7a1c67e22255f227129e1937608",
+    "language": null,
+    "releaseDate": "April 1965",
+    "releaseType": "Album",
+    "rym": {
+      "id": "99408",
+      "url": "https://rateyourmusic.com/release/album/paul-desmond/bossa-antigua/"
+    },
+    "title": "Bossa Antigua",
+    "trackCount": 8,
+    "tracks": [
+      {
+        "durationSeconds": 270,
+        "title": "Bossa Antigua"
+      },
+      {
+        "durationSeconds": 281,
+        "title": "The Night Has a Thousand Eyes"
+      },
+      {
+        "durationSeconds": 263,
+        "title": "O Gato"
+      },
+      {
+        "durationSeconds": 329,
+        "title": "Samba Cantina"
+      },
+      {
+        "durationSeconds": 266,
+        "title": "Curacao Doloroso"
+      },
+      {
+        "durationSeconds": 368,
+        "title": "A Ship Without a Sail"
+      },
+      {
+        "durationSeconds": 266,
+        "title": "Alianca"
+      },
+      {
+        "durationSeconds": 353,
+        "title": "The Girl From East 9th St."
+      }
+    ],
+    "year": 1965
+  },
+  {
+    "artist": "We Lost the Sea",
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "26423083",
+      "url": "https://music.douban.com/subject/26423083/"
+    },
+    "durationSeconds": null,
+    "id": "album-78aeaa05f03be6a5773854872c99d18c",
+    "language": null,
+    "releaseDate": "23 July 2015",
+    "releaseType": "Album",
+    "rym": {
+      "id": "6535260",
+      "url": "https://rateyourmusic.com/release/album/we-lost-the-sea/departure-songs/"
+    },
+    "title": "Departure Songs",
+    "trackCount": 5,
+    "tracks": [
+      {
+        "durationSeconds": null,
+        "title": "A Gallant Gentleman"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Bogatyri"
+      },
+      {
+        "durationSeconds": null,
+        "title": "The Last Dive of David Shaw"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Challenger Part 1 - Flight"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Challenger Part 2 - A Swan Song"
+      }
+    ],
+    "year": 2015
+  },
+  {
+    "artist": "Chet Baker",
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "1403554",
+      "url": "https://music.douban.com/subject/1403554/"
+    },
+    "durationSeconds": null,
+    "id": "album-7bf33ec3ae7056991c6f985214f9d7ce",
+    "language": null,
+    "releaseDate": "1959",
+    "releaseType": "Album",
+    "rym": {
+      "id": "197500",
+      "url": "https://rateyourmusic.com/release/album/chet-baker/plays-the-best-of-lerner-and-loewe/"
+    },
+    "title": "Plays the Best of Lerner & Loewe",
+    "trackCount": 8,
+    "tracks": [
+      {
+        "durationSeconds": null,
+        "title": "I've Grown Accustomed to Your Face"
+      },
+      {
+        "durationSeconds": null,
+        "title": "I Could Have Danced All Night"
+      },
+      {
+        "durationSeconds": null,
+        "title": "The Heather on the Hill"
+      },
+      {
+        "durationSeconds": null,
+        "title": "On the Street Where You Live"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Almost Like Being in Love"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Thank Heaven for Little Girls"
+      },
+      {
+        "durationSeconds": null,
+        "title": "I Talk to the Trees"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Show Me"
+      }
+    ],
+    "year": 1959
+  },
+  {
+    "artist": "Michel Petrucciani",
+    "avgTrackSeconds": 215,
+    "douban": {
+      "id": "1780615",
+      "url": "https://music.douban.com/subject/1780615/"
+    },
+    "durationSeconds": 2368,
+    "id": "album-7e30f9b275239a948304391894fa90fe",
+    "language": null,
+    "releaseDate": "6 June 1991",
+    "releaseType": "Album",
+    "rym": {
+      "id": "66761",
+      "url": "https://rateyourmusic.com/release/album/michel-petrucciani/playground-2/"
+    },
+    "title": "Playground",
+    "trackCount": 11,
+    "tracks": [
+      {
+        "durationSeconds": 282,
+        "title": "September Second"
+      },
+      {
+        "durationSeconds": 326,
+        "title": "Home"
+      },
+      {
+        "durationSeconds": 282,
+        "title": "P'Tit Louis"
+      },
+      {
+        "durationSeconds": 267,
+        "title": "Miles Davis' Licks"
+      },
+      {
+        "durationSeconds": 205,
+        "title": "Rachid"
+      },
+      {
+        "durationSeconds": 153,
+        "title": "Brazilian Suite #3"
+      },
+      {
+        "durationSeconds": 183,
+        "title": "Play School"
+      },
+      {
+        "durationSeconds": 177,
+        "title": "Contradictions"
+      },
+      {
+        "durationSeconds": 284,
+        "title": "Laws of Physics"
+      },
+      {
+        "durationSeconds": 112,
+        "title": "Piango, Pay the Man"
+      },
+      {
+        "durationSeconds": 97,
+        "title": "Like That"
+      }
+    ],
+    "year": 1991
   },
   {
     "artist": "Harmonium",
@@ -418,9 +1836,205 @@
     "year": 1962
   },
   {
+    "artist": "The Modern Jazz Quartet",
+    "avgTrackSeconds": 404,
+    "douban": {
+      "id": "1428086",
+      "url": "https://music.douban.com/subject/1428086/"
+    },
+    "durationSeconds": 8885,
+    "id": "album-8a843601336b96f31c8d9b1f1b156a47",
+    "language": null,
+    "releaseDate": "1989",
+    "releaseType": "Album",
+    "rym": {
+      "id": "731418",
+      "url": "https://rateyourmusic.com/release/album/the-modern-jazz-quartet/the-complete-last-concert/"
+    },
+    "title": "The Complete Last Concert",
+    "trackCount": 22,
+    "tracks": [
+      {
+        "durationSeconds": 385,
+        "title": "Softly, As in a Morning Sunrise"
+      },
+      {
+        "durationSeconds": 328,
+        "title": "The Cylinder"
+      },
+      {
+        "durationSeconds": 469,
+        "title": "Summertime"
+      },
+      {
+        "durationSeconds": 327,
+        "title": "Really True Blues"
+      },
+      {
+        "durationSeconds": 432,
+        "title": "What's New?"
+      },
+      {
+        "durationSeconds": 466,
+        "title": "Blues in A Minor"
+      },
+      {
+        "durationSeconds": 293,
+        "title": "Confirmation"
+      },
+      {
+        "durationSeconds": 454,
+        "title": "'Round Midnight"
+      },
+      {
+        "durationSeconds": 321,
+        "title": "A Night in Tunisia"
+      },
+      {
+        "durationSeconds": 300,
+        "title": "Tears From the Children"
+      },
+      {
+        "durationSeconds": 328,
+        "title": "Blues in H (B)"
+      },
+      {
+        "durationSeconds": 342,
+        "title": "England's Carol"
+      },
+      {
+        "durationSeconds": 326,
+        "title": "The Golden Striker"
+      },
+      {
+        "durationSeconds": 443,
+        "title": "One Never Knows"
+      },
+      {
+        "durationSeconds": 338,
+        "title": "Trav'lin'"
+      },
+      {
+        "durationSeconds": 392,
+        "title": "Skating in Central Park"
+      },
+      {
+        "durationSeconds": 270,
+        "title": "The Legendary Profile"
+      },
+      {
+        "durationSeconds": 650,
+        "title": "Concierto de Aranjuez"
+      },
+      {
+        "durationSeconds": 245,
+        "title": "The Jasmine Tree"
+      },
+      {
+        "durationSeconds": 1007,
+        "title": "In Memoriam"
+      },
+      {
+        "durationSeconds": 369,
+        "title": "Django"
+      },
+      {
+        "durationSeconds": 400,
+        "title": "Bags' Groove"
+      }
+    ],
+    "year": 1989
+  },
+  {
+    "artist": "Paul Desmond",
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "3601433",
+      "url": "https://music.douban.com/subject/3601433/"
+    },
+    "durationSeconds": null,
+    "id": "album-8e42169e0f69bb9847e94d3b87ea903f",
+    "language": null,
+    "releaseDate": "7 April 1997",
+    "releaseType": "Compilation",
+    "rym": {
+      "id": "627837",
+      "url": "https://rateyourmusic.com/release/comp/paul-desmond/feeling-blue/"
+    },
+    "title": "Feeling Blue",
+    "trackCount": null,
+    "tracks": [],
+    "year": 1997
+  },
+  {
+    "artist": "The Smiths",
+    "avgTrackSeconds": 221,
+    "douban": {
+      "id": "1394616",
+      "url": "https://music.douban.com/subject/1394616/"
+    },
+    "durationSeconds": 2207,
+    "id": "album-8f9837d63826f8013adf4896b07c20bd",
+    "language": "English",
+    "releaseDate": "16 June 1986",
+    "releaseType": "Album",
+    "rym": {
+      "id": "164",
+      "url": "https://rateyourmusic.com/release/album/the-smiths/the-queen-is-dead/"
+    },
+    "title": "The Queen Is Dead",
+    "trackCount": 10,
+    "tracks": [
+      {
+        "durationSeconds": 383,
+        "title": "The Queen Is Dead"
+      },
+      {
+        "durationSeconds": 137,
+        "title": "Frankly, Mr. Shankly"
+      },
+      {
+        "durationSeconds": 348,
+        "title": "I Know It's Over"
+      },
+      {
+        "durationSeconds": 216,
+        "title": "Never Had No One Ever"
+      },
+      {
+        "durationSeconds": 159,
+        "title": "Cemetry Gates"
+      },
+      {
+        "durationSeconds": 192,
+        "title": "Bigmouth Strikes Again"
+      },
+      {
+        "durationSeconds": 195,
+        "title": "The Boy With the Thorn in His Side"
+      },
+      {
+        "durationSeconds": 141,
+        "title": "Vicar in a Tutu"
+      },
+      {
+        "durationSeconds": 242,
+        "title": "There Is a Light That Never Goes Out"
+      },
+      {
+        "durationSeconds": 194,
+        "title": "Some Girls Are Bigger Than Others"
+      }
+    ],
+    "year": 1986
+  },
+  {
     "artist": "痛仰乐队 [Miserable Faith]",
     "avgTrackSeconds": null,
-    "douban": null,
+    "douban": {
+      "id": "3236064",
+      "url": "https://music.douban.com/subject/3236064/"
+    },
     "durationSeconds": null,
     "id": "album-9020548fc837f177f5f9569f4370bd1b",
     "language": "Chinese",
@@ -479,7 +2093,10 @@
   {
     "artist": "Paul Desmond",
     "avgTrackSeconds": 240,
-    "douban": null,
+    "douban": {
+      "id": "1763376",
+      "url": "https://music.douban.com/subject/1763376/"
+    },
     "durationSeconds": 2396,
     "id": "album-9056a5b1f5efbc1cbc5dd548d72d3be1",
     "language": null,
@@ -538,7 +2155,10 @@
   {
     "artist": "Bill Evans",
     "avgTrackSeconds": 254,
-    "douban": null,
+    "douban": {
+      "id": "1428516",
+      "url": "https://music.douban.com/subject/1428516/"
+    },
     "durationSeconds": 2283,
     "id": "album-96108579a1094b89c02edfcdcd0a4b3b",
     "language": null,
@@ -591,9 +2211,274 @@
     "year": 1971
   },
   {
+    "artist": "Herbie Hancock",
+    "avgTrackSeconds": 624,
+    "douban": {
+      "id": "1759004",
+      "url": "https://music.douban.com/subject/1759004/"
+    },
+    "durationSeconds": 2498,
+    "id": "album-963f0d1032b269af69d1126dc457dceb",
+    "language": null,
+    "releaseDate": "26 October 1973",
+    "releaseType": "Album",
+    "rym": {
+      "id": "4597",
+      "url": "https://rateyourmusic.com/release/album/herbie-hancock/head-hunters/"
+    },
+    "title": "Head Hunters",
+    "trackCount": 4,
+    "tracks": [
+      {
+        "durationSeconds": 941,
+        "title": "Chameleon"
+      },
+      {
+        "durationSeconds": 389,
+        "title": "Watermelon Man"
+      },
+      {
+        "durationSeconds": 618,
+        "title": "Sly"
+      },
+      {
+        "durationSeconds": 550,
+        "title": "Vein Melter"
+      }
+    ],
+    "year": 1973
+  },
+  {
+    "artist": "Duke Ellington & John Coltrane",
+    "avgTrackSeconds": 295,
+    "douban": {
+      "id": "1753963",
+      "url": "https://music.douban.com/subject/1753963/"
+    },
+    "durationSeconds": 2063,
+    "id": "album-98ad00dd0c4825f90f373bc5de3b1b97",
+    "language": null,
+    "releaseDate": "January 1963",
+    "releaseType": "Album, Collaboration",
+    "rym": {
+      "id": "20847",
+      "url": "https://rateyourmusic.com/release/album/duke-ellington-john-coltrane/duke-ellington-and-john-coltrane/"
+    },
+    "title": "Duke Ellington & John Coltrane",
+    "trackCount": 7,
+    "tracks": [
+      {
+        "durationSeconds": 252,
+        "title": "In a Sentimental Mood"
+      },
+      {
+        "durationSeconds": 280,
+        "title": "Take the Coltrane"
+      },
+      {
+        "durationSeconds": 265,
+        "title": "Big Nick"
+      },
+      {
+        "durationSeconds": 260,
+        "title": "Stevie"
+      },
+      {
+        "durationSeconds": 320,
+        "title": "My Little Brown Book"
+      },
+      {
+        "durationSeconds": 356,
+        "title": "Angelica"
+      },
+      {
+        "durationSeconds": 330,
+        "title": "The Feeling of Jazz"
+      }
+    ],
+    "year": 1963
+  },
+  {
+    "artist": "Harmonium",
+    "avgTrackSeconds": 512,
+    "douban": {
+      "id": "3224990",
+      "url": "https://music.douban.com/subject/3224990/"
+    },
+    "durationSeconds": 5118,
+    "id": "album-9fa8b24381ec5ff64e41e0b7ca050de1",
+    "language": "French",
+    "releaseDate": "15 November 1976",
+    "releaseType": "Album",
+    "rym": {
+      "id": "1823228",
+      "url": "https://rateyourmusic.com/release/album/harmonium/lheptade/"
+    },
+    "title": "L'heptade",
+    "trackCount": 10,
+    "tracks": [
+      {
+        "durationSeconds": 260,
+        "title": "Proloque"
+      },
+      {
+        "durationSeconds": 470,
+        "title": "Comme un fou"
+      },
+      {
+        "durationSeconds": 85,
+        "title": "Sommeil sans rêves"
+      },
+      {
+        "durationSeconds": 492,
+        "title": "Chanson noire"
+      },
+      {
+        "durationSeconds": 681,
+        "title": "Le premier ciel"
+      },
+      {
+        "durationSeconds": 774,
+        "title": "L'Exil"
+      },
+      {
+        "durationSeconds": 490,
+        "title": "Le corridor"
+      },
+      {
+        "durationSeconds": 851,
+        "title": "Lumières de vie"
+      },
+      {
+        "durationSeconds": 843,
+        "title": "Comme un sage"
+      },
+      {
+        "durationSeconds": 172,
+        "title": "Épilogue"
+      }
+    ],
+    "year": 1976
+  },
+  {
+    "artist": "Radiohead",
+    "avgTrackSeconds": null,
+    "douban": {
+      "id": "1397189",
+      "url": "https://music.douban.com/subject/1397189/"
+    },
+    "durationSeconds": null,
+    "id": "album-a462481ab248d5439e579de8972b2240",
+    "language": "English",
+    "releaseDate": "3 October 2000",
+    "releaseType": "Album",
+    "rym": {
+      "id": "46",
+      "url": "https://rateyourmusic.com/release/album/radiohead/kid-a/"
+    },
+    "title": "Kid A",
+    "trackCount": 10,
+    "tracks": [
+      {
+        "durationSeconds": 251,
+        "title": "Everything in Its Right Place"
+      },
+      {
+        "durationSeconds": 284,
+        "title": "Kid A"
+      },
+      {
+        "durationSeconds": 351,
+        "title": "The National Anthem"
+      },
+      {
+        "durationSeconds": 356,
+        "title": "How to Disappear Completely"
+      },
+      {
+        "durationSeconds": 222,
+        "title": "Treefingers"
+      },
+      {
+        "durationSeconds": 315,
+        "title": "Optimistic"
+      },
+      {
+        "durationSeconds": 211,
+        "title": "In Limbo"
+      },
+      {
+        "durationSeconds": 309,
+        "title": "Idioteque"
+      },
+      {
+        "durationSeconds": 275,
+        "title": "Morning Bell"
+      },
+      {
+        "durationSeconds": null,
+        "title": "Motion Picture Soundtrack"
+      }
+    ],
+    "year": 2000
+  },
+  {
+    "artist": "John Coltrane",
+    "avgTrackSeconds": 318,
+    "douban": {
+      "id": "1472077",
+      "url": "https://music.douban.com/subject/1472077/"
+    },
+    "durationSeconds": 2223,
+    "id": "album-aebf55d9ec1cf8965bc7313c25a1aa1f",
+    "language": null,
+    "releaseDate": "February 1960",
+    "releaseType": "Album",
+    "rym": {
+      "id": "10701",
+      "url": "https://rateyourmusic.com/release/album/john-coltrane/giant-steps/"
+    },
+    "title": "Giant Steps",
+    "trackCount": 7,
+    "tracks": [
+      {
+        "durationSeconds": 283,
+        "title": "Giant Steps"
+      },
+      {
+        "durationSeconds": 345,
+        "title": "Cousin Mary"
+      },
+      {
+        "durationSeconds": 141,
+        "title": "Countdown"
+      },
+      {
+        "durationSeconds": 356,
+        "title": "Spiral"
+      },
+      {
+        "durationSeconds": 420,
+        "title": "Syeeda's Song Flute"
+      },
+      {
+        "durationSeconds": 261,
+        "title": "Naima"
+      },
+      {
+        "durationSeconds": 417,
+        "title": "Mr. P. C."
+      }
+    ],
+    "year": 1960
+  },
+  {
     "artist": "John Coltrane",
     "avgTrackSeconds": 606,
-    "douban": null,
+    "douban": {
+      "id": "1395273",
+      "url": "https://music.douban.com/subject/1395273/"
+    },
     "durationSeconds": 2426,
     "id": "album-b58f2972928381a18ff4e1f82e7d313c",
     "language": null,
@@ -624,6 +2509,130 @@
       }
     ],
     "year": 1961
+  },
+  {
+    "artist": "Mogwai",
+    "avgTrackSeconds": 387,
+    "douban": {
+      "id": "1401820",
+      "url": "https://music.douban.com/subject/1401820/"
+    },
+    "durationSeconds": 3871,
+    "id": "album-c0095c1f0afed4237bf320fdc32b5bdc",
+    "language": null,
+    "releaseDate": "1997",
+    "releaseType": "Album",
+    "rym": {
+      "id": "967128",
+      "url": "https://rateyourmusic.com/release/album/mogwai/young-team-9/"
+    },
+    "title": "Young Team",
+    "trackCount": 10,
+    "tracks": [
+      {
+        "durationSeconds": 357,
+        "title": "Yes! I Am a Long Way From Home"
+      },
+      {
+        "durationSeconds": 701,
+        "title": "Like Herod"
+      },
+      {
+        "durationSeconds": 324,
+        "title": "Katrien"
+      },
+      {
+        "durationSeconds": 95,
+        "title": "Radar Maker"
+      },
+      {
+        "durationSeconds": 439,
+        "title": "Tracy"
+      },
+      {
+        "durationSeconds": 208,
+        "title": "Summer (Priority Version)"
+      },
+      {
+        "durationSeconds": 190,
+        "title": "With Portfolio"
+      },
+      {
+        "durationSeconds": 440,
+        "title": "R U Still in 2 It"
+      },
+      {
+        "durationSeconds": 138,
+        "title": "A Cheery Wave From Stranded Youngsters"
+      },
+      {
+        "durationSeconds": 979,
+        "title": "Mogwai Fear Satan"
+      }
+    ],
+    "year": 1997
+  },
+  {
+    "artist": "Ancient Infinity Orchestra",
+    "avgTrackSeconds": 374,
+    "douban": {
+      "id": "36589121",
+      "url": "https://music.douban.com/subject/36589121/"
+    },
+    "durationSeconds": 3740,
+    "id": "album-c5f71bf1dea25aa911680088635aa24c",
+    "language": null,
+    "releaseDate": "17 November 2023",
+    "releaseType": "Album",
+    "rym": {
+      "id": "15478803",
+      "url": "https://rateyourmusic.com/release/album/ancient-infinity-orchestra/river-of-light/"
+    },
+    "title": "River of Light",
+    "trackCount": 10,
+    "tracks": [
+      {
+        "durationSeconds": 194,
+        "title": "Greeting"
+      },
+      {
+        "durationSeconds": 389,
+        "title": "Rejoicing"
+      },
+      {
+        "durationSeconds": 507,
+        "title": "Niyama"
+      },
+      {
+        "durationSeconds": 227,
+        "title": "Michael & Zelah"
+      },
+      {
+        "durationSeconds": 513,
+        "title": "Equanimity"
+      },
+      {
+        "durationSeconds": 380,
+        "title": "Spring Break on Trappist-1"
+      },
+      {
+        "durationSeconds": 371,
+        "title": "Arc of the Sun"
+      },
+      {
+        "durationSeconds": 335,
+        "title": "Love Song"
+      },
+      {
+        "durationSeconds": 474,
+        "title": "River of Light"
+      },
+      {
+        "durationSeconds": 350,
+        "title": "Pharoah Sings"
+      }
+    ],
+    "year": 2023
   },
   {
     "artist": "George Harrison",
@@ -740,6 +2749,184 @@
     "year": 1970
   },
   {
+    "artist": "Sigur Rós",
+    "avgTrackSeconds": 433,
+    "douban": {
+      "id": "2081398",
+      "url": "https://music.douban.com/subject/2081398/"
+    },
+    "durationSeconds": 4329,
+    "id": "album-c89d8632f2bc625efd8cc26b81508f85",
+    "language": "Icelandic",
+    "releaseDate": "12 June 1999",
+    "releaseType": "Album",
+    "rym": {
+      "id": "2115",
+      "url": "https://rateyourmusic.com/release/album/sigur-ros/agaetis-byrjun/"
+    },
+    "title": "Ágætis byrjun",
+    "trackCount": 10,
+    "tracks": [
+      {
+        "durationSeconds": 98,
+        "title": "[untitled]"
+      },
+      {
+        "durationSeconds": 606,
+        "title": "Svefn-g-englar"
+      },
+      {
+        "durationSeconds": 408,
+        "title": "Starálfur"
+      },
+      {
+        "durationSeconds": 470,
+        "title": "Flugufrelsarinn"
+      },
+      {
+        "durationSeconds": 492,
+        "title": "Ný batterí"
+      },
+      {
+        "durationSeconds": 432,
+        "title": "Hjartað hamast (Bamm bamm bamm)"
+      },
+      {
+        "durationSeconds": 619,
+        "title": "Viðrar vel til loftárása"
+      },
+      {
+        "durationSeconds": 485,
+        "title": "Olsen Olsen"
+      },
+      {
+        "durationSeconds": 478,
+        "title": "Ágætis byrjun"
+      },
+      {
+        "durationSeconds": 241,
+        "title": "Avalon"
+      }
+    ],
+    "year": 1999
+  },
+  {
+    "artist": "超级市场 [Supermarket]",
+    "avgTrackSeconds": 298,
+    "douban": {
+      "id": "37525095",
+      "url": "https://music.douban.com/subject/37525095/"
+    },
+    "durationSeconds": 2980,
+    "id": "album-caf8f25d7a0e46fb2a56081b0a6d1c1d",
+    "language": "Chinese",
+    "releaseDate": "15 September 2025",
+    "releaseType": "Album",
+    "rym": {
+      "id": "16672422",
+      "url": "https://rateyourmusic.com/release/album/%E8%B6%85%E7%BA%A7%E5%B8%82%E5%9C%BA/5689/"
+    },
+    "title": "5689",
+    "trackCount": 10,
+    "tracks": [
+      {
+        "durationSeconds": 329,
+        "title": "新速度"
+      },
+      {
+        "durationSeconds": 335,
+        "title": "疼痛难忍"
+      },
+      {
+        "durationSeconds": 330,
+        "title": "六七八"
+      },
+      {
+        "durationSeconds": 416,
+        "title": "距离131"
+      },
+      {
+        "durationSeconds": 251,
+        "title": "简单生存"
+      },
+      {
+        "durationSeconds": 179,
+        "title": "12-"
+      },
+      {
+        "durationSeconds": 129,
+        "title": "12+"
+      },
+      {
+        "durationSeconds": 272,
+        "title": "迷幻科技"
+      },
+      {
+        "durationSeconds": 253,
+        "title": "拾荒者"
+      },
+      {
+        "durationSeconds": 486,
+        "title": "秩序冷杉"
+      }
+    ],
+    "year": 2025
+  },
+  {
+    "artist": "Stan Getz & João Gilberto featuring Antônio Carlos Jobim",
+    "avgTrackSeconds": 249,
+    "douban": {
+      "id": "1394846",
+      "url": "https://music.douban.com/subject/1394846/"
+    },
+    "durationSeconds": 1994,
+    "id": "album-ce6313075118cb8409b9aa28ba7ad91b",
+    "language": "Portuguese, English",
+    "releaseDate": "March 1964",
+    "releaseType": "Album",
+    "rym": {
+      "id": "8758",
+      "url": "https://rateyourmusic.com/release/album/stan-getz-and-joao-gilberto-featuring-antonio-carlos-jobim/getz-gilberto/"
+    },
+    "title": "Getz / Gilberto",
+    "trackCount": 8,
+    "tracks": [
+      {
+        "durationSeconds": 315,
+        "title": "The Girl From Ipanema"
+      },
+      {
+        "durationSeconds": 165,
+        "title": "Doralice"
+      },
+      {
+        "durationSeconds": 307,
+        "title": "Para machucar meu coração"
+      },
+      {
+        "durationSeconds": 245,
+        "title": "Desafinado"
+      },
+      {
+        "durationSeconds": 255,
+        "title": "Corcovado"
+      },
+      {
+        "durationSeconds": 210,
+        "title": "Só danço samba"
+      },
+      {
+        "durationSeconds": 325,
+        "title": "O grande amor"
+      },
+      {
+        "durationSeconds": 172,
+        "title": "Vivo sonhando"
+      }
+    ],
+    "year": 1964
+  },
+  {
     "artist": "Beulah",
     "avgTrackSeconds": 187,
     "douban": {
@@ -806,9 +2993,154 @@
     "year": 1999
   },
   {
+    "artist": "惘闻 [Wang Wen]",
+    "avgTrackSeconds": 409,
+    "douban": {
+      "id": "30263007",
+      "url": "https://music.douban.com/subject/30263007/"
+    },
+    "durationSeconds": 3274,
+    "id": "album-ce822ecc76ac9eea5fd248759d05c38d",
+    "language": "Chinese",
+    "releaseDate": "25 September 2018",
+    "releaseType": "Album",
+    "rym": {
+      "id": "9531524",
+      "url": "https://rateyourmusic.com/release/album/%E6%83%98%E9%97%BB/%E7%9C%8B%E4%B8%8D%E8%A7%81%E7%9A%84%E5%9F%8E%E5%B8%82/"
+    },
+    "title": "看不见的城市 Invisible City",
+    "trackCount": 8,
+    "tracks": [
+      {
+        "durationSeconds": 490,
+        "title": "Daybreak"
+      },
+      {
+        "durationSeconds": 631,
+        "title": "Stone Scissors"
+      },
+      {
+        "durationSeconds": 377,
+        "title": "Mail From the River"
+      },
+      {
+        "durationSeconds": 451,
+        "title": "Lost in Train Station"
+      },
+      {
+        "durationSeconds": 312,
+        "title": "Solo Dance"
+      },
+      {
+        "durationSeconds": 244,
+        "title": "Bamboo Crane"
+      },
+      {
+        "durationSeconds": 512,
+        "title": "Silenced Dalian"
+      },
+      {
+        "durationSeconds": 257,
+        "title": "Outro"
+      }
+    ],
+    "year": 2018
+  },
+  {
+    "artist": "John Coltrane",
+    "avgTrackSeconds": 2367,
+    "douban": {
+      "id": "1771349",
+      "url": "https://music.douban.com/subject/1771349/"
+    },
+    "durationSeconds": 4734,
+    "id": "album-d77295637bfdd699fd779301d45dd9f5",
+    "language": null,
+    "releaseDate": "6 June 2000",
+    "releaseType": "Compilation",
+    "rym": {
+      "id": "437666",
+      "url": "https://rateyourmusic.com/release/comp/john-coltrane/ascension/"
+    },
+    "title": "Ascension",
+    "trackCount": 2,
+    "tracks": [
+      {
+        "durationSeconds": 2423,
+        "title": "Ascension (Edition II)"
+      },
+      {
+        "durationSeconds": 2311,
+        "title": "Ascension (Edition I)"
+      }
+    ],
+    "year": 2000
+  },
+  {
+    "artist": "万能青年旅店 [Omnipotent Youth Society]",
+    "avgTrackSeconds": 594,
+    "douban": {
+      "id": "35292992",
+      "url": "https://music.douban.com/subject/35292992/"
+    },
+    "durationSeconds": 5344,
+    "id": "album-da4ec649e19b2ede667c2c3a0f914c48",
+    "language": "Chinese",
+    "releaseDate": "22 December 2020",
+    "releaseType": "Album",
+    "rym": {
+      "id": "12414489",
+      "url": "https://rateyourmusic.com/release/album/%E4%B8%87%E8%83%BD%E9%9D%92%E5%B9%B4%E6%97%85%E5%BA%97/%E5%86%80%E8%A5%BF%E5%8D%97%E6%9E%97%E8%B7%AF%E8%A1%8C/"
+    },
+    "title": "冀西南林路行 Inside the Cable Temple",
+    "trackCount": 9,
+    "tracks": [
+      {
+        "durationSeconds": 2662,
+        "title": "冀西南林路行 (专辑全长)"
+      },
+      {
+        "durationSeconds": 83,
+        "title": "早"
+      },
+      {
+        "durationSeconds": 348,
+        "title": "泥河"
+      },
+      {
+        "durationSeconds": 86,
+        "title": "平等云雾"
+      },
+      {
+        "durationSeconds": 536,
+        "title": "采石"
+      },
+      {
+        "durationSeconds": 198,
+        "title": "山雀"
+      },
+      {
+        "durationSeconds": 163,
+        "title": "绕越"
+      },
+      {
+        "durationSeconds": 688,
+        "title": "河北墨麒麟"
+      },
+      {
+        "durationSeconds": 580,
+        "title": "郊眠寺"
+      }
+    ],
+    "year": 2020
+  },
+  {
     "artist": "唐朝 [Tang Dynasty]",
     "avgTrackSeconds": 324,
-    "douban": null,
+    "douban": {
+      "id": "1395143",
+      "url": "https://music.douban.com/subject/1395143/"
+    },
     "durationSeconds": 3562,
     "id": "album-e15754afa8a7e6c13a1a319bf331fff3",
     "language": "Chinese",
@@ -869,9 +3201,66 @@
     "year": 1992
   },
   {
+    "artist": "The Michel Petrucciani Trio",
+    "avgTrackSeconds": 515,
+    "douban": {
+      "id": "3390444",
+      "url": "https://music.douban.com/subject/3390444/"
+    },
+    "durationSeconds": 4123,
+    "id": "album-e2b4c1dbf90b4ba68902c5b297e4f8b0",
+    "language": null,
+    "releaseDate": "1985",
+    "releaseType": "Album",
+    "rym": {
+      "id": "461273",
+      "url": "https://rateyourmusic.com/release/album/the-michel-petrucciani-trio/live-at-the-village-vanguard-3/"
+    },
+    "title": "Live at the Village Vanguard",
+    "trackCount": 8,
+    "tracks": [
+      {
+        "durationSeconds": 665,
+        "title": "Nardis"
+      },
+      {
+        "durationSeconds": 395,
+        "title": "Oleo"
+      },
+      {
+        "durationSeconds": 195,
+        "title": "Le bricoleur de Big Sur"
+      },
+      {
+        "durationSeconds": 685,
+        "title": "To Erlinda"
+      },
+      {
+        "durationSeconds": 580,
+        "title": "Say It Again and Again"
+      },
+      {
+        "durationSeconds": 567,
+        "title": "Trouble"
+      },
+      {
+        "durationSeconds": 526,
+        "title": "Three Forgotten Magic Words"
+      },
+      {
+        "durationSeconds": 510,
+        "title": "Round About Midnight"
+      }
+    ],
+    "year": 1985
+  },
+  {
     "artist": "George Benson",
     "avgTrackSeconds": 387,
-    "douban": null,
+    "douban": {
+      "id": "1580553",
+      "url": "https://music.douban.com/subject/1580553/"
+    },
     "durationSeconds": 2322,
     "id": "album-e50fff581339e84b71573159cabd27b4",
     "language": "English",
@@ -910,6 +3299,362 @@
       }
     ],
     "year": 1976
+  },
+  {
+    "artist": "Tsuyoshi Yamamoto Trio",
+    "avgTrackSeconds": 422,
+    "douban": {
+      "id": "36707751",
+      "url": "https://music.douban.com/subject/36707751/"
+    },
+    "durationSeconds": 4225,
+    "id": "album-e9361176df82691d3abcd374beedb091",
+    "language": null,
+    "releaseDate": "8 December 2023",
+    "releaseType": "Album",
+    "rym": {
+      "id": "15630898",
+      "url": "https://rateyourmusic.com/release/album/tsuyoshi-yamamoto-trio/a-shade-of-blue/"
+    },
+    "title": "A Shade of Blue",
+    "trackCount": 10,
+    "tracks": [
+      {
+        "durationSeconds": 597,
+        "title": "Tsuyoshi Yamamoto Trio, Tsuyoshi Yamamoto - Speed Ball Blues"
+      },
+      {
+        "durationSeconds": 410,
+        "title": "Tsuyoshi Yamamoto, Tsuyoshi Yamamoto Trio - Speak Low"
+      },
+      {
+        "durationSeconds": 381,
+        "title": "Tsuyoshi Yamamoto Trio, Tsuyoshi Yamamoto - the Way We Were"
+      },
+      {
+        "durationSeconds": 331,
+        "title": "Tsuyoshi Yamamoto, Tsuyoshi Yamamoto Trio - Like Someone in Love"
+      },
+      {
+        "durationSeconds": 429,
+        "title": "Tsuyoshi Yamamoto, Tsuyoshi Yamamoto Trio - Black Is the Color"
+      },
+      {
+        "durationSeconds": 418,
+        "title": "Tsuyoshi Yamamoto, Tsuyoshi Yamamoto Trio - Girl Talk"
+      },
+      {
+        "durationSeconds": 368,
+        "title": "Tsuyoshi Yamamoto, Tsuyoshi Yamamoto Trio - Midnight Sugar"
+      },
+      {
+        "durationSeconds": 526,
+        "title": "Tsuyoshi Yamamoto, Tsuyoshi Yamamoto Trio - Last Tango in Paris"
+      },
+      {
+        "durationSeconds": 384,
+        "title": "Tsuyoshi Yamamoto, Tsuyoshi Yamamoto Trio - Misty"
+      },
+      {
+        "durationSeconds": 381,
+        "title": "Tsuyoshi Yamamoto, Tsuyoshi Yamamoto Trio - Bye Bye Blackbird"
+      }
+    ],
+    "year": 2023
+  },
+  {
+    "artist": "谭盾 [Tan Dun]",
+    "avgTrackSeconds": 200,
+    "douban": {
+      "id": "1456560",
+      "url": "https://music.douban.com/subject/1456560/"
+    },
+    "durationSeconds": 3007,
+    "id": "album-f129a43c19f66c7ab9aceeef8e96c178",
+    "language": "English, Chinese",
+    "releaseDate": "14 November 2000",
+    "releaseType": "Album",
+    "rym": {
+      "id": "41322",
+      "url": "https://rateyourmusic.com/release/album/%E8%B0%AD%E7%9B%BE/crouching-tiger-hidden-dragon/"
+    },
+    "title": "Crouching Tiger, Hidden Dragon",
+    "trackCount": 15,
+    "tracks": [
+      {
+        "durationSeconds": 204,
+        "title": "Crouching Tiger, Hidden Dragon"
+      },
+      {
+        "durationSeconds": 181,
+        "title": "The Eternal Vow"
+      },
+      {
+        "durationSeconds": 136,
+        "title": "A Wedding Interrupted"
+      },
+      {
+        "durationSeconds": 191,
+        "title": "Night Fight"
+      },
+      {
+        "durationSeconds": 188,
+        "title": "Silk Road"
+      },
+      {
+        "durationSeconds": 141,
+        "title": "To the South"
+      },
+      {
+        "durationSeconds": 263,
+        "title": "Through the Bamboo Forest"
+      },
+      {
+        "durationSeconds": 160,
+        "title": "The Encounter"
+      },
+      {
+        "durationSeconds": 273,
+        "title": "Desert Capriccio"
+      },
+      {
+        "durationSeconds": 226,
+        "title": "In the Old Temple"
+      },
+      {
+        "durationSeconds": 214,
+        "title": "Yearning of the Sword"
+      },
+      {
+        "durationSeconds": 242,
+        "title": "Sorrow"
+      },
+      {
+        "durationSeconds": 145,
+        "title": "Farewell"
+      },
+      {
+        "durationSeconds": 225,
+        "title": "A Love Before Time (English)"
+      },
+      {
+        "durationSeconds": 218,
+        "title": "A Love Before Time (Mandarin)"
+      }
+    ],
+    "year": 2000
+  },
+  {
+    "artist": "Chet Baker & Paul Desmond",
+    "avgTrackSeconds": 482,
+    "douban": {
+      "id": "1891295",
+      "url": "https://music.douban.com/subject/1891295/"
+    },
+    "durationSeconds": 3373,
+    "id": "album-f15dcea82a2d9ba9131df4c7881b0b04",
+    "language": null,
+    "releaseDate": "1992",
+    "releaseType": "Compilation, Collaboration",
+    "rym": {
+      "id": "397434",
+      "url": "https://rateyourmusic.com/release/comp/chet-baker-paul-desmond/together-the-complete-studio-recordings/"
+    },
+    "title": "Together: The Complete Studio Recordings",
+    "trackCount": 7,
+    "tracks": [
+      {
+        "durationSeconds": 327,
+        "title": "Tangerine"
+      },
+      {
+        "durationSeconds": 343,
+        "title": "You Can't Go Home Again"
+      },
+      {
+        "durationSeconds": 341,
+        "title": "How Deep Is the Ocean?"
+      },
+      {
+        "durationSeconds": 423,
+        "title": "You'd Be So Nice to Come Home to"
+      },
+      {
+        "durationSeconds": 361,
+        "title": "I'm Getting Sentimental Over You/You've Changed"
+      },
+      {
+        "durationSeconds": 422,
+        "title": "Autumn Leaves"
+      },
+      {
+        "durationSeconds": 1156,
+        "title": "Concierto de Aranjuez"
+      }
+    ],
+    "year": 1992
+  },
+  {
+    "artist": "Michel Petrucciani & Steve Gadd & Anthony Jackson",
+    "avgTrackSeconds": 465,
+    "douban": {
+      "id": "2050560",
+      "url": "https://music.douban.com/subject/2050560/"
+    },
+    "durationSeconds": 3723,
+    "id": "album-f5d3a3c9b10d95c6a20a5f6a55d5d5e2",
+    "language": null,
+    "releaseDate": "1999",
+    "releaseType": "Album, Collaboration",
+    "rym": {
+      "id": "1970832",
+      "url": "https://rateyourmusic.com/release/album/michel_petrucciani_steve_gadd_anthony_jackson_f1/trio_in_tokyo_f2/"
+    },
+    "title": "Trio in Tokyo",
+    "trackCount": 8,
+    "tracks": [
+      {
+        "durationSeconds": 279,
+        "title": "Training"
+      },
+      {
+        "durationSeconds": 319,
+        "title": "September Second"
+      },
+      {
+        "durationSeconds": 558,
+        "title": "Home"
+      },
+      {
+        "durationSeconds": 450,
+        "title": "Little Peace in C for U"
+      },
+      {
+        "durationSeconds": 547,
+        "title": "Love Letter"
+      },
+      {
+        "durationSeconds": 469,
+        "title": "Cantabile"
+      },
+      {
+        "durationSeconds": 649,
+        "title": "Colors"
+      },
+      {
+        "durationSeconds": 452,
+        "title": "So What"
+      }
+    ],
+    "year": 1999
+  },
+  {
+    "artist": "草東沒有派對 [No Party for Cao Dong]",
+    "avgTrackSeconds": 195,
+    "douban": {
+      "id": "26753594",
+      "url": "https://music.douban.com/subject/26753594/"
+    },
+    "durationSeconds": 2337,
+    "id": "album-f68fd6796ac796c012b6fe6f1d9850f2",
+    "language": "Chinese",
+    "releaseDate": "19 February 2016",
+    "releaseType": "Album",
+    "rym": {
+      "id": "7371861",
+      "url": "https://rateyourmusic.com/release/album/%E8%8D%89%E6%9D%B1%E6%B2%92%E6%9C%89%E6%B4%BE%E5%B0%8D/%E9%86%9C%E5%A5%B4%E5%85%92/"
+    },
+    "title": "醜奴兒 The Servile",
+    "trackCount": 12,
+    "tracks": [
+      {
+        "durationSeconds": 87,
+        "title": "Intro"
+      },
+      {
+        "durationSeconds": 118,
+        "title": "醜"
+      },
+      {
+        "durationSeconds": 150,
+        "title": "爛泥"
+      },
+      {
+        "durationSeconds": 221,
+        "title": "勇敢的人"
+      },
+      {
+        "durationSeconds": 236,
+        "title": "大風吹"
+      },
+      {
+        "durationSeconds": 202,
+        "title": "艾瑪"
+      },
+      {
+        "durationSeconds": 156,
+        "title": "等"
+      },
+      {
+        "durationSeconds": 160,
+        "title": "鬼"
+      },
+      {
+        "durationSeconds": 280,
+        "title": "在"
+      },
+      {
+        "durationSeconds": 251,
+        "title": "山海"
+      },
+      {
+        "durationSeconds": 219,
+        "title": "我們"
+      },
+      {
+        "durationSeconds": 257,
+        "title": "情歌"
+      }
+    ],
+    "year": 2016
+  },
+  {
+    "artist": "Godspeed You Black Emperor!",
+    "avgTrackSeconds": 1310,
+    "douban": {
+      "id": "1395308",
+      "url": "https://music.douban.com/subject/1395308/"
+    },
+    "durationSeconds": 5241,
+    "id": "album-f960ebaff15f2096dea377d76c4eea99",
+    "language": "English",
+    "releaseDate": "23 October 2000",
+    "releaseType": "Album",
+    "rym": {
+      "id": "2602",
+      "url": "https://rateyourmusic.com/release/album/godspeed-you-black-emperor/lift-yr-skinny-fists-like-antennas-to-heaven/"
+    },
+    "title": "Lift Yr. Skinny Fists Like Antennas to Heaven!",
+    "trackCount": 4,
+    "tracks": [
+      {
+        "durationSeconds": 1352,
+        "title": "Storm"
+      },
+      {
+        "durationSeconds": 1355,
+        "title": "Static"
+      },
+      {
+        "durationSeconds": 1397,
+        "title": "Sleep"
+      },
+      {
+        "durationSeconds": 1137,
+        "title": "Antennas to Heaven"
+      }
+    ],
+    "year": 2000
   },
   {
     "artist": "The Modern Jazz Quartet",
@@ -958,9 +3703,58 @@
     "year": 1960
   },
   {
+    "artist": "Michel Petrucciani",
+    "avgTrackSeconds": 535,
+    "douban": {
+      "id": "1459202",
+      "url": "https://music.douban.com/subject/1459202/"
+    },
+    "durationSeconds": 3212,
+    "id": "album-faf355258c9c5c9819e474f5d222ad53",
+    "language": null,
+    "releaseDate": "1984",
+    "releaseType": "Album",
+    "rym": {
+      "id": "486220",
+      "url": "https://rateyourmusic.com/release/album/michel-petrucciani/100-hearts/"
+    },
+    "title": "100 Hearts",
+    "trackCount": 6,
+    "tracks": [
+      {
+        "durationSeconds": 551,
+        "title": "Turn Around"
+      },
+      {
+        "durationSeconds": 325,
+        "title": "Three Forgotten Magic Words"
+      },
+      {
+        "durationSeconds": 353,
+        "title": "Silence"
+      },
+      {
+        "durationSeconds": 405,
+        "title": "St. Thomas"
+      },
+      {
+        "durationSeconds": 851,
+        "title": "Pot Pourri"
+      },
+      {
+        "durationSeconds": 727,
+        "title": "100 Hearts"
+      }
+    ],
+    "year": 1984
+  },
+  {
     "artist": "Art Farmer",
     "avgTrackSeconds": null,
-    "douban": null,
+    "douban": {
+      "id": "1810177",
+      "url": "https://music.douban.com/subject/1810177/"
+    },
     "durationSeconds": null,
     "id": "album-fb40a9b3dcf0bebd86eac8d2cc5b5e1f",
     "language": null,
@@ -991,5 +3785,113 @@
       }
     ],
     "year": 1977
+  },
+  {
+    "artist": "Radiohead",
+    "avgTrackSeconds": 256,
+    "douban": {
+      "id": "2278148",
+      "url": "https://music.douban.com/subject/2278148/"
+    },
+    "durationSeconds": 2558,
+    "id": "album-fb963b72ab5aa67738acc98da5aac1ba",
+    "language": "English",
+    "releaseDate": "10 October 2007",
+    "releaseType": "Album",
+    "rym": {
+      "id": "1052924",
+      "url": "https://rateyourmusic.com/release/album/radiohead/in-rainbows/"
+    },
+    "title": "In Rainbows",
+    "trackCount": 10,
+    "tracks": [
+      {
+        "durationSeconds": 237,
+        "title": "15 Step"
+      },
+      {
+        "durationSeconds": 242,
+        "title": "Bodysnatchers"
+      },
+      {
+        "durationSeconds": 255,
+        "title": "Nude"
+      },
+      {
+        "durationSeconds": 318,
+        "title": "Weird Fishes / Arpeggi"
+      },
+      {
+        "durationSeconds": 229,
+        "title": "All I Need"
+      },
+      {
+        "durationSeconds": 130,
+        "title": "Faust Arp"
+      },
+      {
+        "durationSeconds": 290,
+        "title": "Reckoner"
+      },
+      {
+        "durationSeconds": 328,
+        "title": "House of Cards"
+      },
+      {
+        "durationSeconds": 249,
+        "title": "Jigsaw Falling Into Place"
+      },
+      {
+        "durationSeconds": 280,
+        "title": "Videotape"
+      }
+    ],
+    "year": 2007
+  },
+  {
+    "artist": "Bill Evans Trio",
+    "avgTrackSeconds": 419,
+    "douban": {
+      "id": "1394669",
+      "url": "https://music.douban.com/subject/1394669/"
+    },
+    "durationSeconds": 2515,
+    "id": "album-fddd7e8524f42cafb5bb909931023741",
+    "language": null,
+    "releaseDate": "October 1961",
+    "releaseType": "Album",
+    "rym": {
+      "id": "17474",
+      "url": "https://rateyourmusic.com/release/album/bill-evans-trio/sunday-at-the-village-vanguard/"
+    },
+    "title": "Sunday at the Village Vanguard",
+    "trackCount": 6,
+    "tracks": [
+      {
+        "durationSeconds": 365,
+        "title": "Gloria's Step"
+      },
+      {
+        "durationSeconds": 381,
+        "title": "My Man's Gone Now"
+      },
+      {
+        "durationSeconds": 531,
+        "title": "Solar"
+      },
+      {
+        "durationSeconds": 512,
+        "title": "Alice in Wonderland"
+      },
+      {
+        "durationSeconds": 500,
+        "title": "All of You"
+      },
+      {
+        "durationSeconds": 226,
+        "title": "Jade Visions"
+      }
+    ],
+    "year": 1961
   }
 ]
