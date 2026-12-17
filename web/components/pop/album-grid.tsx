@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { headingLanguage } from '../../../shared/utils/heading-language.mjs';
 import CoverImage from '@/components/common/cover-image';
 import { hue, releaseSortDate, type Album } from './album';
@@ -21,7 +21,7 @@ const archiveDateOptions = [['year', '發行日期'], ['listenedOn', '聆聽日�
 const gridSortOptions = [['userRating', '個人評分'], ['communityRating', '社群評分'],
     ['ratingCount', '評分人數'], ['title', '標題'], ['hue', '主題色相']] as const;
 
-export default function AlbumGrid({ data, open, sorts, setSorts, archive, inlineSort = false, batchSize }: {
+export default function AlbumGrid({ data, open, sorts, setSorts, archive, inlineSort = false, batchSize, renderMetadata }: {
     data: Album[];
     open: (a: Album) => void;
     sorts: SortKey[];
@@ -29,6 +29,7 @@ export default function AlbumGrid({ data, open, sorts, setSorts, archive, inline
     archive?: { dateDirections: DateDirections; toggleDirection: (key: DateSortKey) => void };
     inlineSort?: boolean;
     batchSize?: number;
+    renderMetadata?: (album: Album) => ReactNode;
 }) {
     const isArchive = Boolean(archive);
     const [sortOpen, setSortOpen] = useState(!isArchive && !batchSize && !inlineSort);
@@ -97,6 +98,7 @@ export default function AlbumGrid({ data, open, sorts, setSorts, archive, inline
                 </div>
                 <span className="musicName" lang={headingLanguage(album.artist)}>{album.artist}</span>
                 <span>{album.year}</span>
+                {renderMetadata?.(album)}
             </button>;
         })}</div>
         {batchSize && limit < sorted.length && <button className="semanticMore" type="button"

@@ -21,9 +21,11 @@ export default function DescriptorSearch({ index, stats, copy, open, setOpen, in
   const id = useId();
   const match = useMemo(() => {
     const key = normalizeSearch(query);
-    return index.graph.nodes.flatMap(({ id }, i) => id.includes(key) ? [i] : [])
-      .sort((a, b) => Number(index.graph.nodes[b].id.startsWith(key)) - Number(index.graph.nodes[a].id.startsWith(key))
-        || index.graph.nodes[b].albums.length - index.graph.nodes[a].albums.length || a - b);
+    const { nodes } = index.graph;
+    const matches = nodes.flatMap(({ id }, i) => id.includes(key) ? [i] : []);
+    if (!key) return matches.sort((a, b) => nodes[a].label.localeCompare(nodes[b].label, 'en'));
+    return matches.sort((a, b) => Number(nodes[b].id.startsWith(key)) - Number(nodes[a].id.startsWith(key))
+      || nodes[b].albums.length - nodes[a].albums.length || a - b);
   }, [index, query]);
   const visible = match.slice(page * pageSize, (page + 1) * pageSize);
   const pick = (i: number) => {

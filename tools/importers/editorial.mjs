@@ -10,6 +10,7 @@ import { categories, managedImage, reviewSlug } from '../../shared/utils/editori
 import { markdownImages, renderMarkdown, replaceMarkdownImage } from '../../shared/utils/markdown.mjs';
 import { traditionalChinese } from '../../shared/utils/traditional-chinese.mjs';
 import { currentSeason, seasonInfo, shanghaiDate } from '../../shared/utils/seasons.mjs';
+import { parseQuarter, saveQuarter } from './quarter-markdown.mjs';
 
 const table = type => ({ review: 'editorial/reviews', quarter: 'editorial/quarters' })[type];
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -20,6 +21,15 @@ const assetList = (type, row, selections, tracks) => ({
   'editorial/selections': selections,
   'pop/tracks': tracks
 });
+
+function decodeMarkdown(base64) {
+  if (typeof base64 !== 'string') throw new Error('请选择 UTF-8 Markdown 文件');
+  const raw = new TextDecoder('utf-8', { fatal: true }).decode(Buffer.from(base64, 'base64'));
+  const front = /^(?:\uFEFF)?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(raw);
+  const meta = front ? load(front[1], { schema: JSON_SCHEMA }) ?? {} : {};
+  if (typeof meta !== 'object' || Array.isArray(meta)) throw new Error('YAML front matter 需要键值对');
+  return { meta, bodyMarkdown: front ? raw.slice(front[0].length) : raw };
+}
 
 export function createEditorial(workspace = root) {
   const storage = createStorage(workspace);
@@ -188,12 +198,7 @@ export function createEditorial(workspace = root) {
   }
 
   function parseEditorialMarkdown({ base64 }) {
-    if (typeof base64 !== 'string') throw new Error('请选择 UTF-8 Markdown 文件');
-    const raw = new TextDecoder('utf-8', { fatal: true }).decode(Buffer.from(base64, 'base64'));
-    const front = /^(?:\uFEFF)?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(raw);
-    const meta = front ? load(front[1], { schema: JSON_SCHEMA }) ?? {} : {};
-    if (typeof meta !== 'object' || Array.isArray(meta)) throw new Error('YAML front matter 需要键值对');
-    const bodyMarkdown = front ? raw.slice(front[0].length) : raw;
+    const { meta, bodyMarkdown } = decodeMarkdown(base64);
     const string = value => typeof value === 'string' && value.trim() ? value.trim() : null;
     const title = string(meta.title) ?? bodyMarkdown.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? null;
     const slug = reviewSlug(meta.slug) ? meta.slug : null;
@@ -215,6 +220,11 @@ export function createEditorial(workspace = root) {
         digest(draft.row.bodyMarkdown.trim()) === digest(bodyMarkdown.trim()) ? [row] : [];
     });
     return { fields, matches, drafts };
+  }
+
+  function importQuarterMarkdown({ base64 }) {
+    const issue = parseQuarter(decodeMarkdown(base64));
+    return storage.update(db => saveQuarter(db, issue));
   }
 
   async function uploadEditorialImage({ key, base64, markdown, source }) {
@@ -250,11 +260,11 @@ export function createEditorial(workspace = root) {
 
   return {
     editorialList, openEditorial, saveEditorial, publishEditorial, deleteEditorial, parseEditorialMarkdown,
-    uploadEditorialImage, editorialPreview, previewEditorialImage
+    importQuarterMarkdown, uploadEditorialImage, editorialPreview, previewEditorialImage
   };
 }
 
 export const {
   editorialList, openEditorial, saveEditorial, publishEditorial, deleteEditorial, parseEditorialMarkdown,
-  uploadEditorialImage, editorialPreview, previewEditorialImage
+  importQuarterMarkdown, uploadEditorialImage, editorialPreview, previewEditorialImage
 } = createEditorial();

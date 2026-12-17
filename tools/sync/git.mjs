@@ -1,25 +1,38 @@
 import { spawnSync } from 'node:child_process';
-import { readFileSync, existsSync } from 'node:fs';
+import { isUtf8 } from 'node:buffer';
+import { copyFileSync, existsSync, lstatSync, readFileSync, readlinkSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { config, root } from '../config.mjs';
-import { digest, kinds, storage } from '../storage/database.mjs';
+import { digest, storage, uid } from '../storage/database.mjs';
 import { validateCovers } from '../storage/covers.mjs';
+import { readGenreTaxonomy } from '../storage/genre-taxonomy.mjs';
 
-const dataPaths = new Set(kinds.map(kind => 'data/' + kind + '.json'));
-const allowed = path => dataPaths.has(path) || /^data\/covers\/(?:(pop|classical)\/[a-z0-9_-]+|editorial\/[a-f0-9]{64})\.webp$/.test(path);
+const dataDirectory = 'data/';
+const inData = path => path.startsWith(dataDirectory);
 
 export function createGit(workspace = root, settings = config, database = storage, checkCovers = validateCovers, runGit = spawnSync) {
-  const git = (args, failureOk = false, input) => {
+  const git = (args, failureOk = false, index) => {
     const result = runGit('git', args, {
-      cwd: workspace, encoding: 'utf8', input, timeout: 45000, maxBuffer: 16 * 1024 * 1024,
-      env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never' }, windowsHide: true
+      cwd: workspace, encoding: 'utf8', timeout: 45000, maxBuffer: 16 * 1024 * 1024,
+      env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never', ...(index && { GIT_INDEX_FILE: index }) },
+      windowsHide: true
     });
     if (result.error) throw new Error('Git 无法运行: ' + result.error.message);
     if (result.status !== 0 && !failureOk) throw new Error('Git ' + args[0] + ' 失败: ' + result.stderr.trim());
     return result.status === 0 ? result.stdout : null;
   };
   const rev = ref => git(['rev-parse', '--verify', ref], true)?.trim() ?? null;
-  const names = args => git(args).split('\0').filter(Boolean);
+  const names = (args, index) => git(args, false, index).split('\0').filter(Boolean);
+
+  function workingFile(path, status) {
+    if (status[1] === 'D') return {};
+    const file = join(workspace, path);
+    const stat = lstatSync(file, { throwIfNoEntry: false });
+    if (stat?.isSymbolicLink()) return { mode: stat.mode, bytes: readlinkSync(file, { encoding: 'buffer' }) };
+    if (stat?.isFile()) return { mode: stat.mode, bytes: readFileSync(file) };
+    return {};
+  }
 
   function remote() {
     const { githubUser, remote: name } = settings;
@@ -46,12 +59,13 @@ export function createGit(workspace = root, settings = config, database = storag
     const branch = git(['branch', '--show-current']).trim();
     const entries = names(['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames'])
       .map(line => ({ status: line.slice(0, 2), path: line.slice(3) }));
-    const candidate = entries.filter(entry => allowed(entry.path));
+    const candidate = entries.filter(entry => inData(entry.path));
     const pending = ['MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'rebase-merge', 'rebase-apply']
       .some(path => existsSync(resolve(workspace, git(['rev-parse', '--git-path', path]).trim())));
-    const revision = digest([head, candidate.map(({ path, status }) => [
-      path, status, existsSync(join(workspace, path)) ? digest(readFileSync(join(workspace, path)).toString('base64')) : null
-    ])]);
+    const revision = digest([head, candidate.map(({ path, status }) => {
+      const { mode, bytes } = workingFile(path, status);
+      return [path, status, mode, bytes ? digest(bytes.toString('base64')) : null];
+    })]);
     return { head, branch, entries, candidate, pending, revision };
   }
 
@@ -76,6 +90,40 @@ export function createGit(workspace = root, settings = config, database = storag
     return remoteStatus?.ahead ? git(['log', '--oneline', upstream + '..' + head]).trim().split(/\r?\n/) : [];
   }
 
+  function requireDataCommit(commit) {
+    const paths = names(['diff-tree', '-m', '--no-commit-id', '--no-renames', '-r', '-z', '--name-only', commit]);
+    if (paths.some(path => !inData(path))) {
+      throw new Error('本機有包含 data/ 以外檔案的未推送提交，請先核對並以 git push 發布這些提交');
+    }
+  }
+
+  function commitData(current) {
+    // Keep the user's index intact until the data commit succeeds.
+    const index = join(tmpdir(), 'music-publish-' + uid());
+    const indexFile = resolve(workspace, git(['rev-parse', '--git-path', 'index']).trim());
+    const withIndex = args => git(args, false, index);
+    try {
+      if (existsSync(indexFile)) copyFileSync(indexFile, index);
+      else withIndex(['read-tree', current.head]);
+      withIndex(['reset', '--quiet', current.head, '--', ':(top,exclude)' + dataDirectory]);
+      withIndex(['add', '--all', '--', dataDirectory]);
+      const paths = names(['diff', '--cached', '--name-only', '--no-renames', '-z', current.head], index);
+      if (!paths.length) return current.head;
+      const reviewedPaths = new Set(current.candidate.map(({ path }) => path));
+      if (paths.some(path => !reviewedPaths.has(path)) || state().revision !== current.revision) {
+        throw new Error('待发布文件已改变，请重新核对变更');
+      }
+      withIndex(['commit', '-m', 'Update public music library']);
+      const commit = rev('HEAD');
+      if (!commit || rev(commit + '^') !== current.head) throw new Error('本機分支已變更，請重新核對發布內容');
+      requireDataCommit(commit);
+      git(['reset', '--quiet', commit, '--', dataDirectory]);
+      return commit;
+    } finally {
+      rmSync(index, { force: true });
+    }
+  }
+
   return {
     status() {
       const current = state();
@@ -90,10 +138,11 @@ export function createGit(workspace = root, settings = config, database = storag
     },
     diff() {
       const { candidate } = state();
-      const paths = candidate.map(entry => entry.path);
-      const changes = paths.length ? git(['diff', '--no-ext-diff', '--no-textconv', '--no-color', 'HEAD', '--', ...paths]) : '';
-      const added = candidate.filter(({ status, path }) => status === '??' && dataPaths.has(path))
-        .map(({ path }) => ({ path, content: readFileSync(join(workspace, path), 'utf8') }));
+      const changes = candidate.length ? git(['diff', '--no-ext-diff', '--no-textconv', '--no-color', 'HEAD', '--', dataDirectory]) : '';
+      const added = candidate.filter(({ status }) => status === '??').flatMap(({ path, status }) => {
+        const { bytes } = workingFile(path, status);
+        return bytes && !bytes.includes(0) && isUtf8(bytes) ? [{ path, content: bytes.toString('utf8') }] : [];
+      });
       return { candidate, changes, added };
     },
     publicationPreview() {
@@ -125,38 +174,19 @@ export function createGit(workspace = root, settings = config, database = storag
         const current = state();
         requireMain(current);
         if (revision !== current.revision) throw new Error('待发布文件已改变，请重新核对变更');
-        if (current.entries.some(entry => entry.status[0] !== ' ' && entry.status !== '??')) {
-          throw new Error('Git 暂存区已有内容，请保留并处理它们后重试');
-        }
         const { name, repository } = remote();
         const upstream = fetchMain(name);
         if (reviewedUpstream !== undefined && upstream !== reviewedUpstream) throw new Error('遠端 main 已變更，請重新核對發布內容');
         const difference = compare(current.head, upstream);
         if (!difference || difference.behind) throw new Error('远程 main 有新提交或尚未初始化，发布已停止');
-        for (const commit of names(['log', '-z', '--format=%H', upstream + '..HEAD'])) {
-          if (names(['diff-tree', '-m', '--no-commit-id', '-r', '-z', '--name-only', commit.trim()]).some(path => !allowed(path))) {
-            throw new Error('本地有包含其他文件的未推送提交，请先通过初始化流程核对并发布该提交');
-          }
-        }
+        for (const commit of names(['log', '-z', '--format=%H', upstream + '..' + current.head])) requireDataCommit(commit);
         checkCovers(snapshot);
+        readGenreTaxonomy(workspace);
         if (state().revision !== revision) throw new Error('待发布文件已改变，请重新核对变更');
-        const paths = current.candidate.map(entry => entry.path);
-        if (!paths.length && !difference.ahead) return { message: '没有待发布的数据' };
-        if (paths.length) {
-          const pathspec = paths.join('\0') + '\0';
-          const fromInput = ['--pathspec-from-file=-', '--pathspec-file-nul'];
-          git(['add', '--all', ...fromInput], false, pathspec);
-          try {
-            const staged = names(['diff', '--cached', '--name-only', '--no-renames', '-z']);
-            if (staged.some(path => !paths.includes(path))) throw new Error('暂存区在发布期间发生变化');
-            git(['commit', '-m', 'Update public music library', '--only', ...fromInput], false, pathspec);
-          } catch (error) {
-            git(['restore', '--staged', ...fromInput], false, pathspec);
-            throw error;
-          }
-        }
-        git(['push', name, 'HEAD:refs/heads/main']);
-        return { message: '已推送到 GitHub，工作流状态请在 Actions 中查看', commit: rev('HEAD'),
+        const commit = current.candidate.length ? commitData(current) : current.head;
+        if (commit === upstream) return { message: '没有待发布的数据' };
+        git(['push', name, commit + ':refs/heads/main']);
+        return { message: '已推送到 GitHub，工作流状态请在 Actions 中查看', commit,
           actions: 'https://github.com/' + repository + '/actions/workflows/pages.yml' };
       });
     }

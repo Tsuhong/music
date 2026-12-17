@@ -12,6 +12,7 @@ export function assetRefs(db, strict = true) {
   const markdown = [
     ...(db['editorial/reviews'] ?? []).map(row => row.bodyMarkdown),
     ...(db['editorial/quarters'] ?? []).map(row => row.introduction),
+    ...(db['editorial/quarters'] ?? []).flatMap(row => (row.groups ?? []).map(group => group.recommendationMarkdown)),
     ...(db['editorial/selections'] ?? []).map(row => row.recommendationMarkdown)
   ];
   const images = new Set(markdown.flatMap(markdownImages));

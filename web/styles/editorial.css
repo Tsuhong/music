@@ -78,6 +78,8 @@
 .gallerySection { margin-top: var(--space-8); }
 .gallerySection > h2, .quarterArchive h2 { border-bottom: 1px solid var(--border-default); padding-bottom: .5em; }
 .gallerySection h2 span { color: var(--text-secondary); font-size: .55em; margin-inline-start: .25em; }
+.galleryGroup + .galleryGroup, .galleryRows + .galleryGroup { margin-top: var(--space-8); }
+.galleryGroup > .editorialMarkdown { max-width: var(--reading-max); }
 .galleryRows { display: grid; gap: clamp(48px, 7vw, 96px); }
 .galleryEntry { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(24px, 5vw, 76px); align-items: center; }
 .galleryEntry:nth-child(even) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
@@ -86,7 +88,7 @@
 .galleryEntry figure { margin: 0; background: var(--bg-surface); }
 .galleryEntry figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; filter: sepia(.07); }
 .galleryCopy { min-width: 0; }
-.galleryCopy h3 { margin: 0 0 .35em; font-weight: 500; }
+.galleryCopy h3, .galleryCopy > h4 { margin: 0 0 .35em; font-weight: 500; }
 .galleryCopy .editorialMarkdown { max-width: var(--reading-max); }
 .gallery-tracks .galleryRows { gap: clamp(32px, 5vw, 64px); }
 .gallery-tracks .galleryEntry { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }

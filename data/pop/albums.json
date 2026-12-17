@@ -2362,12 +2362,12 @@
   },
   {
     "artist": "Radiohead",
-    "avgTrackSeconds": null,
+    "avgTrackSeconds": 300,
     "douban": {
       "id": "1397189",
       "url": "https://music.douban.com/subject/1397189/"
     },
-    "durationSeconds": null,
+    "durationSeconds": 2995,
     "id": "album-a462481ab248d5439e579de8972b2240",
     "language": "English",
     "releaseDate": "3 October 2000",

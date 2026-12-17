@@ -89,7 +89,6 @@
   text-align: start;
   cursor: pointer;
 }
-.genreLibrary .genreChoice small { display: block; font-weight: 400; color: var(--text-secondary); }
 .genreLibrary .genreChoice input { accent-color: var(--genre-accent, var(--accent-neutral)); flex: none; margin: 0; }
 .genreLibrary :is(.genreChoice, button.genreDisclosure):hover { background: var(--bg-surface); }
 .genreLibrary .genreChoice:is([aria-current], [data-selected]) {
@@ -103,7 +102,7 @@
 .genreLibrary .genreGallery { min-width: 0; }
 .genreLibrary .genreGallery > h2 { margin-block-end: var(--space-2); }
 .genreLibrary :is(.genreGallery p, .genreIndex p, .genreMobileBar span) { color: var(--text-secondary); }
-.genreLibrary :is(.genreTranslation, .genreDescription) { margin: 0 0 var(--space-3); }
+.genreLibrary .genreDescription { margin: 0 0 var(--space-3); }
 .genreLibrary .genrePaths { margin-block-end: var(--space-3); }
 .genreLibrary .genreStats {
   display: flex;

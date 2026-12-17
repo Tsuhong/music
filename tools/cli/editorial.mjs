@@ -1,13 +1,13 @@
 import { readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { extname, join } from 'node:path';
 import { root } from '../config.mjs';
 import { defaults } from '../../shared/schemas/music.mjs';
-import { managedImage, reviewKinds, roles, sectionKinds } from '../../shared/utils/editorial.mjs';
+import { groupQuarterSelections, managedImage, reviewKinds, roles, sectionKinds } from '../../shared/utils/editorial.mjs';
 import { markdownImages } from '../../shared/utils/markdown.mjs';
 import { atomicWrite, digest, storage, uid } from '../storage/database.mjs';
 import { inputLimit } from '../importers/input.mjs';
 import {
-  deleteEditorial, editorialList, editorialPreview, openEditorial, parseEditorialMarkdown,
+  deleteEditorial, editorialList, editorialPreview, importQuarterMarkdown, openEditorial, parseEditorialMarkdown,
   previewEditorialImage, publishEditorial, saveEditorial, uploadEditorialImage
 } from '../importers/editorial.mjs';
 import { jsonFile } from './files.mjs';
@@ -16,6 +16,7 @@ export const editorialUsage = [
   'm editorial list',
   'm editorial open review|quarter [公開 ID] | open-key 草稿 ID',
   'm editorial import Markdown檔 [--key 草稿ID | --target 評論ID | --new]',
+  'm editorial import-quarter Markdown檔',
   'm editorial export 草稿ID | save JSON檔',
   'm editorial relate 草稿ID 資料表 音樂ID [--role primary|comparison|reference]',
   'm editorial track 草稿ID 標題 藝人 [--album 專輯ID]',
@@ -82,10 +83,15 @@ function previewDraft(draft, io) {
     content = '<p>' + escape(row.subtitle) + '</p>' + cover(row.cover, row.coverCaption) + render(row.bodyMarkdown) +
       '<h2>關聯音樂</h2><ul>' + row.relatedMusic.map(target => '<li>' + targetName(target) + '</li>').join('') + '</ul>';
   } else {
-    content = render(row.introduction) + Object.entries({ albums: '專輯', tracks: '單曲' }).map(([section, label]) =>
-      '<h2>' + label + '</h2>' + selections.filter(item => item.section === section).map(item =>
-        '<article><h3>' + targetName(item.target) + '</h3>' + cover(item.cover ||
-          tracks.find(track => track.id === item.target?.id)?.cover) + render(item.recommendationMarkdown) + '</article>').join('')).join('');
+    content = render(row.introduction) + Object.entries({ albums: '專輯', tracks: '單曲' }).map(([section, label]) => {
+      const groups = groupQuarterSelections(selections.filter(item => item.section === section), row.groups, item => item.id);
+      return '<h2>' + label + '</h2>' + groups.map(({ heading, selections: items }) => {
+        const tag = heading ? 'h4' : 'h3';
+        const entries = items.map(item => '<article><' + tag + '>' + targetName(item.target) + '</' + tag + '>' +
+          cover(item.cover || tracks.find(track => track.id === item.target?.id)?.cover) + render(item.recommendationMarkdown) + '</article>').join('');
+        return heading ? '<section><h3>' + escape(heading.title) + '</h3>' + render(heading.recommendationMarkdown) + entries + '</section>' : entries;
+      }).join('');
+    }).join('');
   }
   for (const ref of assets) {
     const bytes = previewEditorialImage(key, ref);
@@ -167,6 +173,11 @@ export async function editorial(action, args, options, io) {
     case 'open-key':
     case 'export': return exportDraft(open(first), io);
     case 'import': return importMarkdown(first, options, io);
+    case 'import-quarter': {
+      if (extname(first).toLowerCase() !== '.md') throw new Error('請指定 .md 檔案');
+      const { result } = importQuarterMarkdown({ base64: base64(first, inputLimit) });
+      return io.json(result);
+    }
     case 'save': {
       const input = jsonFile(first);
       if (typeof input.revision !== 'string' || typeof input.key !== 'string') throw new Error('請從 editorial export 取得帶有 revision 的草稿');

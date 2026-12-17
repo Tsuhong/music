@@ -326,6 +326,43 @@ test('已匯入的 RYM 頁面可補回封面並保留後續更新的資料', asy
   assert.match((await run(['i', 'r'])).output.join('\n'), /跳過已處理或重複檔案 1/);
 });
 
+test('RYM 讀取有值的桌面版總長，已匯入的原檔也可補回時長', async t => {
+  const { put, run, database } = await cliWorkspace(t);
+  const html = rymHtml.replace('<ul id="tracks"><li>', `
+    <ul id="tracks_mobile" class="sf-hidden"><li><span class="tracklist_total"></span></li></ul>
+    <ul id="tracks"><li itemscope itemtype="https://schema.org/MusicRecording">`)
+    .replace('<span class="tracklist_duration">3:10</span>',
+      '<span class="tracklist_duration" itemprop="duration" content="PT0M00S"></span>')
+    .replace(/<\/ul>(\r?\n<\/div>)/, '<li><span class="tracklist_total">Total length: 49:55</span></li></ul>$1');
+  const file = put(inboxFile('RYM.html'), html);
+  const args = ['i', 'r', file, '--no-cover'];
+  assert.equal((await run(args)).code, 0);
+  const [imported] = database.inspect()['pop/albums'];
+  assert.equal(imported.durationSeconds, 2995);
+  assert.equal(imported.avgTrackSeconds, 2995);
+  assert.equal(imported.tracks[0].durationSeconds, null);
+
+  const newer = put('local/RYM-new.html', html.replace('3.75', '4.1').replace('Track A', 'Updated track')
+    .replace('Total length: 49:55', 'Total length:'));
+  assert.equal((await run(['i', 'r', newer, '--no-cover'])).code, 0);
+  // Reproduce a library imported before the total was recognized, keeping its receipt.
+  database.update(db => Object.assign(db['pop/albums'][0], { durationSeconds: null, avgTrackSeconds: null }));
+  const before = database.inspect();
+  assert.equal(before['pop/community'][0].rating.value, 8.2);
+  assert.equal(before['pop/albums'][0].tracks[0].title, 'Updated track');
+  assert.match((await run(['i', 'r', newer, '--no-cover'])).output.join('\n'), /跳過已處理或重複檔案 1/);
+
+  const preview = await run([...args, '--dry-run', '--detail']);
+  assert.deepEqual(preview.objects, [{ album: {
+    durationSeconds: { before: null, after: 2995 }, avgTrackSeconds: { before: null, after: 2995 }
+  } }]);
+  assert.deepEqual(database.inspect(), before);
+  assert.equal((await run(args)).code, 0);
+  Object.assign(before['pop/albums'][0], { durationSeconds: 2995, avgTrackSeconds: 2995 });
+  assert.deepEqual(database.inspect(), before);
+  assert.match((await run(args)).output.join('\n'), /跳過已處理或重複檔案 1/);
+});
+
 test('編輯草稿限制為三欄、驗證日期及版本，新增聆聽可獨立儲存', async t => {
   const { put, run, database } = await cliWorkspace(t);
   put(inboxFile('豆瓣.html'), doubanPage({ comment: '2024-02-29\n8.5' }));
@@ -366,7 +403,7 @@ test('m g lists unregistered tags and assigns multiple families by name', async 
 
   assert.match((await run(['help'])).output[0], /m genre \/ g/);
   assert.match((await run(['g'])).output[0], /Jazz Pop\t建議家族 jazz, pop/);
-  assert.match((await run(['g', 'f'])).output.join('\n'), /^pop\tPop\t流行樂$/m);
+  assert.match((await run(['g', 'f'])).output.join('\n'), /^pop\tPop$/m);
   assert.deepEqual(mapping(), []);
 
   const args = ['g', 'set', 'Jazz Pop', 'jazz,pop', '--alias', 'Pop Jazz'];
@@ -435,7 +472,7 @@ test('m g accept previews and applies pending suggestions in one confirmed batch
   const confirmed = mapping();
   assert.deepEqual(JSON.parse(confirmed), [
     { ...saved[0], familyIds: ['jazz'], status: 'confirmed' }, saved[1],
-    { id: 'raw:ambient%20rock', name: 'Ambient Rock', aliases: [], familyIds: ['rock', 'ambient'], status: 'confirmed' },
+    { id: 'raw:ambient%20rock', name: 'Ambient Rock', aliases: [], familyIds: ['ambient', 'rock'], status: 'confirmed' },
     { id: 'raw:jazz%20pop', name: 'Jazz Pop', aliases: [], familyIds: ['jazz', 'pop'], status: 'confirmed' }
   ]);
   assert.match((await run(['g'])).output[0], /Other Genre\t建議家族 —/);

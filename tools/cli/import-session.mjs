@@ -6,10 +6,11 @@ import { atomicWrite, storage } from '../storage/database.mjs';
 import { currentCover, encodeCover, writeCover } from '../storage/covers.mjs';
 import { applyPreparedImport, planImport, prepareImport } from '../importers/drafts.mjs';
 import { parseInputs, singleFileSource } from '../importers/input.mjs';
-import { importPlan, matchesAlbum } from '../processors/import-plan.mjs';
+import { importPlan, matchesAlbum, missingRymDurations } from '../processors/import-plan.mjs';
 import { traditionalChinese } from '../../shared/utils/traditional-chinese.mjs';
 import { inbox, inputFile } from './files.mjs';
 import { lookup } from './library.mjs';
+import { importAppleClassical } from './import-apple-classical.mjs';
 
 const actions = { create: '新增', update: '更新', unchanged: '無變更', match: '待匹配', skip: '略過' };
 const coverLabels = {
@@ -43,13 +44,17 @@ function readSource(path, sources, seen, readAlbums, includeCovers) {
     if (!sources.includes(source)) return { name };
     const file = { name, content: html, fingerprint, source, modified: statSync(path).mtimeMs };
     seen.add(fingerprint);
-    if (existsSync(receipt(fingerprint))) {
+    if (source !== 'apple-classical' && existsSync(receipt(fingerprint))) {
       const { items, errors } = parseInputs(source, [file]);
       const albums = readAlbums();
       const matches = items.map(({ album }) => albums.find(row => matchesAlbum(row, source, album[source])));
       if (!errors.length && matches.every(Boolean)) {
-        if (source === 'rym' && includeCovers && items[0]?.coverBase64 && !currentCover('pop', matches[0].id)) {
-          return { ...file, coverOnly: true };
+        if (source === 'rym' && items.length) {
+          const [item] = items;
+          const [album] = matches;
+          const hasMissingDuration = Object.keys(missingRymDurations(album, item.album)).length > 0;
+          const hasMissingCover = includeCovers && item.coverBase64 && !currentCover('pop', album.id);
+          if (hasMissingDuration || hasMissingCover) return { ...file, previouslyImported: true };
         }
         return { name, duplicate: true };
       }
@@ -74,7 +79,7 @@ async function planCovers(source, draft, diagnostics, changes, options) {
     }
     try {
       const before = scheduled.has(albumId) ? scheduled.get(albumId) : currentCover('pop', albumId);
-      const replace = options['replace-cover'] && !draft.items[index].coverOnly;
+      const replace = options['replace-cover'] && !draft.items[index].previouslyImported;
       if (before && !replace && !scheduled.has(albumId)) {
         covers.set(index, { status: 'protected' });
         continue;
@@ -200,7 +205,7 @@ async function importSource(source, files, options, io, previewDatabase) {
   const diagnostics = { files: [], rows: [] };
   const draft = prepareImport(source, files, database, diagnostics);
   for (const { index, fileIndex } of diagnostics.rows) {
-    if (files[fileIndex].coverOnly) draft.items[index].coverOnly = true;
+    if (files[fileIndex].previouslyImported) draft.items[index].previouslyImported = true;
   }
   if (previewDatabase) {
     const { next, changes } = importPlan(database, draft.items);
@@ -287,7 +292,9 @@ export async function importSession(sources, paths, options, io) {
   for (const source of sources) {
     const selected = files.filter(file => file.source === source)
       .sort((a, b) => a.modified - b.modified || a.name.localeCompare(b.name));
-    const result = await importSource(source, selected, options, io, previewDatabase);
+    const result = await (source === 'apple-classical'
+      ? importAppleClassical(selected, options, io, previewDatabase)
+      : importSource(source, selected, options, io, previewDatabase));
     if (result === null) break;
     if (!result) success = false;
   }

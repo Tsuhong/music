@@ -51,7 +51,10 @@ const timestamp = value => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\
   Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value;
 const rank = shape({ position: value => integer(value) && value > 0, scope: text, year: nullable(year) });
 const track = shape({ title: text, durationSeconds: nullable(integer) });
+const appleClassicalKey = [value => value === undefined || typeof value === 'string' && /^amc-[0-9a-f]{32}$/.test(value), undefined];
+const optionalText = [value => value === undefined || text(value), undefined];
 const selectionTarget = shape({ kind: some(...Object.values(sectionKinds).flat()), id });
+const quarterGroup = shape({ firstSelectionId: uuid, title: text, recommendationMarkdown: nullable(text) });
 const reviewTarget = shape({ kind: some(...reviewKinds), id, role: value => value === undefined || value === null || Object.hasOwn(roles, value) });
 const positive = value => integer(value) && value > 0;
 const externalLink = value => {
@@ -91,19 +94,20 @@ export const catalog = {
     categories: [list(text), []], albumIds: [list(id), []],
     hidden: [value => typeof value === 'boolean', false]
   },
-  'classical/composers': { name: [text, ''], born: [nullable(year), null], died: [nullable(year), null], notes: [nullable(text), null] },
+  'classical/composers': { name: [text, ''], born: [nullable(year), null], died: [nullable(year), null], notes: [nullable(text), null], appleClassicalKey },
   'classical/works': {
-    title: [text, ''], composerId: [id, ''], catalogNumber: [nullable(text), null],
-    year: [nullable(year), null], form: [nullable(text), null], notes: [nullable(text), null]
+    title: [text, ''], composerId: [nullable(id), null], composerName: optionalText, catalogNumber: [nullable(text), null],
+    year: [nullable(year), null], form: [nullable(text), null], notes: [nullable(text), null], appleClassicalKey
   },
   'classical/recordings': {
-    title: [text, ''], workIds: [list(id), []], performers: [list(text), []],
+    title: [text, ''], workIds: [list(id), []], performers: [list(text), []], composerName: optionalText,
     conductor: [nullable(text), null], ensemble: [nullable(text), null],
-    recordedOn: [nullable(isoDate), null], notes: [nullable(text), null]
+    recordedOn: [nullable(isoDate), null], notes: [nullable(text), null], appleClassicalKey
   },
   'classical/releases': {
     title: [text, ''], recordingIds: [list(id), []], label: [nullable(text), null],
-    catalogNumber: [nullable(text), null], releasedOn: [nullable(isoDate), null], notes: [nullable(text), null]
+    catalogNumber: [nullable(text), null], releasedOn: [nullable(isoDate), null], notes: [nullable(text), null],
+    artists: [value => value === undefined || list(text)(value), undefined], appleClassicalKey
   },
   'classical/listening': Object.assign(Object.fromEntries(Object.entries(listening).map(([key, check]) => [
     key, [check, ({ publicComment: false, source: 'manual', needsReview: [] })[key] ?? null]
@@ -118,6 +122,7 @@ export const catalog = {
   'editorial/quarters': {
     year: [year, null], season: [some(...Object.keys(seasonNames)), 'spring'],
     title: [nullable(text), null], introduction: [nullable(text), null],
+    groups: [value => value === undefined || list(quarterGroup)(value), undefined],
     publishedOn: [isoDate, null], updatedAt: [timestamp, null]
   },
   'editorial/selections': {
@@ -217,14 +222,20 @@ export function validateDatabase(db) {
   for (const row of rows('classical/composers')) {
     if (row.born && row.died && row.died < row.born) errors.push(row.id + ' 生卒年份顺序错误');
   }
-  for (const row of rows('classical/works')) ref('classical/composers', row.composerId, row.id);
+  for (const kind of ['composers', 'works', 'recordings', 'releases']) {
+    unique(rows('classical/' + kind).flatMap(row => row.appleClassicalKey ? [row.appleClassicalKey] : []),
+      kind + ' 存在重複 Apple Music Classical 識別碼');
+  }
+  for (const row of rows('classical/works')) {
+    if (row.composerId !== null || !row.appleClassicalKey) ref('classical/composers', row.composerId, row.id);
+  }
   for (const row of rows('classical/recordings')) {
-    if (!row.workIds.length) errors.push(row.id + ' 至少关联一部作品');
+    if (!row.workIds.length && !row.appleClassicalKey) errors.push(row.id + ' 至少关联一部作品');
     unique(row.workIds, row.id + ' 重复作品');
     for (const key of row.workIds) ref('classical/works', key, row.id);
   }
   for (const row of rows('classical/releases')) {
-    if (!row.recordingIds.length) errors.push(row.id + ' 至少关联一条录音');
+    if (!row.recordingIds.length && !row.appleClassicalKey) errors.push(row.id + ' 至少关联一条录音');
     unique(row.recordingIds, row.id + ' 重复录音');
     for (const key of row.recordingIds) ref('classical/recordings', key, row.id);
   }
@@ -238,6 +249,11 @@ export function validateDatabase(db) {
   for (const row of rows('editorial/quarters')) {
     const info = seasonInfo(row.id);
     if (!info || info.year !== row.year || info.season !== row.season) errors.push(row.id + ' 季节 ID 与年份或季节不一致');
+    const starts = (row.groups ?? []).map(group => group.firstSelectionId);
+    unique(starts, row.id + ' 有多个子类从同一条推荐开始');
+    for (const start of starts) {
+      if (tables['editorial/selections'].get(start)?.quarterId !== row.id) errors.push(row.id + ' 子类须从本期选条开始：' + start);
+    }
   }
   const selections = rows('editorial/selections');
   unique(selections.map(row => [row.quarterId, row.section, musicKey(row.target)].join(':')), '同一期同一区块存在重复推介');

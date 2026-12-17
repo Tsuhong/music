@@ -247,3 +247,96 @@ test('评论和季度编辑、图片、旧库、引用、事务和静态清理',
   assert.deepEqual(db.read()['pop/tracks'], []);
   assert.equal(existsSync(join(workspace, 'data', asset.ref.slice(1))), false);
 });
+
+test('季度 Markdown 終端匯入、重匯、更新和刪除會同步音樂關聯', async t => {
+  const { workspace, database, put, run } = await cliWorkspace(t);
+  const existingTrack = uid();
+  database.update(db => {
+    db['pop/albums'].push(
+      row('pop/albums', 'album-a', { title: '远山', artist: '艺人 A', tracks: [{ title: '归途', durationSeconds: null }] }),
+      row('pop/albums', 'album-b', { title: '远山', artist: '藝人 B' })
+    );
+    db['classical/composers'].push(row('classical/composers', 'composer-a', { name: '作曲家' }));
+    db['classical/works'].push(row('classical/works', 'work-a', { title: '作品', composerId: 'composer-a' }));
+    db['classical/recordings'].push(row('classical/recordings', 'recording-a', { title: '錄音', workIds: ['work-a'] }));
+    db['classical/releases'].push(row('classical/releases', 'release-a', { title: '古典唱片', recordingIds: ['recording-a'] }));
+    db['pop/tracks'].push(row('pop/tracks', existingTrack, { title: '回聲', artist: '藝人 C', durationSeconds: 181 }));
+  });
+  const id = '2026-autumn';
+  const front = '---\nquarter: ' + id + '\ntitle: 秋日聆聽\n---\n\n';
+  const modern = '### 遠山 — 藝人 Ａ\n\n**專輯推介**。\n\n';
+  const classical = '### 古典唱片\n\n古典推介。\n\n';
+  const tracks = '## 单曲\n\n### 歸途 — 藝人 A\n\n單曲推介。\n\n' +
+    '### 回聲 — 藝人 C\n專輯：pop/albums/album-b\n\n另一首單曲。\n';
+  const source = front + '編者按。\n\n```md\n## 程式碼中的標題\n```\n\n## 专辑\n\n' + modern + classical + tracks;
+  const file = put('local/秋季 推介.md', source.replaceAll('\n', '\r\n'));
+  const importFile = async path => (await run(['editorial', 'import-quarter', path])).objects[0];
+  assert.deepEqual(await importFile(file), { id, operation: 'imported', albums: 2, tracks: 2, createdTracks: 1 });
+  const first = database.read();
+  const selections = first['editorial/selections'];
+  const inferred = first['pop/tracks'].find(track => track.title === '歸途');
+  assert.equal(inferred.albumId, 'album-a');
+  const reused = first['pop/tracks'].find(track => track.id === existingTrack);
+  assert.equal(reused.albumId, 'album-b');
+  assert.equal(reused.durationSeconds, 181);
+  assert.match(first['editorial/quarters'][0].introduction, /## 程式碼中的標題/);
+  assert.equal((await importFile(put('local/副本.md', source))).operation, 'unchanged');
+  assert.deepEqual(database.read(), first);
+
+  const broken = front + '## 單曲\n\n### 新曲 — 藝人 D\n\n推介。\n\n## 專輯\n\n### 遠山\n\n同名專輯。\n';
+  await assert.rejects(importFile(put('local/同名.md', broken)), /pop\/albums\/album-a.*pop\/albums\/album-b/);
+  await assert.rejects(importFile(put('local/缺少.md', broken.replace('### 遠山', '### 尚未入庫'))), /找不到專輯/);
+  const ambiguousTrack = source + '\n### 歸途 — 藝人 A\n專輯：pop/albums/album-b\n\n另一個版本。\n';
+  await assert.rejects(importFile(put('local/版本.md', ambiguousTrack)), /指定所屬專輯/);
+  assert.deepEqual(database.read(), first);
+
+  const update = front.replace('秋日聆聽', '深秋聆聽') + '## 專輯\n\n' +
+    '### Orchestration\n\n**配器推介**。\n\n' + classical +
+    '### Jazz\n\n爵士推介。\n\n' + modern.replace(' — ', ' - ') +
+    tracks.split('### 回聲')[0].replace('### 歸途 —', '### 分類：夜間 - 聆聽\n\n單曲子類。\n\n### 歸途 -');
+  assert.deepEqual(await importFile(put('local/秋季 推介.md', update)),
+    { id, operation: 'updated', albums: 2, tracks: 1, createdTracks: 0 });
+  const updated = database.read();
+  assert.equal(updated['editorial/quarters'][0].publishedOn, first['editorial/quarters'][0].publishedOn);
+  assert.equal(updated['editorial/quarters'][0].title, '深秋聆聽');
+  assert.equal(updated['editorial/selections'].length, 3);
+  const album = updated['editorial/selections'].find(item => item.target.id === 'album-a');
+  assert.equal(album.order, 2);
+  assert.equal(album.id, selections.find(item => item.target.id === 'album-a').id);
+  const out = join(workspace, 'public');
+  const exported = name => JSON.parse(readFileSync(join(out, 'data', name + '.json'), 'utf8'));
+  await generatePublic(out, updated, workspace);
+  const issue = exported('quarters/' + id);
+  assert.deepEqual(issue.sections.albums.map(item => item.id), ['release-a', 'album-a']);
+  assert.equal(issue.sections.tracks[0].id, inferred.id);
+  assert.deepEqual(issue.groups, [
+    { title: 'Orchestration', recommendationMarkdown: '**配器推介**。', firstSelectionId: issue.sections.albums[0].selectionId },
+    { title: 'Jazz', recommendationMarkdown: '爵士推介。', firstSelectionId: issue.sections.albums[1].selectionId },
+    { title: '夜間 - 聆聽', recommendationMarkdown: '單曲子類。', firstSelectionId: issue.sections.tracks[0].selectionId }
+  ]);
+  const opened = await run(['editorial', 'open', 'quarter', id]);
+  const draft = opened.output[0].split('｜')[0].slice('草稿 '.length);
+  const preview = await run(['editorial', 'preview', draft]);
+  const html = readFileSync(preview.output[0].slice('在瀏覽器開啟本機預覽 '.length), 'utf8');
+  assert.match(html, /<h3>Orchestration<\/h3>.*<strong>配器推介<\/strong>[\s\S]*<h4>古典唱片<\/h4>[\s\S]*<h3>Jazz<\/h3>[\s\S]*<h4>远山 · 艺人 A<\/h4>/);
+  assert.equal((await importFile(put('local/分組.md', update))).operation, 'unchanged');
+  const incomplete = update + '\n### 分類：缺少歌曲\n';
+  await assert.rejects(importFile(put('local/缺少歌曲.md', incomplete)), /子類缺少推介項目/);
+  const backlinks = exported('editorial-related')['pop/albums/album-a'].quarters;
+  assert.ok(backlinks.some(item => item.id === id && item.trackId === inferred.id));
+  assert.ok(backlinks.some(item => item.id === id && !item.trackId));
+
+  await run(['editorial', 'delete', 'quarter', id]);
+  assert.deepEqual(database.read(), updated);
+  assert.equal((await importFile(put('local/無分組.md', source))).operation, 'updated');
+  assert.equal(database.read()['editorial/quarters'][0].groups, undefined);
+  await run(['editorial', 'delete', 'quarter', id, '--confirm']);
+  const deleted = database.read();
+  assert.deepEqual(deleted['editorial/quarters'], []);
+  assert.deepEqual(deleted['editorial/selections'], []);
+  assert.deepEqual(deleted['pop/tracks'], updated['pop/tracks']);
+  assert.deepEqual(deleted['pop/albums'], first['pop/albums']);
+  await generatePublic(out, deleted, workspace);
+  assert.deepEqual(exported('editorial-related'), {});
+  assert.equal(existsSync(join(out, 'data', 'quarters', id + '.json')), false);
+});

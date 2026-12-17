@@ -21,8 +21,7 @@
   padding: 0 var(--page-gutter) var(--space-7);
 }
 .yrTop { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); min-height: var(--nav-height); border-bottom: 1px solid var(--border-default); }
-.yrTop nav { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-5); }
-.yrTop nav a { display: inline-flex; align-items: center; min-height: var(--control-height); color: var(--text-secondary); font-size: 13px; }
+.yrTop > a { display: inline-flex; align-items: center; min-height: var(--control-height); color: var(--text-secondary); font-size: 13px; }
 .yrTop > span { color: var(--text-secondary); font-size: 13px; }
 .yearControl { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); margin-block: var(--space-4); }
 .yearControl button, .yearControl select {
@@ -34,6 +33,51 @@
 }
 .yearControl button:enabled:hover, .yearControl select:hover { border-color: var(--border-hover); background: var(--bg-elevated); }
 .yearControl label { display: flex; align-items: center; gap: var(--space-2); color: var(--text-secondary); font-size: 13px; }
+.yrToc {
+  padding-block: var(--space-4);
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: end;
+}
+.yrToc p { margin: 0 0 var(--space-2); }
+.yrToc ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.yrToc a {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  text-decoration: none;
+}
+.yrToc a:hover { border-color: var(--border-hover); background: var(--bg-elevated); }
+@media (min-width: 901px) {
+  .yrLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: var(--space-6);
+  }
+  .yrToc {
+    grid-area: 1 / 2;
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-4));
+    align-self: start;
+    padding-inline-start: var(--space-4);
+    border-inline-start: 1px solid var(--border-default);
+    text-align: start;
+  }
+  .yrToc ul { display: grid; }
+  .yrContent { grid-area: 1 / 1; }
+}
 .yrHero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -111,7 +155,8 @@
   .discovery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .yrTop nav { column-gap: var(--space-3); }
+  .yrToc ul { gap: var(--space-1); }
+  .yrToc a { padding-inline: var(--space-1); }
   .yrHero, .sectionIntro, .discovery { grid-template-columns: minmax(0, 1fr); }
   .heroCovers { grid-column: auto; grid-row: auto; }
   .heroSignals, .heroPulse { margin-top: 0; }

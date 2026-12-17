@@ -1,4 +1,4 @@
-/** @typedef {{id: string, name: string, zh: string, color: string, order: number, description?: string}} GenreFamily */
+/** @typedef {{id: string, name: string, color: string, order: number, description?: string}} GenreFamily */
 /** @typedef {{id: string, name: string, aliases: string[], familyIds: string[], status: 'confirmed' | 'pending', zh?: string, description?: string}} Genre */
 /** @typedef {{families: GenreFamily[], genres: Genre[]}} GenreTaxonomy */
 

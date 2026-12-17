@@ -16,7 +16,7 @@ test('A Love Supreme counts once in Jazz, and Jazz-Funk shares one entry across 
   const { genres: sourceGenres } = preferredCommunity(load('../data/pop/community.json').filter(row => row.albumId === release.id));
   const records = [album(release.id, sourceGenres), album('fusion', ['Jazz-Funk'])];
   const { families, genres } = buildGenreCollection(records, taxonomy, records);
-  const jazz = families.get('jazz'), funk = families.get('funk');
+  const jazz = families.get('jazz'), funk = families.get('randb-soul-funk');
   assert.ok(jazz.children.filter(child => child.ids.has(release.id)).length > 1);
   assert.deepEqual([...jazz.ids], [release.id, 'fusion']);
   assert.deepEqual([...funk.ids], ['fusion']);

@@ -53,10 +53,10 @@ export function evolutionIndex(albums, taxonomy) {
   /** @type {Category[]} */
   const pending = families.get(unclassifiedId);
   const familyOptions = [...taxonomy.families, ...(pending ? [pending] : [])].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id, 'en'))
-    .map(family => ({ key: family.id, label: family.id === unclassifiedId ? '未分類（待確認）' : family.zh || family.name,
-      color: family.color || '#8f8e90', aliases: [family.name, family.zh], parents: [], count: families.get(family.id)?.ids.size ?? 0 }));
+    .map(family => ({ key: family.id, label: family.id === unclassifiedId ? '未分類（待確認）' : family.name,
+      color: family.color || '#8f8e90', aliases: [], parents: [], count: families.get(family.id)?.ids.size ?? 0 }));
   const genreOptions = [...genres.values()].map(genre => ({ key: genre.id, label: genre.name, color: categoryColor(`genre:${genre.id}`),
-    aliases: [genre.zh ?? '', ...genre.aliases], parents: parentGenreIds(genre), count: genre.ids.size })).sort(byName);
+    aliases: genre.aliases, parents: parentGenreIds(genre), count: genre.ids.size })).sort(byName);
   const children = new Map(familyOptions.map(family => [family.key, genreOptions.filter(genre => genre.parents.includes(family.key))
     .map(genre => {
       const hash = colorHash(genre.key);

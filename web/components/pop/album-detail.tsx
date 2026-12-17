@@ -15,7 +15,7 @@ function formatDate(a: Album) {
     const d = new Date(a.releaseDate);
     return Number.isNaN(d.getTime()) ? a.releaseDate : `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
 }
-export default function AlbumDetail({ a, close }: { a: Album; close: () => void }) {
+export default function AlbumDetail({ a, close, showTracks = false }: { a: Album; close: () => void; showTracks?: boolean }) {
     const dialog = useRef<HTMLDialogElement>(null);
     const related = useEditorialBacklinks();
     useEffect(() => {
@@ -29,6 +29,7 @@ export default function AlbumDetail({ a, close }: { a: Album; close: () => void 
     const yearRank = (a.ranks ?? []).find(rank => rank.scope === 'year');
     const overall = (a.ranks ?? []).find(rank => rank.scope === 'overall');
     const coverLabel = a.hasCover === false ? '暫無封面' : a.title + ' · 專輯封面';
+    const tracks = showTracks ? a.tracks : undefined;
 
     return <dialog ref={dialog} className="archiveDialog" aria-labelledby="album-detail-title" data-ambient-detail=""
         onCancel={event => { event.preventDefault(); close(); }}
@@ -58,6 +59,10 @@ export default function AlbumDetail({ a, close }: { a: Album; close: () => void 
                     <span><b>{a.durationSeconds ? Math.round(a.durationSeconds / 60) : '—'}</b>分鐘</span>
                     <span><b>{yearRank ? `#${yearRank.position}` : '—'} / {overall ? `#${overall.position}` : '—'}</b>年度 / 歷史排名</span>
                 </div>
+                {tracks && tracks.length > 0 && <>
+                    <h4 data-heading="section">曲目</h4>
+                    <ol>{tracks.map((track, index) => <li key={index}><strong>{track.title}</strong></li>)}</ol>
+                </>}
                 <h4 data-heading="section">流派 · {a.genres.length}</h4>
                 <p className="pills">{a.genres.map(genre => <i key={genre}>{genre}</i>)}</p>
                 <h4 data-heading="section">語義標籤 · {a.descriptors.length}</h4>

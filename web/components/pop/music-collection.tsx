@@ -12,7 +12,7 @@ import AlbumGrid, { type DateDirections, type SortKey } from './album-grid';
 import ArchiveFilterPanel from './archive-filter-panel';
 import { describeArchiveFilters, emptyFilters, filterArchive } from './archive-filters';
 import { CoverScatterPlot, ScatterOverview } from './collection-charts';
-import ThemeBaskets from './theme-baskets';
+import ThemeLibrary from './theme-library';
 import PopNavigation from './pop-navigation';
 import { choosePopView, popViews, readPopView, subscribeToPopView, type InternalView } from './pop-views';
 import TimeEvolution from './time-evolution';
@@ -91,13 +91,16 @@ export default function MusicCollection() {
         renderAlbums={albums => <AlbumGrid data={albums} open={setFocus} sorts={semanticSorts} setSorts={setSemanticSorts} inlineSort batchSize={24}/>}/>
       : <section data-ambient-visible={[1, 5, 7].includes(tab) ? '' : undefined} className={[3, 4, 6].includes(tab) ? 'chartSection' : undefined}>
         {tab !== 1 && <Title title={popViews[tab].title} count={data.length} total={all.length}/>}
-        {tab !== 1 && emptyMessage && <p role="status">{emptyMessage}</p>}
+        {tab !== 1 && tab !== 5 && emptyMessage && <p role="status">{emptyMessage}</p>}
         {tab === 1 && <GenreLibrary title={popViews[tab].title} all={all} data={data} ready={ready}
             filters={filterScope} taxonomy={taxonomy}
             renderAlbums={albums => <AlbumGrid data={albums} open={setFocus} sorts={genreSorts} setSorts={setGenreSorts} inlineSort/>}/>}
         {tab === 3 && <TimeEvolution all={all} data={data} open={setFocus} taxonomy={taxonomy}/>}
         {tab === 4 && <CoverScatterPlot data={data.filter(album => album.hasCover !== false)} open={setFocus}/>}
-        {tab === 5 && <ThemeBaskets data={data} open={setFocus} sorts={sorts} setSorts={setSorts}/>}
+        {tab === 5 && <ThemeLibrary data={data} ready={ready}
+            emptyMessage={albumError ? '無法載入專輯資料。請重新整理。' : emptyMessage}
+            scope={[q && `搜尋「${q}」`, filterScope.summary].filter(Boolean).join(' · ')}
+            open={setFocus} sorts={sorts} setSorts={setSorts}/>}
         {tab === 6 && <ScatterOverview data={data} open={setFocus}/>}
         {tab === 7 && <AlbumGrid data={data} open={setFocus} sorts={sorts} setSorts={setSorts} archive={{
             dateDirections,
@@ -106,7 +109,7 @@ export default function MusicCollection() {
             })),
         }}/>}
       </section>}</div>
-    {focus && <AlbumDetail a={focus} close={() => {
+    {focus && <AlbumDetail a={focus} showTracks close={() => {
         setFocus(null);
         const url = new URL(window.location.href);
         if (url.searchParams.has('album')) {

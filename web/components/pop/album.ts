@@ -27,6 +27,7 @@ export type Album = {
     cover: string;
     hasCover?: boolean;
     trackCount: number | null;
+    tracks?: { title: string; durationSeconds: number | null }[];
     avgTrackSeconds: number | null;
     visual: Record<Exclude<Metric, 'hue'>, number> & {
         dominant: {

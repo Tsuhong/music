@@ -74,28 +74,41 @@ export default function YearInMusic({ issues = [] }: { issues?: IssueSummary[] }
     {loaded && editorial}
   </main>;
   return <main className="yearReport" data-music-section="modern">
-    <header className="yrTop"><nav aria-label="年度報告章節"><Link className="backAtlas" href="/music/pop/">← 返回主圖譜</Link><a href="#highlights">年度精選</a><a href="#genres">聲音版圖</a><a href="#calendar">聆聽節奏</a><a href="#colors">封面色譜</a></nav><span>{data.length} 張專輯</span></header>
+    <header className="yrTop"><Link className="backAtlas" href="/music/pop/">← 返回主圖譜</Link><span>{data.length} 張專輯</span></header>
     <div className="bottomDock yearControl" role="group" aria-label="切換年度報告"><button disabled={!previous} onClick={()=>previous&&setYear(previous)} aria-label={previous?`切換到 ${previous} 年`:'沒有更早年份'}>←</button><label><span>年度報告</span><select value={year} onChange={e=>setYear(+e.target.value)} aria-label="選擇年份">{years.map(y=><option key={y}>{y}</option>)}</select></label><button disabled={!next} onClick={()=>next&&setYear(next)} aria-label={next?`切換到 ${next} 年`:'沒有更新年份'}>→</button></div>
-    <section className="yrHero">
-      <p className="yrKicker">THE YEAR IN ALBUMS · 年度唱片報告</p>
-      <h1 data-heading="secondary"><span lang="en">{year}</span><em>聽見這一年</em></h1>
-      <div className="heroStatement"><p>把這一年的聆聽記錄摺疊成一張聲音地圖：從最受好評的唱片，到流派的潮汐、月份的節拍與封面的集體色彩。</p><a href="#highlights">開始回顧 ↓</a></div>
-      <div className="heroStats"><div><strong>{data.length}</strong><span>張專輯</span></div><div><strong>{genres.length}</strong><span>種流派</span></div><div><strong>{totalMinutes.toLocaleString()}</strong><span>分鐘音樂</span></div><div><strong>{avgRating?.toFixed(2) ?? '—'}</strong><span>平均個人評分 / 10</span></div></div>
-      <div className="heroCovers" data-ambient-year="">{ranked.slice(0,16).map(a=><button onClick={()=>setFocus(a)} key={a.id}><CoverImage src={cover(a)} alt={a.title}/></button>)}</div>
-      <div className="heroSignals"><small>YEAR AT A GLANCE</small><div><span>年度主導流派<b>{genres[0]?.[0]??'—'}</b></span><span>聆聽高峯<b>{String(months.findIndex(x=>x.length===Math.max(...months.map(m=>m.length)))+1).padStart(2,'0')} 月</b></span><span>年度最高分<b>{best?.userRating?.toFixed(2)??'—'} · {best?.title??'—'}</b></span></div></div>
-      <div className="heroPulse"><small>LISTENING PULSE / 年度聆聽節奏</small><div>{months.map((list,i)=><span key={i}><i style={{height:`${18+list.length*6}px`}}/><b>{String(i+1).padStart(2,'0')}</b><em>{list.length}</em></span>)}</div></div>
-    </section>
+    <div className="yrLayout">
+      <nav className="yrToc" aria-labelledby="yrTocTitle">
+        <p id="yrTocTitle">頁面目錄</p>
+        <ul>
+          <li><a href="#highlights">年度精選</a></li>
+          <li><a href="#genres">聲音版圖</a></li>
+          <li><a href="#calendar">聆聽節奏</a></li>
+          <li><a href="#colors">封面色譜</a></li>
+        </ul>
+      </nav>
+      <div className="yrContent">
+        <section className="yrHero">
+          <p className="yrKicker">THE YEAR IN ALBUMS · 年度唱片報告</p>
+          <h1 data-heading="secondary"><span lang="en">{year}</span><em>聽見這一年</em></h1>
+          <div className="heroStatement"><p>把這一年的聆聽記錄摺疊成一張聲音地圖：從最受好評的唱片，到流派的潮汐、月份的節拍與封面的集體色彩。</p><a href="#highlights">開始回顧 ↓</a></div>
+          <div className="heroStats"><div><strong>{data.length}</strong><span>張專輯</span></div><div><strong>{genres.length}</strong><span>種流派</span></div><div><strong>{totalMinutes.toLocaleString()}</strong><span>分鐘音樂</span></div><div><strong>{avgRating?.toFixed(2) ?? '—'}</strong><span>平均個人評分 / 10</span></div></div>
+          <div className="heroCovers" data-ambient-year="">{ranked.slice(0,16).map(a=><button onClick={()=>setFocus(a)} key={a.id}><CoverImage src={cover(a)} alt={a.title}/></button>)}</div>
+          <div className="heroSignals"><small>YEAR AT A GLANCE</small><div><span>年度主導流派<b>{genres[0]?.[0]??'—'}</b></span><span>聆聽高峯<b>{String(months.findIndex(x=>x.length===Math.max(...months.map(m=>m.length)))+1).padStart(2,'0')} 月</b></span><span>年度最高分<b>{best?.userRating?.toFixed(2)??'—'} · {best?.title??'—'}</b></span></div></div>
+          <div className="heroPulse"><small>LISTENING PULSE / 年度聆聽節奏</small><div>{months.map((list,i)=><span key={i}><i style={{height:`${18+list.length*6}px`}}/><b>{String(i+1).padStart(2,'0')}</b><em>{list.length}</em></span>)}</div></div>
+        </section>
 
-    <section id="highlights" className="yrSection highlights"><div className="sectionIntro"><h2 data-heading="section">這一年的<br/><i>關鍵唱片</i></h2><p>按本年度最新個人評分排序，同分時參考社群評分。點擊封面可打開專輯檔案。</p></div><div className="podium">{ranked.slice(0,12).map((a,i)=><button onClick={()=>setFocus(a)} key={a.id} className={i===0?'winner':''}><span>#{i+1}</span><CoverImage src={cover(a)} alt=""/><strong>{a.title}</strong><small>{a.artist}</small><em>{a.userRating?.toFixed(2)??'—'}</em></button>)}</div></section>
+        <section id="highlights" className="yrSection highlights"><div className="sectionIntro"><h2 data-heading="section">這一年的<br/><i>關鍵唱片</i></h2><p>按本年度最新個人評分排序，同分時參考社群評分。點擊封面可打開專輯檔案。</p></div><div className="podium">{ranked.slice(0,12).map((a,i)=><button onClick={()=>setFocus(a)} key={a.id} className={i===0?'winner':''}><span>#{i+1}</span><CoverImage src={cover(a)} alt=""/><strong>{a.title}</strong><small>{a.artist}</small><em>{a.userRating?.toFixed(2)??'—'}</em></button>)}</div></section>
 
-    <section id="genres" className="yrSection genreStory"><div className="sectionIntro light"><h2 data-heading="section">聲音版圖</h2><p>{year} 年的流派不是一份榜單，而是一組彼此重疊的大陸。</p></div><div className="genreBars">{genres.slice(0,12).map(([g,n],i)=><div key={g}><span>{String(i+1).padStart(2,'0')}</span><b>{g}</b><i><u style={{background:chartColor(g),width:`${Number(n)/Number(genres[0]?.[1]||1)*100}%`}}/></i><em>{n}</em></div>)}</div><div className="moodCloud"><span>年度氣質</span>{moods.map(([m,n])=><b key={m}>{m}<sup>{n}</sup></b>)}</div></section>
+        <section id="genres" className="yrSection genreStory"><div className="sectionIntro light"><h2 data-heading="section">聲音版圖</h2><p>{year} 年的流派不是一份榜單，而是一組彼此重疊的大陸。</p></div><div className="genreBars">{genres.slice(0,12).map(([g,n],i)=><div key={g}><span>{String(i+1).padStart(2,'0')}</span><b>{g}</b><i><u style={{background:chartColor(g),width:`${Number(n)/Number(genres[0]?.[1]||1)*100}%`}}/></i><em>{n}</em></div>)}</div><div className="moodCloud"><span>年度氣質</span>{moods.map(([m,n])=><b key={m}>{m}<sup>{n}</sup></b>)}</div></section>
 
-    <section id="calendar" className="yrSection calendarStory"><div className="sectionIntro"><h2 data-heading="section">十二個月，<br/>十二種節拍</h2><p>按實際聆聽日期分組。每個方塊代表一次聆聽。</p></div><div className="monthChart">{months.map((list,i)=><div key={i} className={list.length===Math.max(...months.map(x=>x.length))?'peak':''}><header><b>{String(i+1).padStart(2,'0')}</b><span>{list.length} 張</span></header><div>{list.map(({album, event})=><button key={event.id} onClick={()=>setFocus(album)} aria-label={album.title}/>)}</div><small>{['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][i]}</small></div>)}</div></section>
+        <section id="calendar" className="yrSection calendarStory"><div className="sectionIntro"><h2 data-heading="section">十二個月，<br/>十二種節拍</h2><p>按實際聆聽日期分組。每個方塊代表一次聆聽。</p></div><div className="monthChart">{months.map((list,i)=><div key={i} className={list.length===Math.max(...months.map(x=>x.length))?'peak':''}><header><b>{String(i+1).padStart(2,'0')}</b><span>{list.length} 張</span></header><div>{list.map(({album, event})=><button key={event.id} onClick={()=>setFocus(album)} aria-label={album.title}/>)}</div><small>{['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][i]}</small></div>)}</div></section>
 
-    <section id="colors" className="yrSection colorStory"><div className="sectionIntro"><h2 data-heading="section">這一年，<br/><i>是什麼顏色？</i></h2><p>依據每張封面的強調色相排序，生成屬於 {year} 的唱片色譜。每張封面右下角的圓點是從該封面提取出的強調色。</p></div><div className="spectrum">{colorSorted.map(a=><button key={a.id} onClick={()=>setFocus(a)} style={{background:accent(a).hex,flexGrow:1+Math.round(a.visual.colorfulness/25)}} aria-label={a.title}/>)}</div><div className="colorCovers">{colorSorted.map(a=><button key={a.id} onClick={()=>setFocus(a)} style={{'--c':accent(a).hex} as React.CSSProperties}><CoverImage src={cover(a)} alt=""/><span>{a.title}</span><i/></button>)}</div></section>
+        <section id="colors" className="yrSection colorStory"><div className="sectionIntro"><h2 data-heading="section">這一年，<br/><i>是什麼顏色？</i></h2><p>依據每張封面的強調色相排序，生成屬於 {year} 的唱片色譜。每張封面右下角的圓點是從該封面提取出的強調色。</p></div><div className="spectrum">{colorSorted.map(a=><button key={a.id} onClick={()=>setFocus(a)} style={{background:accent(a).hex,flexGrow:1+Math.round(a.visual.colorfulness/25)}} aria-label={a.title}/>)}</div><div className="colorCovers">{colorSorted.map(a=><button key={a.id} onClick={()=>setFocus(a)} style={{'--c':accent(a).hex} as React.CSSProperties}><CoverImage src={cover(a)} alt=""/><span>{a.title}</span><i/></button>)}</div></section>
 
-    <section className="yrSection discovery"><div><h2 data-heading="section">被低估的<br/>隱藏寶石</h2><p>評分人數少於 500，卻在小範圍聽眾中獲得高分的唱片。</p></div><div>{hidden.map(a=><button key={a.id} onClick={()=>setFocus(a)}><CoverImage src={cover(a)} alt=""/><span><b>{a.title}</b><small>{a.artist}</small></span><em>{a.communityRating?.toFixed(2)}</em></button>)}</div><aside><b>語言切面</b>{languages.map(([l,n])=><p key={l}><span>{l}</span><i style={{width:`${Number(n)/data.length*100}%`}}/><em>{n}</em></p>)}</aside></section>
-    {editorial}
+        <section className="yrSection discovery"><div><h2 data-heading="section">被低估的<br/>隱藏寶石</h2><p>評分人數少於 500，卻在小範圍聽眾中獲得高分的唱片。</p></div><div>{hidden.map(a=><button key={a.id} onClick={()=>setFocus(a)}><CoverImage src={cover(a)} alt=""/><span><b>{a.title}</b><small>{a.artist}</small></span><em>{a.communityRating?.toFixed(2)}</em></button>)}</div><aside><b>語言切面</b>{languages.map(([l,n])=><p key={l}><span>{l}</span><i style={{width:`${Number(n)/data.length*100}%`}}/><em>{n}</em></p>)}</aside></section>
+        {editorial}
+      </div>
+    </div>
     <footer><span>{year} 年度唱片報告 · 基於收藏數據生成</span><Link href="/music/pop/">← 返回音樂數據圖譜</Link></footer>
     {focus&&<AlbumDetail a={{...focus,cover:cover(focus)}} close={()=>setFocus(null)}/>}
   </main>;

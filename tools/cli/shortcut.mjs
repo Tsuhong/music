@@ -14,11 +14,12 @@ import { genreUsage, runGenreTaxonomy } from './genre-taxonomy.mjs';
 
 const aliases = { h: 'help', i: 'import', f: 'find', e: 'edit', g: 'genre', rm: 'delete', c: 'check', d: 'dev', b: 'build',
   st: 'status', dt: 'diff', s: 'sync', p: 'publish' };
+const importSources = { d: 'douban', douban: 'douban', r: 'rym', rym: 'rym', c: 'apple-classical', 'apple-classical': 'apple-classical' };
 const usage = [
   '在 PowerShell 使用 .\\m.cmd，在 Git Bash、Linux 或 macOS 使用 ./m。',
   '  m help / h                                  顯示用法',
-  '  m import / i [檔案...]                       匯入 local/inbox 的豆瓣和 RYM SingleFile',
-  '    i d / i r 限定來源   --dry-run 預覽   --detail 顯示變更',
+  '  m import / i [檔案...]                       匯入豆瓣、RYM 和 Apple Music Classical SingleFile',
+  '    i d / i r / i c 限定來源   --dry-run 預覽   --detail 顯示變更',
   '    豆瓣逐項選擇更新、新建或跳過，最後確認寫入',
   '    --no-cover 停用封面   --replace-cover 允許替換封面',
   '  m find / f 關鍵字或ID [--table 資料表]',
@@ -33,7 +34,7 @@ const usage = [
   '  m dev / d   | build / b                      啟動網站預覽或構建',
   '  m refresh                                   重新產生開發網站的公開資料',
   '  m status / st | diff / dt                    查看 Git 狀態與發布範圍差異',
-  '  m sync / s   | publish / p [--confirm]        快進同步或核對後發布',
+  '  m sync / s   | publish / p [--confirm]        快進同步或核對後發布 data/ 變更',
   '  m editorial help                            查看評論、季度推介、圖片及草稿指令',
   '  npm run music -- --help                     進階資料表、封面、匯入及復原指令',
   '',
@@ -49,6 +50,7 @@ const forms = {
 };
 const editorialForms = {
   list: [0, 0], open: [1, 2], 'open-key': [1, 1], import: [1, 1, 'key target new'], export: [1, 1], save: [1, 1],
+  'import-quarter': [1, 1],
   relate: [3, 3, 'role'], track: [3, 3, 'album'], select: [4, 4], image: [2, 2, 'cover source selection track'],
   preview: [1, 1], publish: [1, 1, 'confirm'], 'delete-draft': [1, 1, 'confirm'], delete: [2, 2, 'detach confirm']
 };
@@ -140,10 +142,10 @@ export async function runShortcut(argv, io) {
     switch (command) {
       case 'help': return io.print(usage);
       case 'import': {
-        const source = ['d', 'douban'].includes(first) ? 'douban' : ['r', 'rym'].includes(first) ? 'rym' : null;
+        const source = Object.hasOwn(importSources, first) ? importSources[first] : null;
         exclusive(values['no-cover'], values['replace-cover']);
         exclusive(values['dry-run'], values.confirm);
-        return await importSession(source ? [source] : ['douban', 'rym'], source ? rest : positionals, values, io);
+        return await importSession(source ? [source] : ['douban', 'rym', 'apple-classical'], source ? rest : positionals, values, io);
       }
       case 'find': return findMusic(first, values, io);
       case 'edit':
@@ -172,7 +174,7 @@ export async function runShortcut(argv, io) {
       case 'publish': {
         const { branch, candidate, pendingCommits, remote, revision, upstream } = git.publicationPreview();
         io.json({ branch, candidate, pendingCommits, remote });
-        if (!await io.confirm('確認發布以上資料檔、封面及待推送提交？', values.confirm)) return;
+        if (!await io.confirm('確認發布以上 data/ 變更及待推送提交？', values.confirm)) return;
         const result = git.publish(revision, upstream);
         return io.json({ ...result, message: traditionalChinese(result.message) });
       }

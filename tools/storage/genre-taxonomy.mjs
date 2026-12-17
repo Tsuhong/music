@@ -2,6 +2,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { genreKey } from '../../shared/utils/genre-taxonomy.mjs';
 
+export const genreTaxonomyFiles = {
+  families: 'data/taxonomy/genre-families.json',
+  mapping: 'data/taxonomy/genre-mapping.json'
+};
+
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const optionalText = value => value === undefined || typeof value === 'string';
 const slug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
@@ -11,7 +16,7 @@ export function validateGenreTaxonomy({ families, genres }) {
   if (!Array.isArray(families) || !Array.isArray(genres)) fail('家族和映射皆須為陣列。');
   const familyIds = new Set();
   for (const family of families) {
-    if (!family || !slug(family.id) || !text(family.name) || !text(family.zh) ||
+    if (!family || !slug(family.id) || !text(family.name) ||
         !/^#[\da-f]{6}$/i.test(family.color) || !Number.isSafeInteger(family.order) ||
         !optionalText(family.description)) fail(`家族格式無效：${family?.id}`);
     if (familyIds.has(family.id)) fail(`家族 ID 重複：${family.id}`);
@@ -39,11 +44,11 @@ export function validateGenreTaxonomy({ families, genres }) {
 }
 
 export function genreMappingPath(workspace) {
-  return join(workspace, 'data', 'taxonomy', 'genre-mapping.json');
+  return join(workspace, genreTaxonomyFiles.mapping);
 }
 
 export function readGenreTaxonomy(workspace) {
-  const familyFile = join(workspace, 'data', 'taxonomy', 'genre-families.json');
+  const familyFile = join(workspace, genreTaxonomyFiles.families);
   const mappingFile = genreMappingPath(workspace);
   if (!existsSync(familyFile) && !existsSync(mappingFile)) return { families: [], genres: [] };
   const read = file => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));

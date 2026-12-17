@@ -48,7 +48,58 @@ npm run build
 
 `--source` 須符合 Markdown 內解析出的圖片路徑，例如 `![唱片](images/cover.png)`。單獨執行 `editorial image` 會儲存圖片並回傳 `/covers/editorial/<sha256>.webp`，可以填入題圖 `cover` 或 Markdown 圖片連結。題圖圖注寫在 `coverCaption`。`editorial preview` 產生本機 HTML，核對終端顯示的遺漏圖片及瀏覽器中的正文後確認公開。
 
-季度推介的 Git Bash 範例
+### 季度 Markdown 匯入
+
+將下列內容存成 UTF-8 `.md` 檔案，並把名稱換成實際推介的音樂。`quarter` 使用 `YYYY-spring`、`YYYY-summer`、`YYYY-autumn` 或 `YYYY-winter`，冬季以 12 月所在的年份記錄。`title` 和編者按可省略。
+
+```markdown
+---
+quarter: 2026-autumn
+title: 秋日聆聽
+---
+
+這一季的編者按。
+
+## 專輯
+
+### Orchestration
+
+這個子類的推介文字。
+
+### 唱片名稱 - 藝人名稱
+
+這張唱片的推薦文字。
+
+### Jazz
+
+這個子類的推介文字。
+
+### 另一張唱片 - 藝人名稱
+
+另一張唱片的推薦文字。
+
+## 單曲
+
+### 曲名 - 藝人名稱
+專輯：唱片名稱 - 藝人名稱
+
+這首曲目的推薦文字。
+```
+
+```powershell
+.\m.cmd editorial import-quarter "local/秋季推介.md"
+.\m.cmd editorial delete quarter 2026-autumn
+```
+
+- 在 `## 專輯` 或 `## 單曲` 下，可用 `### 子類名稱` 加上子類推介語，接著寫該類的推介項目，直到下一個子類或二級標題。若子類名稱同時是曲庫裡的唱片名稱，或包含 ` - `／` — `，請寫成 `### 分類：子類名稱`。
+- 每項推介用 `### 名稱 - 藝人` 或 `### 名稱 — 藝人`，下方接 Markdown 推薦文字。專輯也可直接用唯一的唱片名稱，或填 `pop/albums/唱片ID` 或 `classical/releases/唱片ID`。有歧義時可加上藝人或使用 ID。
+- 單曲以曲名和藝人配對，曲庫裡缺少時會自動建立。可在推薦文字前加一行 `專輯：` 指定所屬現代音樂專輯。省略時，若只有一張同藝人專輯收錄這首曲目，就會自動關聯。同一期推介多個同名版本時，請各自指定所屬專輯。
+- 同一個 `quarter` 再次匯入時，會以檔案更新主題、編者按和推介順序，並移除檔案中已刪去的選條。重匯相同內容會回報 `unchanged`。刪除一期會移除該期推介和選條，已入庫的音樂會保留。
+- 直接匯入的 Markdown 圖片可引用已入庫的 `/covers/editorial/…webp`。需要上傳新圖或手動調整題圖時，可使用下方草稿指令。
+
+### 季度草稿編輯
+
+以下是 Git Bash 範例。
 
 ```bash
 ./m editorial open quarter

@@ -101,6 +101,16 @@ function duration(raw) {
   return null;
 }
 
+function displayedDuration(page) {
+  for (const total of elements(page, node => hasClass(node, 'tracklist_total_length') || hasClass(node, 'tracklist_total'))) {
+    // SingleFile can retain an empty total from a hidden layout before the populated one.
+    const time = /\b\d+:\d{2}(?::\d{2})?\b/.exec(labelText(total))?.[0];
+    const seconds = duration(time);
+    if (seconds > 0) return seconds;
+  }
+  return null;
+}
+
 function releaseTracks(page) {
   const tracks = [];
   for (const row of elements(page, node => node.tagName === 'li' && ancestor(node, parent => attribute(parent, 'id') === 'tracks'))) {
@@ -158,11 +168,9 @@ export function parseSingleFile(content, diagnostic) {
   const releaseDate = labelText(rows.get('released')) || property('datePublished');
   const year = /\b(\d{4})\b/.exec(releaseDate ?? '')?.[1];
   const tracks = releaseTracks(page);
-  const total = firstElement(page, node => hasClass(node, 'tracklist_total_length') || hasClass(node, 'tracklist_total'));
-  const displayedTotal = /\b\d+:\d{2}(?::\d{2})?\b/.exec(labelText(total))?.[0];
   const trackSum = tracks.length && tracks.every(track => track.durationSeconds !== null)
     ? tracks.reduce((sum, track) => sum + track.durationSeconds, 0) : null;
-  const seconds = duration(property('duration')) ?? duration(labelText(rows.get('length'))) ?? duration(displayedTotal) ?? trackSum;
+  const seconds = duration(property('duration')) ?? duration(labelText(rows.get('length'))) ?? displayedDuration(page) ?? trackSum;
   const count = pageNumber(property('numTracks'), true) || tracks.length || null;
   const genres = container => new Set(Array.from(elements(page, node => node.tagName === 'a' &&
     hasClass(node, 'genre') && ancestor(node, parent => hasClass(parent, container))), node => labelText(node)).filter(Boolean));

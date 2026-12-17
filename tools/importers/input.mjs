@@ -5,6 +5,7 @@ import { clean, doubanRecord, numberValue } from './douban/records.mjs';
 import { doubanCsv, doubanHtml } from './douban/exports.mjs';
 import { parseSingleFile } from './rym/singlefile.mjs';
 import { attribute, firstElement, htmlDocument, savedPageUrl } from './html.mjs';
+import { appleClassicalPage } from './apple-classical/singlefile.mjs';
 
 export const inputLimit = 40 * 1024 * 1024;
 
@@ -52,6 +53,7 @@ function rymRecord(raw) {
 
 export function singleFileSource(content) {
   const sourceFor = value => {
+    if (appleClassicalPage(value)) return 'apple-classical';
     const host = URL.parse(value ?? '')?.hostname;
     return host === 'music.douban.com' ? 'douban' : host === 'rateyourmusic.com' ? 'rym' : null;
   };

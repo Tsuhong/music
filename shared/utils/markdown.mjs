@@ -30,6 +30,14 @@ function tokensFor(source, env = {}) {
   return markdown.parse(source ?? '', env);
 }
 
+export function markdownHeadings(source) {
+  const tokens = tokensFor(source);
+  return tokens.flatMap((token, index) => token.type === 'heading_open' && token.level === 0 ? [{
+    level: Number(token.tag.slice(1)), title: tokens[index + 1].content,
+    start: token.map[0], end: token.map[1]
+  }] : []);
+}
+
 export function markdownImages(source) {
   return [...new Set(tokensFor(source).flatMap(token => (token.children ?? [])
     .filter(child => child.type === 'image').map(child => child.attrGet('src'))))];

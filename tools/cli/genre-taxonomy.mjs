@@ -67,15 +67,9 @@ async function acceptSuggestions(options, print, confirm) {
   print(`已確認 ${suggested.length} 筆流派映射。`);
 }
 
-function run(command, selector, options, print) {
+function run(command, selector, options, print, database) {
   const { families, genres } = readGenreTaxonomy(root);
-  if (command === 'families') {
-    for (const family of [...families].sort((a, b) => a.order - b.order)) {
-      print(`${family.id}\t${family.name}\t${family.zh}`);
-    }
-    return;
-  }
-  const names = sourceGenres(storage.read());
+  const names = sourceGenres(database);
   let mapping = includeGenres(genres, names);
 
   if (command === 'validate') {
@@ -154,8 +148,15 @@ export async function runGenreTaxonomy(args, { print = console.log, confirm = co
     if (command === 'help') return print(genreUsage);
   }
 
-  if (command !== 'sync' && command !== 'set') return run(command, selector, options, print);
-  return withMappingLock(() => run(command, selector, options, print));
+  if (command === 'families') {
+    const { families } = readGenreTaxonomy(root);
+    for (const family of [...families].sort((a, b) => a.order - b.order)) {
+      print(`${family.id}\t${family.name}`);
+    }
+    return;
+  }
+  if (command !== 'sync' && command !== 'set') return run(command, selector, options, print, storage.read());
+  return withMappingLock(() => storage.withSnapshot(database => run(command, selector, options, print, database)));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) try {

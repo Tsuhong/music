@@ -2,12 +2,12 @@ import { genreKey, genreNames, includeGenres } from './genre-taxonomy.mjs';
 
 /** @typedef {import('./genre-taxonomy.mjs').Genre} Genre */
 /** @typedef {{id: string, genres: string[], descriptors: string[], artist: string | null, year: number | null, userRating: number | null}} GenreAlbum */
-/** @typedef {{id: string, name: string, zh?: string, description?: string, ids: Set<string>}} Entry */
+/** @typedef {{id: string, name: string, description?: string, ids: Set<string>}} Entry */
 /** @typedef {Genre & Entry} GenreEntry */
 /** @typedef {import('./genre-taxonomy.mjs').GenreFamily & Entry & {children: GenreEntry[]}} FamilyEntry */
 
 export const unclassifiedId = ':unclassified';
-const unclassified = { id: unclassifiedId, name: '未分類', zh: '', color: '', order: Infinity };
+const unclassified = { id: unclassifiedId, name: '未分類', color: '', order: Infinity };
 
 /**
  * @template {GenreAlbum} Album

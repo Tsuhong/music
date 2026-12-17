@@ -80,12 +80,12 @@ export async function generatePublic(dir = join(root, 'web', 'public'), db = sto
   }
   const classical = {
     composers: db['classical/composers'].map(({ id, name, born, died, notes }) => ({ id, name, born, died, notes: traditionalChinese(notes) })),
-    works: db['classical/works'].map(({ id, title, composerId, catalogNumber, year, form, notes }) =>
-      ({ id, title, composerId, catalogNumber, year, form: traditionalChinese(form), notes: traditionalChinese(notes) })),
-    recordings: db['classical/recordings'].map(({ id, title, workIds, performers, conductor, ensemble, recordedOn, notes }) =>
-      ({ id, title, workIds, performers, conductor, ensemble, recordedOn, notes: traditionalChinese(notes) })),
-    releases: db['classical/releases'].map(({ id, title, recordingIds, label, catalogNumber, releasedOn, notes }) =>
-      ({ id, title, recordingIds, label, catalogNumber, releasedOn, notes: traditionalChinese(notes), cover: exportCover('classical', id) })),
+    works: db['classical/works'].map(({ id, title, composerId, composerName, catalogNumber, year, form, notes }) =>
+      ({ id, title, composerId, composerName, catalogNumber, year, form: traditionalChinese(form), notes: traditionalChinese(notes) })),
+    recordings: db['classical/recordings'].map(({ id, title, workIds, performers, composerName, conductor, ensemble, recordedOn, notes }) =>
+      ({ id, title, workIds, performers, composerName, conductor, ensemble, recordedOn, notes: traditionalChinese(notes) })),
+    releases: db['classical/releases'].map(({ id, title, artists, recordingIds, label, catalogNumber, releasedOn, notes }) =>
+      ({ id, title, artists: artists ?? [], recordingIds, label, catalogNumber, releasedOn, notes: traditionalChinese(notes), cover: exportCover('classical', id) })),
     listening: db['classical/listening'].map(row => ({ ...forRecord(row), target: { kind: row.target.kind, id: row.target.id } }))
   };
   writeData('albums.json', albums);

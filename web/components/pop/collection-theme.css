@@ -42,8 +42,7 @@
 .popArchive .archiveSearch button { white-space: nowrap; }
 .popArchive .filterButton { grid-area: auto; white-space: nowrap; }
 .popArchive :is(.filterButton, .archiveSearch button, .archiveFilterPanel button, .sorter button, .expandButton, .viewSwitch button,
-  .tagTools button, .axes button, .genreDirectory button, .basketDirectory button,
-  .choiceCloud button, .redraw) {
+  .tagTools button, .axes button, .genreDirectory button, .choiceCloud button, .redraw) {
   padding: 0 var(--space-3);
   min-height: var(--control-height);
   border: 1px solid var(--border-control);
@@ -54,8 +53,7 @@
   transition: color var(--motion-feedback), background-color var(--motion-feedback), border-color var(--motion-feedback);
 }
 .popArchive :is(.filterButton, .archiveSearch button, .archiveFilterPanel button, .sorter button, .expandButton, .viewSwitch button,
-  .tagTools button, .axes button, .genreDirectory button, .basketDirectory button,
-  .choiceCloud button, .redraw):not(.active):hover { border-color: var(--border-hover); background: var(--bg-elevated); }
+  .tagTools button, .axes button, .genreDirectory button, .choiceCloud button, .redraw):not(.active):hover { border-color: var(--border-hover); background: var(--bg-elevated); }
 .popArchive :is(button.active, button.picked) {
   border-color: var(--border-active) !important;
   color: var(--text-emphasis) !important;
@@ -109,22 +107,6 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .popArchive .grid > button:hover .albumCover img { transform: scale(1.025); }
 }
-.popArchive .basketPanel .baskets > article {
-  background: transparent;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-control);
-  min-width: 0;
-  transform: none;
-  padding: var(--space-4);
-  overflow-wrap: anywhere;
-}
-.popArchive .basketPanel .baskets > article header { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); }
-.popArchive .basketPanel .baskets > article header b { font-size: clamp(16px, 2vw, 22px); }
-.popArchive .basketPanel .baskets > article.active {
-  border-color: var(--border-active);
-  background: var(--state-active);
-}
-.popArchive :is(.basketPanel) { border-top-width: 1px; }
 .popArchive .chartSection:not(:has(.evolutionPage)) { padding: var(--space-7) 0 var(--space-8) !important; }
 .popArchive .chartSection > .plot { height: clamp(340px, 60dvh, 610px); min-height: 0; margin: 64px 16px 50px 42px; }
 .popArchive .plot { border-color: var(--border-control); background-image: linear-gradient(var(--chart-grid) 1px, transparent 1px), linear-gradient(90deg, var(--chart-grid) 1px, transparent 1px); }
@@ -132,14 +114,14 @@
 .popArchive .plot > button:hover { z-index: 5; scale: 1.12; transform: translate(-50%,50%); }
 .popArchive .plot .axisY, .popArchive .plot .axisX { color: var(--text-secondary); }
 .popArchive .animatedPlot > button, .popArchive .covers > button { transition-duration: var(--motion-cover); }
-.popArchive :is(.sorter, .genreDirectory, .tagTools, .viewSwitch, .axes, .basketDirectory) {
+.popArchive :is(.sorter, .genreDirectory, .tagTools, .viewSwitch, .axes) {
   max-width: 100%;
 }
 @media (min-width: 1181px) and (orientation: landscape) {
-  .popArchive .pageSurface > section:has(.genreDirectory, .tagTools, .basketDirectory, .viewSwitch, .axes, .sorter):not(:has(.evolutionPage)) {
+  .popArchive .pageSurface > section:has(.genreDirectory, .tagTools, .viewSwitch, .axes, .sorter):not(:has(.evolutionPage)) {
     padding-inline-start: 270px !important;
   }
-  .popArchive .pageSurface > section:has(> .sorter):not(:has(.genreDirectory, .basketDirectory, .tagTools)) { padding-inline-start: 224px !important; }
+  .popArchive .pageSurface > section:has(> .sorter):not(:has(.genreDirectory, .tagTools)) { padding-inline-start: 224px !important; }
 }
 @media (max-width: 1280px) {
   .popArchive .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }

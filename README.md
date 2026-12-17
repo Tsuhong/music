@@ -9,7 +9,7 @@ Music 是設有現代音樂、古典音樂、評論和季度推介的個人收�
 | 完整命令 | 簡寫 | 操作 |
 | --- | --- | --- |
 | `m help` | `m h` | 查閱旗標及範例 |
-| `m import` | `m i` | 匯入 `local/inbox/` 的豆瓣與 RYM SingleFile |
+| `m import` | `m i` | 匯入 `local/inbox/` 的豆瓣、RYM 和 Apple Music Classical SingleFile |
 | `m import douban [檔案...]` | `m i d` | 預覽、核對與匯入豆瓣 |
 | `m import rym [檔案...]` | `m i r` | 匯入 RYM 並補缺失的內嵌封面 |
 | `m find 關鍵字或ID` | `m f` | 查找專輯及聆聽摘要 |
@@ -52,9 +52,17 @@ Git Bash、Linux 或 macOS 範例
 
 開發入口為 [公開網站預覽](http://localhost:3001/music/music/)，實際路徑取決於 `config/music.json` 的 `basePath`。開發伺服器已開啟時，在另一個終端執行 `m refresh`，完成後重新整理瀏覽器。Windows 可雙擊 `start-web.cmd`。構建完成後可用 `npm run start` 預覽靜態產物。
 
-## 匯入豆瓣與 RYM
+## 匯入 SingleFile
 
-把豆瓣音樂和 RYM 發行頁的 SingleFile HTML／HTM 放進 `local/inbox/`，執行 `m i`。Windows 也可執行 `import-singlefile.cmd`。可指定個別檔案，單檔上限為 40 MiB。`--dry-run` 預覽，`--detail` 顯示逐欄差異。
+把 SingleFile HTML／HTM 放進 `local/inbox/`，執行 `m i`。Windows 也可執行 `import-singlefile.cmd`。可指定個別檔案，單檔上限為 40 MiB。`--dry-run` 預覽，`--detail` 顯示逐欄差異。
+
+### Apple Music Classical
+
+在 Apple Music Classical 收藏庫先打開要匯入的唱片、作品、錄音或作曲家，再用 SingleFile 儲存。每份快照只匯入右側詳情中的一筆條目。PowerShell 可執行 `.\m.cmd i c --dry-run "唱片.html" "作品.html" "錄音.html" "作曲家.html"`，確認後移除 `--dry-run` 寫入。省略檔名會掃描 `local/inbox/`。重匯相同條目會沿用識別碼，並補上詳情中的缺漏資料。
+
+唱片可匯入內嵌封面。`--no-cover` 略過封面，`--replace-cover` 允許替換現有封面。已開啟開發網站時，完成後執行 `m refresh` 並重新整理古典音樂頁。
+
+### 豆瓣與 RYM
 
 豆瓣匯入須在互動終端執行。每個解析成功的條目都可選擇更新既有專輯、新建或跳過，古典唱片可選擇跳過。更新時，已綁定的豆瓣 ID 會指向原專輯，其他條目可用專輯名、藝人或 ID 搜尋可綁定的專輯。選完後核對整批摘要，再確認一次寫入。輸入 `q` 可在選擇途中取消整批匯入。
 
@@ -78,7 +86,7 @@ RYM 匯入會依已綁定的平台 ID 更新既有專輯。首次遇到另一平
 
 `m editorial import "評論 草稿.md"` 可讀取 UTF-8 Markdown 與 YAML front matter。匯入時若找到相似內容，請用 `--key` 選現有草稿、`--target` 選公開評論或用 `--new` 新建。支援 `title`、`subtitle`、`date`、`category`、`tags`、`excerpt`、`slug` 和 `id`，分類為 `modern`、`classical`、`mixed` 或 `essay`。
 
-`m editorial open quarter` 建立季度草稿。草稿 JSON 可選擇展出的專輯與單曲、排列順序、補推薦文字及關聯評論。匯入圖片、設定題圖、預覽與確認公開的完整指令見[維護文件](docs/maintenance.md#評論與季度推介)。公開內容先寫入正式資料，隨下一次 Git 發布上線。
+`m editorial import-quarter "季度推介.md"` 依檔案內的 `quarter` 建立或更新推介，自動配對曲庫專輯及建立單曲。用 `m editorial delete quarter YYYY-season` 刪除一期。輸入範例見[季度 Markdown 匯入](docs/maintenance.md#季度-markdown-匯入)。正式資料隨下一次 Git 發布上線。
 
 ## GitHub Pages 設定與發布
 
@@ -87,7 +95,9 @@ RYM 匯入會依已綁定的平台 ID 更新既有專輯。首次遇到另一平
 3. 設定 GitHub 的 SSH 或 HTTPS 遠端及驗證方式，啟用 `main`，審查後推送首次程式碼提交。
 4. 在 GitHub 倉庫的 Pages 設定選 **GitHub Actions**。 [GitHub Pages 設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-日常以 `m status` 檢視狀態，`m diff` 核對正式資料差異，`m sync` 快進同步。`m publish` 會列出候選資料檔、封面及待推送提交，輸入 `y` 後發布。推送成功後依終端提供的 Actions 連結查看部署進度。原有 `npm run sync` 和 `npm run publish` 進階入口也可使用。
+日常以 `m status` 檢視狀態，`m diff` 核對 `data/` 變更，`m sync` 快進同步。`m publish` 會列出 `data/` 內的新增、修改、刪除及待推送提交，輸入 `y` 後發布。Git 忽略規則仍然適用。推送成功後依終端提供的 Actions 連結查看部署進度。原有 `npm run sync` 和 `npm run publish` 進階入口也可使用。
+
+`data/` 以外的工作目錄修改和暫存內容會保留。若要發布 `tests/` 等其他變更，先以 `git status` 核對暫存區，提交要發布的檔案，再執行 `git push origin main`。如果本機已有包含 `data/` 以外路徑的未推送提交，請先核對並手動推送該提交，再執行 `m publish`。
 
 - [資料字典](docs/data.md)
 - [維護和故障復原](docs/maintenance.md)

@@ -1,4 +1,5 @@
 import { headingLanguage } from '../../../shared/utils/heading-language.mjs';
+import { groupQuarterSelections } from '../../../shared/utils/editorial.mjs';
 import Link from 'next/link';
 import CoverImage from '@/components/common/cover-image';
 import { type Issue, type IssueSummary, type Selection } from '@/lib/editorial';
@@ -6,16 +7,17 @@ import { albumUrl, editorialBase, musicUrl, quarterUrl, reviewUrl } from '@/lib/
 import { renderMarkdown } from '../../../shared/utils/markdown.mjs';
 import QuarterPicker from './quarter-picker';
 
-function Entry({ row }: { row: Selection }) {
+function Entry({ row, grouped }: { row: Selection; grouped: boolean }) {
   const duration = row.durationSeconds;
   const meta = [row.artist, row.year, row.genres?.join(' / '),
     duration && Math.floor(duration / 60) + ':' + String(duration % 60).padStart(2, '0')].filter(Boolean);
   const href = row.kind !== 'pop/tracks' && musicUrl(row);
+  const Heading = grouped ? 'h4' : 'h3';
   const { html } = renderMarkdown(row.recommendationMarkdown, { assetPrefix: editorialBase, namespace: 'selection-' + row.selectionId });
   return <article className="galleryEntry">
     <figure><CoverImage src={editorialBase + (row.cover ?? '/cover-placeholder.svg')} alt={row.cover ? row.title + ' · 封面' : ''} loading="lazy" /></figure>
     <div className="galleryCopy">
-      <h3 className="musicName" lang={headingLanguage(row.title)}>{href ? <Link href={href}>{row.title}</Link> : row.title}</h3>
+      <Heading className="musicName" lang={headingLanguage(row.title)}>{href ? <Link href={href}>{row.title}</Link> : row.title}</Heading>
       {!!meta.length && <p className="editorialMeta">{meta.join(' · ')}</p>}
       {!!row.composers?.length && <p className="editorialMeta">作曲 · {row.composers.join('、')}</p>}
       {row.album && <p className="editorialMeta">所屬專輯 · <Link href={albumUrl(row.album.id)}>{row.album.title}</Link></p>}
@@ -54,7 +56,18 @@ export default function QuarterGallery({ issue, archive, landing = false }: {
     {(['albums', 'tracks'] as const).map(section => <section className={'gallerySection gallery-' + section} id={section} key={section}>
       <h2 data-heading="section">{section === 'albums' ? '專輯' : '單曲'} <span lang="en">{section === 'albums' ? 'Albums' : 'Tracks'}</span></h2>
       {issue.sections[section].length === 0 && <p className="editorialEmpty">本期沒有{section === 'albums' ? '專輯' : '單曲'}推介。</p>}
-      <div className="galleryRows">{issue.sections[section].map(row => <Entry key={row.selectionId} row={row} />)}</div>
+      {groupQuarterSelections(issue.sections[section], issue.groups, row => row.selectionId).map(({ heading, selections }) => {
+        const rows = <div className="galleryRows" key={selections[0].selectionId}>
+          {selections.map(row => <Entry key={row.selectionId} row={row} grouped={Boolean(heading)} />)}
+        </div>;
+        if (!heading) return rows;
+        const { html } = renderMarkdown(heading.recommendationMarkdown, { assetPrefix: editorialBase, namespace: 'group-' + heading.firstSelectionId });
+        return <section className="galleryGroup" key={heading.firstSelectionId}>
+          <h3 data-heading="section" lang={headingLanguage(heading.title)}>{heading.title}</h3>
+          {html && <div className="editorialMarkdown" dangerouslySetInnerHTML={{ __html: html }} />}
+          {rows}
+        </section>;
+      })}
     </section>)}
     <nav className="quarterArchive" aria-label="季度推介歸檔">
       <h2 data-heading="section">往期歸檔</h2>

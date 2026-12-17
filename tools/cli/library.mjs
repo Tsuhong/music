@@ -27,7 +27,7 @@ export function lookup(db, table, search) {
       return entry && (entry.id === query || entry.url && (platformUrl(entry.url) === platformUrl(search) ||
         source === 'douban' && /^\d+$/.test(query) && platformUrl(entry.url).endsWith('/' + query)));
     })) return true;
-    return [row.title, row.artist, row.name, row.catalogNumber, ...(row.performers ?? [])]
+    return [row.title, row.artist, row.name, row.composerName, row.catalogNumber, ...(row.performers ?? []), ...(row.artists ?? [])]
       .some(value => value != null && fold(value).includes(query));
   });
 }

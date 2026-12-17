@@ -9,11 +9,11 @@ import {
   releaseRecords, unknownCategory,
 } from '../shared/utils/time-evolution.mjs';
 
-const family = (id, name, color, order) => ({ id, name, zh: name, color, order });
+const family = (id, name, color, order) => ({ id, name, color, order });
 const genre = (id, name, familyIds, aliases = []) => ({ id, name, familyIds, aliases, status: familyIds.length ? 'confirmed' : 'pending' });
 const taxonomy = {
-  families: [family('jazz', 'Jazz', '#88bbef', 2), family('funk', 'Funk', '#af9f55', 1), family('unused', 'Unused', '#8899aa', 3)],
-  genres: [genre('jazz-funk', 'Jazz-Funk', ['jazz', 'funk'], ['Jazz Funk']), genre('bop', 'Bop', ['jazz'])],
+  families: [{ ...family('jazz', 'Jazz', '#88bbef', 2), zh: '爵士樂' }, family('funk', 'Funk', '#af9f55', 1), family('unused', 'Unused', '#8899aa', 3)],
+  genres: [{ ...genre('jazz-funk', 'Jazz-Funk', ['jazz', 'funk'], ['Jazz Funk']), zh: '爵士放克' }, genre('bop', 'Bop', ['jazz'])],
 };
 const album = (id, genres, info = {}) => ({ id, genres, artist: null, year: 2000, userRating: null, descriptors: [], ...info });
 const closeTo = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10, `${actual} vs ${expected}`);
@@ -36,6 +36,9 @@ test('taxonomy uses aliases and unique memberships, retaining pending genres alo
   assert.ok(index.options.genre.find(item => item.key === 'raw:unmapped'));
   assert.deepEqual(index.children.get('funk').map(item => item.key), ['jazz-funk']);
   assert.equal(index.options.family[1].color, '#88bbef');
+  assert.equal(index.options.family[1].label, 'Jazz');
+  assert.deepEqual(index.options.family[1].aliases, []);
+  assert.deepEqual(index.children.get('funk')[0].aliases, ['Jazz Funk']);
   const reversed = evolutionIndex([...examples].reverse(), taxonomy);
   assert.deepEqual(reversed.options.genre.map(item => item.color), index.options.genre.map(item => item.color));
   assert.deepEqual(reversed.children.get('jazz').map(item => item.color), index.children.get('jazz').map(item => item.color));

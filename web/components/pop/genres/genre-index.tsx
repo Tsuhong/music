@@ -29,7 +29,7 @@ export default function GenreIndex({ families, childrenFor, query, search, order
     const indexId = useId();
     const term = genreKey(query);
     const isMatch = (entry: Entry, aliases: string[] = []) =>
-        [entry.name, entry.zh ?? '', ...aliases].some(name => genreKey(name).includes(term));
+        [entry.name, ...aliases].some(name => genreKey(name).includes(term));
     const rows = families.flatMap(family => {
         const children = childrenFor(family).filter(genre => !term || isMatch(family) || isMatch(genre, genre.aliases));
         return children.length ? [{ family, children }] : [];
@@ -38,7 +38,7 @@ export default function GenreIndex({ families, childrenFor, query, search, order
     const entryControl = (entry: Entry, kind: Selection['kind'], parentId?: string) => {
         const selection = { kind, id: entry.id, parentId };
         const selected = chosen.has(selectionKey(selection));
-        const content = <><span>{entry.name}{entry.zh?.trim() && <small>{entry.zh}</small>}</span>
+        const content = <><span>{entry.name}</span>
             <span className="genreCount" aria-label={`${entry.ids.size} 張唱片`}>{entry.ids.size}</span></>;
         return mode === 'combine' ? <label className="genreChoice" data-selected={selected || undefined}>
             <input type="checkbox" checked={selected} onChange={() => choose(selection)}/>{content}
@@ -51,7 +51,7 @@ export default function GenreIndex({ families, childrenFor, query, search, order
         <button type="button" className="genreChoice genreHome" aria-current={mode === 'browse' && !chosen.size ? true : undefined}
             onClick={home}>全部流派</button>
         <label className="genreField">搜尋流派
-            <input type="search" value={query} onChange={event => search(event.target.value)} placeholder="名稱、譯名或別名"/>
+            <input type="search" value={query} onChange={event => search(event.target.value)} placeholder="名稱或別名"/>
         </label>
         <label className="genreField">索引排序
             <select value={order} onChange={event => sort(event.target.value as IndexSort)}>

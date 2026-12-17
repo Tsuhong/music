@@ -9,3 +9,27 @@ export const managedImage = value => typeof value === 'string' && /^\/covers\/ed
 export const reviewSlug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= 100;
 export const compareReviews = (a, b) => b.writtenOn.localeCompare(a.writtenOn) ||
   b.publishedOn.localeCompare(a.publishedOn) || a.id.localeCompare(b.id);
+
+/** @typedef {{firstSelectionId: string, title: string, recommendationMarkdown: string | null}} QuarterGroup */
+
+/**
+ * @template T
+ * @param {T[]} selections
+ * @param {QuarterGroup[] | undefined} groups
+ * @param {(selection: T) => string} selectionId
+ * @returns {{heading: QuarterGroup | undefined, selections: T[]}[]}
+ */
+export function groupQuarterSelections(selections, groups, selectionId) {
+  const starts = new Map(groups?.map(group => [group.firstSelectionId, group]));
+  const parts = [];
+  let part;
+  for (const selection of selections) {
+    const heading = starts.get(selectionId(selection));
+    if (!part || heading) {
+      part = { heading, selections: [] };
+      parts.push(part);
+    }
+    part.selections.push(selection);
+  }
+  return parts;
+}

@@ -189,7 +189,6 @@ export default function GenreLibrary({ title, all, data, ready, filters, taxonom
                             choose={selection => browse(selection, true)}/>
                     </>}
                     {current && stats && <>
-                        {current.zh && <p className="genreTranslation">{current.zh}</p>}
                         {parents.length > 0 && <nav className="genrePaths" aria-label="所屬家族">
                             {parents.map(parent => <button type="button" key={parent.id}
                                 onClick={() => browse({ kind: 'family', id: parent.id }, true)}>{parent.name}</button>)}

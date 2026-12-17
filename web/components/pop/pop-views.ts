@@ -10,7 +10,7 @@ export const popViews = [
   { label: '風格', title: '風格', hash: 'view-tags' },
   { label: '時間演化', title: '時間演化', hash: 'view-timeline' },
   { label: '封面', title: '封面視覺', hash: 'view-covers' },
-  { label: '主題', title: '主題籃子', hash: 'view-themes' },
+  { label: '主題', title: '主題', hash: 'view-themes' },
   { label: '時長與評分', title: '時長與評分', hash: 'view-duration-ratings' },
   { label: '檔案', title: '專輯檔案', hash: 'view-archive' },
   { label: '關係漫遊', title: '關係漫遊', path: `${popPath}relations/` },

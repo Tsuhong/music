@@ -37,6 +37,19 @@ export function matchesAlbum(row, source, identity) {
   return Boolean(identity.url && entry.url && compareUrl(identity.url) === compareUrl(entry.url));
 }
 
+export function missingRymDurations(row, incoming) {
+  const fields = {};
+  if (row.durationSeconds == null && incoming.durationSeconds > 0) {
+    fields.durationSeconds = incoming.durationSeconds;
+  }
+  const total = fields.durationSeconds ?? row.durationSeconds;
+  if (row.avgTrackSeconds == null && incoming.avgTrackSeconds > 0 &&
+      total === incoming.durationSeconds && (row.trackCount == null || row.trackCount === incoming.trackCount)) {
+    fields.avgTrackSeconds = incoming.avgTrackSeconds;
+  }
+  return fields;
+}
+
 export function importPlan(db, items, decisions = {}, now = new Date().toISOString()) {
   const next = structuredClone(db);
   const albums = next['pop/albums'];
@@ -45,10 +58,15 @@ export function importPlan(db, items, decisions = {}, now = new Date().toISOStri
     const { source } = item;
     const identity = item.album[source];
     const sameSource = albums.filter(row => matchesAlbum(row, source, identity));
-    if (item.coverOnly) {
+    if (item.previouslyImported) {
       const row = sameSource[0];
-      if (!row) throw new Error('封面的關聯記錄已變更，請重新匯入');
-      changes.push({ index, title: row.title, albumId: row.id, action: 'unchanged' });
+      if (!row) throw new Error('已匯入檔案的關聯記錄已變更，請重新匯入');
+      const incoming = missingRymDurations(row, item.album);
+      const fields = Object.keys(incoming);
+      const album = diff(row, { ...row, ...incoming }, fields);
+      mergeFields(row, incoming);
+      changes.push({ index, title: row.title, albumId: row.id, action: fields.length ? 'update' : 'unchanged',
+        ...(fields.length ? { fields, diff: { album } } : {}) });
       continue;
     }
     const similar = albums.filter(row => fold(row.title) === fold(item.album.title) || sameRelease(row, item.album));

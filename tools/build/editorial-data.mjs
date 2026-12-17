@@ -15,7 +15,7 @@ export function editorialData(db, albums, classical, exportAsset, output) {
     cover: album.hasCover ? album.cover : null, links: Object.values(album.links).filter(Boolean)
   });
   const composers = new Map(classical.composers.map(row => [row.id, row.name]));
-  for (const work of classical.works) add('classical/works', work, { artist: composers.get(work.composerId), year: work.year });
+  for (const work of classical.works) add('classical/works', work, { artist: composers.get(work.composerId) ?? work.composerName, year: work.year });
   for (const recording of classical.recordings) {
     const artists = [...recording.performers, recording.conductor, recording.ensemble];
     add('classical/recordings', recording, {
@@ -70,7 +70,7 @@ export function editorialData(db, albums, classical, exportAsset, output) {
 
   const selections = Map.groupBy(db['editorial/selections'] ?? [], row => row.quarterId);
   const quarters = [...(db['editorial/quarters'] ?? [])].sort((a, b) => compareSeasons(a.id, b.id))
-    .map(({ id, title, introduction, publishedOn, updatedAt }) => {
+    .map(({ id, title, introduction, groups, publishedOn, updatedAt }) => {
       const info = seasonInfo(id);
       const sections = { albums: [], tracks: [] };
       for (const row of (selections.get(id) ?? []).sort((a, b) => a.order - b.order)) {
@@ -88,7 +88,8 @@ export function editorialData(db, albums, classical, exportAsset, output) {
         });
       }
       const theme = traditionalChinese(title);
-      output('quarters/' + id + '.json', { ...info, theme, introduction, publishedOn, updatedAt, sections });
+      const headings = groups?.map(group => ({ ...group, title: traditionalChinese(group.title) }));
+      output('quarters/' + id + '.json', { ...info, theme, introduction, publishedOn, updatedAt, sections, groups: headings });
       return { id, year: info.year, season: info.season, title: info.title, theme, publishedOn };
     });
   output('quarters.json', quarters);
