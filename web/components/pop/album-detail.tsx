@@ -61,7 +61,9 @@ export default function AlbumDetail({ a, close, showTracks = false }: { a: Album
                 </div>
                 {tracks && tracks.length > 0 && <>
                     <h4 data-heading="section">曲目</h4>
-                    <ol>{tracks.map((track, index) => <li key={index}><strong>{track.title}</strong></li>)}</ol>
+                    <ol className="trackList">
+                        {tracks.map((track, index) => <li key={index}>{track.title}</li>)}
+                    </ol>
                 </>}
                 <h4 data-heading="section">流派 · {a.genres.length}</h4>
                 <p className="pills">{a.genres.map(genre => <i key={genre}>{genre}</i>)}</p>

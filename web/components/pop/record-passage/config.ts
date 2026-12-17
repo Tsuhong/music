@@ -45,8 +45,9 @@ export const passage = {
   },
   input: {
     wheel: .0028,
-    touch: .0048,
-    touchThreshold: 9,
+    touch: .0096,
+    touchThreshold: 6,
+    touchMaxLead: 1.4,
     linePixels: 16,
     wheelLimit: 180,
     step: .35,

@@ -44,7 +44,7 @@ export function connectCamera(
     }
   }
 
-  function advance(amount: number) {
+  function advance(amount: number, maxLead: number = input.maxLead) {
     if (!available() || !end) return;
     if (motion.matches) {
       position = clamp(position + amount, 0, end);
@@ -54,7 +54,7 @@ export function connectCamera(
     }
     // Drop queued momentum on reversal to give trackpads and touch immediate feedback.
     if ((target - position) * amount < 0) target = position;
-    target = clamp(clamp(target + amount, position - input.maxLead, position + input.maxLead), 0, end);
+    target = clamp(clamp(target + amount, position - maxLead, position + maxLead), 0, end);
     if (target !== position && !frame) frame = requestAnimationFrame(animate);
   }
 
@@ -82,11 +82,13 @@ export function connectCamera(
       suppressClick = true;
       stage.setPointerCapture(event.pointerId);
     }
-    advance((touch.lastY - event.clientY) * input.touch);
+    advance((touch.lastY - event.clientY) * input.touch, input.touchMaxLead);
     touch.lastY = event.clientY;
   }
 
   function touchEnd(event: PointerEvent) {
+    // The cover loses its implicit capture when the stage takes over the drag.
+    if (event.type === 'lostpointercapture' && event.target !== stage) return;
     if (touch?.id === event.pointerId) touch = null;
   }
 
