@@ -54,8 +54,11 @@
   {
     "albumId": "album-a462481ab248d5439e579de8972b2240",
     "comment": null,
+    "fieldSources": {
+      "listenedOn": "manual"
+    },
     "id": "listen-0b3a701deae3d2d6d95a9d6c81a2cc83",
-    "listenedOn": "2026-12-04",
+    "listenedOn": "2026-10-16",
     "needsReview": [
       "rating"
     ],
@@ -275,8 +278,11 @@
   {
     "albumId": "album-54f3945acbd7704e924ec299a5e4d7ce",
     "comment": null,
+    "fieldSources": {
+      "listenedOn": "manual"
+    },
     "id": "listen-579ac6b1e7febf62d05898f6682a27dc",
-    "listenedOn": "2026-12-04",
+    "listenedOn": "2026-10-16",
     "needsReview": [
       "rating"
     ],
@@ -496,8 +502,11 @@
   {
     "albumId": "album-fb963b72ab5aa67738acc98da5aac1ba",
     "comment": null,
+    "fieldSources": {
+      "listenedOn": "manual"
+    },
     "id": "listen-8c91ad387dfebfa073cbab51ff1e615b",
-    "listenedOn": "2026-12-05",
+    "listenedOn": "2026-10-16",
     "needsReview": [
       "rating"
     ],
