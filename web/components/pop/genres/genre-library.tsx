@@ -72,7 +72,7 @@ export default function GenreLibrary({ title, all, data, ready, filters, taxonom
     const [view, setView] = useState<View>(home);
     const [expanded, setExpanded] = useState(new Set<string>());
     const [query, search] = useState('');
-    const [order, sort] = useState<IndexSort>('count');
+    const [order, sort] = useState<IndexSort>('name');
     const [drawerOpen, setDrawerOpen] = useState(false);
     const drawerTrigger = useRef<HTMLButtonElement>(null);
     const pageHeading = useRef<HTMLHeadingElement>(null);
@@ -202,7 +202,7 @@ export default function GenreLibrary({ title, all, data, ready, filters, taxonom
                                 : `${stats.years.first}–${stats.years.last}` : '—'],
                         ]}/>
                         {family && <Distribution title="旗下流派" parentId={family.id}
-                            entries={[...family.children].sort((a, b) => b.ids.size - a.ids.size || compareName(a, b))}
+                            entries={[...family.children].sort(compareName)}
                             choose={selection => browse(selection, true)}/>}
                     </>}
                     {view.mode === 'combine' && <div className="genreCombination">
