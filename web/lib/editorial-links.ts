@@ -2,6 +2,8 @@ export const editorialBase = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export const reviewUrl = (slug: string) => '/music/reviews/' + slug + '/';
 export const quarterUrl = (id: string) => '/music/quarterly/' + id + '/';
 export const albumUrl = (id: string) => '/music/pop/?album=' + encodeURIComponent(id);
+export const classicalUrl = (kind: string, id?: string) =>
+  '/music/classical/?kind=' + encodeURIComponent(kind) + (id ? '&id=' + encodeURIComponent(id) : '');
 export const musicNames: Record<string, string> = {
   'pop/albums': '現代專輯', 'classical/works': '古典作品', 'classical/recordings': '古典錄音',
   'classical/releases': '古典唱片', 'pop/tracks': '單曲',
@@ -22,5 +24,5 @@ export type ReviewIndex = ReviewLink & {
 export function musicUrl(music: Music) {
   if (music.kind === 'pop/albums') return albumUrl(music.id);
   if (music.kind === 'pop/tracks') return music.album ? albumUrl(music.album.id) : null;
-  return '/music/classical/?kind=' + encodeURIComponent(music.kind.split('/')[1]) + '&id=' + encodeURIComponent(music.id);
+  return classicalUrl(music.kind.split('/')[1], music.id);
 }

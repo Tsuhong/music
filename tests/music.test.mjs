@@ -289,6 +289,53 @@ test('豆瓣預覽提示短評缺失，補存短評後以第一行日期更新�
   assert.deepEqual(records[0].needsReview, []);
 });
 
+test('豆瓣單張專輯頁只讀取個人短評，新建及重匯沿用同一筆聆聽紀錄', async t => {
+  const { put, run, database } = await cliWorkspace(t);
+  const albumPage = comment => `<link rel=canonical href=https://music.douban.com/subject/123456789/>
+    <meta property=music:musician content="Mock Artist">
+    <h1>Synthetic Release</h1>
+    <div id=info><span class=pl>发行时间:</span>&nbsp;2020-05-10<br></div>
+    <div id=interest_sectl><strong property=v:average>9.5</strong></div>
+    <div id=interest_sect_level><div class="j a_stars">
+      <span class=mr10>我听过这张唱片</span><span class=color_gray>2026-12-17</span>
+      <a class=collect_btn>修改</a><br>我的评价:
+      <span id=rating><span class=allstar40>推荐</span></span><br>${comment}
+    </div></div>
+    <div class=comment-item><a href=https://music.douban.com/subject/123456788/>Another Release</a>
+      <span class=short>2022.01.01<br>1.0</span></div>`;
+  const path = put(inboxFile('單張專輯.html'), albumPage('<span>2026.10.21\n8.4\n個人短評</span>'));
+  const preview = await run(['i', 'd', path, '--dry-run', '--detail']);
+  assert.equal(preview.code, 0);
+  assert.equal(preview.objects.length, 1);
+  assert.equal(preview.objects[0].listening.listenedOn.after, '2026-10-21');
+  assert.deepEqual(preview.objects[0].listening.rating.after, rating(8.4, 10, 'douban'));
+  assert.equal(database.inspect()['pop/albums'].length, 0);
+
+  assert.equal((await run(['i', 'd', path], confirmImport('2'))).code, 0);
+  const initial = database.inspect();
+  const [album] = initial['pop/albums'];
+  const [original] = initial['pop/listening'];
+  assert.equal(initial['pop/albums'].length, 1);
+  assert.equal(album.artist, 'Mock Artist');
+  assert.equal(album.year, 2020);
+
+  put(inboxFile('單張專輯.html'), albumPage('<span>2026.10.22<br>8.7</span>'));
+  assert.equal((await run(['i', 'd', path], confirmImport('1'))).code, 0);
+  const updated = database.inspect();
+  assert.deepEqual(updated['pop/albums'], [album]);
+  assert.equal(updated['pop/listening'].length, 1);
+  const [record] = updated['pop/listening'];
+  assert.equal(record.id, original.id);
+  assert.equal(record.listenedOn, '2026-10-22');
+  assert.deepEqual(record.rating, rating(8.7, 10, 'douban'));
+
+  const missing = parseInputs('douban', [{ name: 'no-review.html', content: albumPage('') }]);
+  assert.equal(missing.items.length, 1);
+  assert.deepEqual(missing.items[0].listening, {
+    listenedOn: null, rating: null, needsReview: ['listenedOn', 'rating']
+  });
+});
+
 test('封面處理失敗的內容可以重試，有效頁面照常匯入', async t => {
   const { workspace, put, run, database } = await cliWorkspace(t);
   const original = rymHtml.match(/base64,([^"]+)/)[1];

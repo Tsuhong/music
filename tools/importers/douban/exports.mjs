@@ -46,21 +46,26 @@ function doubanDetail(page, savedUrl) {
     /^https:\/\/music\.douban\.com\/subject\/\d+\/?(?:[?#].*)?$/.test(value ?? ''));
   if (!url) return null;
   const info = firstElement(page, node => attribute(node, 'id') === 'info');
-  const interest = firstElement(page, node => ['interest_sectl', 'interest_sect_level'].includes(attribute(node, 'id')));
-  const ownComment = firstElement(interest, node => (node.tagName === 'textarea' && attribute(node, 'name') === 'comment') ||
+  const interest = firstElement(page, node => attribute(node, 'id') === 'interest_sect_level');
+  const legacyInterest = firstElement(page, node => attribute(node, 'id') === 'interest_sectl');
+  const ownStatus = firstElement(interest, node => hasClass(node, 'a_stars'));
+  // The displayed short review is an unlabelled span directly inside the personal status block.
+  const inlineComment = ownStatus?.childNodes.find(node => node.tagName === 'span' && !node.attrs.length);
+  const commentIn = section => firstElement(section, node => (node.tagName === 'textarea' && attribute(node, 'name') === 'comment') ||
     ['comment', 'short-comment', 'usercomment'].includes(attribute(node, 'id')) || hasClass(node, 'short-comment'));
   const artist = firstElement(info, node => attribute(node, 'rel') === 'v:starring');
   const released = firstElement(info, node => attribute(node, 'property') === 'v:initialReleaseDate');
-  const year = /\b\d{4}\b/.exec(attribute(released, 'content') || labelText(released))?.[0];
+  const year = /\b\d{4}\b/.exec(attribute(released, 'content') || labelText(released))?.[0] ??
+    /(?:发行时间|發行時間)\s*[:：]\s*(\d{4})\b/.exec(reviewText(info))?.[1];
   const trackList = firstElement(page, node => attribute(node, 'id') === 'tracklist' || hasClass(node, 'track-list'));
   const trackItems = Array.from(elements(trackList, node => node.tagName === 'li'), node => labelText(node));
   const titles = trackItems.length ? trackItems : reviewText(trackList).split(/\r?\n/);
   return {
     url, title: labelText(firstElement(page, node => node.tagName === 'h1')) || meta('og:title'),
-    artist: labelText(artist), year: year ? Number(year) : null,
+    artist: labelText(artist) || meta('music:musician'), year: year ? Number(year) : null,
     tracks: titles.map(line => line.trim()).filter(Boolean)
       .map(title => ({ title, durationSeconds: null })),
-    review: ownComment ? reviewText(ownComment) : null
+    review: [commentIn(interest), inlineComment, commentIn(legacyInterest)].map(reviewText).find(text => text.trim()) ?? null
   };
 }
 
